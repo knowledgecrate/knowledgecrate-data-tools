@@ -4067,8 +4067,8 @@
    "options": [],
    "steps": [
     "Add a .txt file.",
-    "Press Text to PDF. The text is set in a typewriter font on A4, and lines over 95 characters are wrapped.",
-    "Download the PDF. For Hindi or other non-Latin text, put it in a Word file and use Word to PDF instead."
+    "Press Text to PDF. The text is set in a typewriter font on A4, and long lines are wrapped.",
+    "Download the PDF. Hindi and other Indian languages, Arabic, Urdu, Chinese and more are printed in matching fonts."
    ],
    "faqs": [
     {

@@ -25,7 +25,7 @@ RUN apt-get update \
       tesseract-ocr-chi-sim tesseract-ocr-chi-tra tesseract-ocr-spa tesseract-ocr-ara tesseract-ocr-fra \
       tesseract-ocr-por tesseract-ocr-rus \
       libreoffice-core libreoffice-writer libreoffice-calc libreoffice-impress \
-      fonts-dejavu-core fonts-liberation2 fonts-noto-core \
+      fonts-dejavu-core fonts-liberation2 fonts-noto-core fonts-droid-fallback fonts-nanum \
  && rm -rf /var/lib/apt/lists/*
 USER 10001:10001
 CMD ["celery", "-A", "app.worker.celery_app:celery", "worker", "-B", "--prefetch-multiplier=1", "-Q", "jobs_priority,jobs", "--loglevel=INFO", "-s", "/var/lib/knowledgecrate/storage/tmp/celerybeat-schedule"]

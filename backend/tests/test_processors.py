@@ -345,3 +345,39 @@ def test_archive_formats_recognised_by_content(tmp_path):
     assert sniff(FIX / "basic.7z", ".zip") == "application/x-7z-compressed"
     assert sniff(FIX / "rar.rar", ".7z") == "application/vnd.rar"
     assert sniff(FIX / "rar5_multiple_files.rar", ".rar") == "application/vnd.rar"
+
+
+def _transparent(mode: str) -> Image.Image:
+    im = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
+    im.paste((255, 0, 0, 255), (20, 20, 40, 40))
+    return im if mode == "RGBA" else im.convert(mode)
+
+
+@pytest.mark.parametrize("mode,fmt", [("RGBA", "PNG"), ("LA", "PNG"), ("P", "PNG"), ("RGBA", "WEBP")])
+def test_transparent_images_get_a_white_background(tmp_path, work, mode, fmt):
+    buf = io.BytesIO()
+    _transparent(mode).save(buf, fmt)
+    src = f(tmp_path, f"logo.{fmt.lower()}", buf.getvalue(), f"image/{fmt.lower()}")
+    out = PROCESSORS["images_to_pdf"]([src], {}, work)[0]
+    pix = fitz.open(out.path)[0].get_pixmap()
+    assert min(pix.pixel(3, 3)) > 245, "transparent corner must be white"
+    assert pix.pixel(pix.width // 2, pix.height // 2) != pix.pixel(3, 3), "the picture itself must still be there"
+
+
+TEXTS = {"hindi": "नमस्ते दुनिया, यह एक परीक्षण है।", "bengali": "আমার সোনার বাংলা", "tamil": "வணக்கம் உலகம்",
+         "urdu": "یہ ایک آزمائش ہے", "chinese": "你好，世界", "japanese": "こんにちは世界", "korean": "안녕하세요 세계",
+         "russian": "Привет, мир", "symbols": "Price: €50 – “quoted”"}
+
+
+@pytest.mark.parametrize("name", TEXTS)
+def test_text_to_pdf_prints_every_script(tmp_path, work, name):
+    out = PROCESSORS["text_to_pdf"]([f(tmp_path, "a.txt", f"Title\n\n{TEXTS[name]}\n<b>&amp;".encode(), "text/plain")], {}, work)[0]
+    doc = fitz.open(out.path)
+    text = doc[0].get_text()
+    assert "Title" in text and "<b>&amp;" in text, "text must be printed as typed, never read as HTML"
+    assert "?" not in text and "\ufffd" not in text
+    # glyph 0 is the empty "missing letter" box
+    missing = [c for t in doc[0].get_texttrace() for c in t["chars"] if c[1] == 0 and not chr(c[0]).isspace()]
+    assert not missing
+    if name not in ("urdu", "bengali", "tamil", "hindi"):  # joined scripts are extracted in drawing order
+        assert TEXTS[name] in text

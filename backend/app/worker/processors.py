@@ -451,8 +451,7 @@ def images_to_pdf(ins: list[In], o: dict, work: Path) -> list[Out]:
             continue
         with Image.open(f.path) as im:
             im = ImageOps.exif_transpose(im)
-            if im.mode not in ("RGB", "L"):
-                im = im.convert("RGB")
+            im = _flatten(im)
             buf = io.BytesIO()
             im.save(buf, "JPEG", quality=90)
             w, h = im.size
@@ -633,6 +632,29 @@ def office_to_pdf(ins: list[In], o: dict, work: Path) -> list[Out]:
     return [Out(dest, f"{stem(f.name)}.pdf", PDF_MIME)]
 
 
+def _unicode_text_pdf(text: str, work: Path) -> Path:
+    """Any script, with joined letters and right-to-left lines: laid out by WeasyPrint with the installed fonts."""
+    import html
+    import unicodedata
+
+    def rtl(line: str) -> bool:
+        return next((b != "L" for b in map(unicodedata.bidirectional, line) if b in ("L", "R", "AL")), False)
+
+    lines = re.sub(r"[\x00-\x09\x0b-\x1f\x7f-\x9f]", "", text.replace("\f", "\n")).split("\n")
+    if len(lines) > 50_000:
+        raise ToolError("Text is too long (over 50,000 lines).")
+    b = work / "bundle"
+    b.mkdir()
+    with (b / "index.html").open("w", encoding="utf-8") as out:
+        out.write('<!doctype html><meta charset="utf-8"><style>'
+                  "body{margin:0;font:10pt/1.4 'Liberation Mono',monospace}"
+                  "p{margin:0;min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere;orphans:1;widows:1}"
+                  ".r{direction:rtl;text-align:right}</style>")
+        for line in lines:
+            out.write(f"<p{' class=r' if rtl(line) else ''}>{html.escape(line)}</p>\n")
+    return _render_html(b, {"margin_mm": 18}, work)[0]
+
+
 def text_to_pdf(ins: list[In], o: dict, work: Path) -> list[Out]:
     import fitz
 
@@ -643,6 +665,10 @@ def text_to_pdf(ins: list[In], o: dict, work: Path) -> list[Out]:
     except UnicodeDecodeError:
         text = raw.decode("latin-1")
     text = text.replace("\r\n", "\n").replace("\t", "    ")
+    try:
+        text.encode("latin-1")
+    except UnicodeEncodeError:  # the PDF's built-in font has no such letters (Hindi, Arabic, Chinese, curly quotes, €)
+        return [Out(_unicode_text_pdf(text, work), f"{stem(f.name)}.pdf", PDF_MIME)]
     doc = fitz.open()
     w, h, m = 595, 842, 50
     fontsize = 10
@@ -680,14 +706,22 @@ def _img_open(f: In):
     return ImageOps.exif_transpose(im)
 
 
+def _flatten(im):
+    """For formats without transparency: transparent areas become white, as on paper."""
+    from PIL import Image
+
+    if im.has_transparency_data:
+        rgba = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, (255, 255, 255))
+        bg.paste(rgba, mask=rgba.getchannel("A"))
+        return bg
+    return im if im.mode in ("RGB", "L") else im.convert("RGB")
+
+
 def _img_save(im, fmt: str, dest_stem: Path, quality: int = 90):
     pil, ext, mime = _FMT[fmt]
-    if pil == "JPEG" and im.mode not in ("RGB", "L"):
-        from PIL import Image
-        bg = Image.new("RGB", im.size, (255, 255, 255))
-        rgba = im.convert("RGBA")
-        bg.paste(rgba, mask=rgba.split()[-1])
-        im = bg
+    if pil == "JPEG":
+        im = _flatten(im)
     elif im.mode == "P" and pil == "WEBP":
         im = im.convert("RGBA")
     dest = dest_stem.with_suffix("." + ext)

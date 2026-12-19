@@ -68,7 +68,7 @@ STEPS: dict[str, tuple[str, ...]] = {
     "powerpoint-to-pdf": ("Add a PPTX, PPT or ODP file.", "Press PowerPoint to PDF.", "Download a PDF with one slide per page. Animations and videos are not kept."),
     "html-to-pdf": ("Save your page as a single .html file with its CSS inside it.", "Choose paper, orientation and margin. An @page rule in the file wins over these.", "Download the PDF."),
     "weblink-to-pdf": ("Sign in with a verified account.", "Paste the full address of a public page and choose the paper size.", "Download the PDF. Articles come out best; pages built by JavaScript may be empty."),
-    "text-to-pdf": ("Add a .txt file.", "Press Text to PDF. The text is set in a typewriter font on A4, and lines over 95 characters are wrapped.", "Download the PDF. For Hindi or other non-Latin text, put it in a Word file and use Word to PDF instead."),
+    "text-to-pdf": ("Add a .txt file.", "Press Text to PDF. The text is set in a typewriter font on A4, and long lines are wrapped.", "Download the PDF. Hindi and other Indian languages, Arabic, Urdu, Chinese and more are printed in matching fonts."),
     # ---- Developer
     "base64-encoder": ("Type or paste text; accents, Hindi and emoji work.", "Choose encode or decode. Swap moves the result back to the input so you can check the round trip.", "Copy the result. Base64 is not encryption: anyone can decode it."),
     "url-encoder": ("Paste one value from a web address, such as a search term.", "Encode turns spaces, & and / into % codes; decode reverses it.", "Encode each value separately. Running a full address through it also encodes the :// and slashes."),
