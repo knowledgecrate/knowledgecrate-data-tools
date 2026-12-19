@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Theme presets (Admin → Settings → branding → theme). Values are "R G B". */
+  :root, [data-theme="neon"] { --kc-pink: 244 114 182; --kc-violet: 167 139 250; --kc-cyan: 34 211 238; --kc-lime: 190 242 100; }
+  [data-theme="ocean"] { --kc-pink: 56 189 248; --kc-violet: 99 102 241; --kc-cyan: 45 212 191; --kc-lime: 125 211 252; }
+  [data-theme="sunset"] { --kc-pink: 251 146 60; --kc-violet: 244 63 94; --kc-cyan: 250 204 21; --kc-lime: 253 186 116; }
+  [data-theme="forest"] { --kc-pink: 74 222 128; --kc-violet: 45 212 191; --kc-cyan: 163 230 53; --kc-lime: 190 242 100; }
+  [data-theme="mono"] { --kc-pink: 228 228 231; --kc-violet: 161 161 170; --kc-cyan: 250 250 250; --kc-lime: 212 212 216; }
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { @apply bg-ink-950 font-sans text-zinc-100; }
+  ::selection { @apply bg-fuchsia-500/40; }
+  :focus-visible { outline: 2px solid theme("colors.neon.cyan"); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .prose-kc h2 { @apply mt-10 mb-3 font-display text-2xl font-semibold text-zinc-50; }
+  .prose-kc h3 { @apply mt-6 mb-2 font-display text-lg font-semibold; }
+  .prose-kc p { @apply my-3 leading-relaxed text-zinc-300; }
+  .prose-kc ul { @apply my-3 list-disc space-y-2 pl-6 text-zinc-300; }
+  .prose-kc a { @apply text-neon-cyan underline underline-offset-2; }
+  .prose-kc table { @apply my-4 w-full text-left text-sm; }
+  .prose-kc th { @apply border-b border-white/10 p-2 text-zinc-400; }
+  .prose-kc td { @apply border-b border-white/5 p-2 align-top text-zinc-300; }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="KnowledgeCrate: every file tool, zero chaos">
+  <defs>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#a3e635"/></linearGradient>
+    <radialGradient id="a"><stop offset="0" stop-color="#a21caf" stop-opacity=".55"/><stop offset="1" stop-color="#a21caf" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b"><stop offset="0" stop-color="#0891b2" stop-opacity=".5"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+    <clipPath id="r"><rect width="1280" height="360" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="1280" height="360" fill="#0b0b14"/>
+    <ellipse cx="260" cy="60" rx="460" ry="300" fill="url(#a)"/>
+    <ellipse cx="1040" cy="300" rx="480" ry="300" fill="url(#b)"/>
+    <rect width="1280" height="360" fill="url(#grid)"/>
+    <rect y="354" width="1280" height="6" fill="url(#line)"/>
+  </g>
+  <g transform="translate(96 84) scale(3)" fill="none" stroke="url(#line)" stroke-width="3.6" stroke-linejoin="round">
+    <path d="M14 22 32 12l18 10v20L32 52 14 42z"/><path d="M14 22l18 10 18-10M32 32v20"/>
+  </g>
+  <g font-family="'Space Grotesk',Inter,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="330" y="168" font-size="84" font-weight="700" letter-spacing="-2" fill="#fff">Knowledge<tspan fill="url(#word)">Crate</tspan></text>
+    <text x="334" y="222" font-size="32" font-weight="500" fill="#e4e4e7">Every file tool. Zero chaos.</text>
+    <text x="334" y="266" font-size="22" fill="#a1a1aa">PDF, images, Office, JSON, XML and more, on your own server.</text>
+  </g>
+</svg>

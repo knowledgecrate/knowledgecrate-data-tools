@@ -1,0 +1,245 @@
+# KnowledgeCrate: single-host Docker Compose stack.
+# Only nginx publishes ports, and by default only on 127.0.0.1 (for cloudflared).
+# PostgreSQL and Redis publish nothing.
+name: knowledgecrate
+
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+x-app-env: &app-env
+  KC_ENV: ${KC_ENV:-production}
+  KC_WORKER_CONCURRENCY: ${KC_WORKER_CONCURRENCY:-2}
+  KC_PUBLIC_BASE_URL: ${KC_PUBLIC_BASE_URL:-https://knowledgecrate.in}
+  KC_COOKIE_SECURE: ${KC_COOKIE_SECURE:-true}
+  KC_REDIS_URL_FILE: /run/secrets/kc_redis_url
+  KC_DATABASE_URL_FILE: /run/secrets/kc_database_url
+  KC_SECRET_KEY_FILE: /run/secrets/kc_secret_key
+  KC_SMTP_PASSWORD_FILE: /run/secrets/kc_smtp_password
+  KC_SMTP_HOST: ${KC_SMTP_HOST:-}
+  KC_SMTP_PORT: ${KC_SMTP_PORT:-587}
+  KC_SMTP_USERNAME: ${KC_SMTP_USERNAME:-}
+  KC_MAIL_FROM: ${KC_MAIL_FROM:-KnowledgeCrate <no-reply@knowledgecrate.in>}
+  KC_TRUSTED_PROXIES: 172.30.0.0/24
+  KC_CLAMAV_HOST: 172.31.250.10   # clamd on the internal "scan" network (api only)
+  KC_STORAGE_ROOT: /var/lib/knowledgecrate/storage
+  KC_MIN_FREE_DISK_MB: ${KC_MIN_FREE_DISK_MB:-5120}
+  TMPDIR: /var/lib/knowledgecrate/storage/tmp
+  TZ: Asia/Kolkata
+
+services:
+  nginx:
+    <<: *hardening
+    build: { context: ., dockerfile: deploy/nginx/Dockerfile }
+    image: knowledgecrate/nginx:local
+    read_only: true
+    tmpfs: ["/tmp:size=64m,uid=101,gid=101,mode=0755", "/var/cache/nginx:size=32m,uid=101,gid=101"]
+    environment:
+      CSP_EXTRA_SCRIPT_SRC: ${CSP_EXTRA_SCRIPT_SRC:-}
+      CSP_UPGRADE: ${CSP_UPGRADE-upgrade-insecure-requests}
+      NGINX_ENVSUBST_OUTPUT_DIR: /tmp/conf.d
+      KC_REAL_IP_FROM: ${KC_REAL_IP_FROM:-192.0.2.1/32}
+    ports:
+      - "${KC_HTTP_BIND:-127.0.0.1:8080}:8080"
+      - "${KC_ANALYTICS_BIND:-127.0.0.1:8081}:8081"
+    networks:
+      edge: { ipv4_address: 172.30.0.10 }
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy: { resources: { limits: { cpus: "0.50", memory: 128M } } }
+
+  api:
+    <<: *hardening
+    build: { context: ./backend, target: api }
+    image: knowledgecrate/api:local
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    environment: *app-env
+    secrets: [kc_database_url, kc_secret_key, kc_smtp_password, kc_redis_url]
+    volumes:
+      - /var/lib/knowledgecrate/storage:/var/lib/knowledgecrate/storage
+    networks:
+      edge: { ipv4_address: 172.30.0.20 }
+      data: {}
+      scan: {}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live',timeout=3).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy: { resources: { limits: { cpus: "1.50", memory: 512M, pids: 200 } } }
+
+  migrate:
+    build: { context: ./backend, target: api }
+    image: knowledgecrate/api:local
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    environment: *app-env
+    secrets: [kc_database_url, kc_secret_key, kc_redis_url]
+    networks: [data]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    <<: *hardening
+    build: { context: ./backend, target: worker }
+    image: knowledgecrate/worker:local
+    read_only: true
+    tmpfs: ["/tmp:size=256m"]
+    environment: *app-env
+    secrets: [kc_database_url, kc_secret_key, kc_redis_url]
+    volumes:
+      - /var/lib/knowledgecrate/storage:/var/lib/knowledgecrate/storage
+    networks: [processing]   # internal only: no internet, cannot reach api/nginx/umami
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.worker.celery_app:celery inspect ping -d celery@$$HOSTNAME --timeout 10 | grep -q pong"]
+      interval: 60s
+      timeout: 20s
+      retries: 3
+      start_period: 30s
+    # sized for KC_WORKER_CONCURRENCY=2 on the 4-core / 8 GB host (load test 2026-12-15)
+    deploy: { resources: { limits: { cpus: "2.00", memory: 3584M, pids: 400 } } }
+
+  postgres:
+    <<: *hardening
+    image: postgres:16.6-alpine
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_superuser_password
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+      TZ: UTC
+    secrets: [pg_superuser_password, kc_db_password, umami_db_password]
+    volumes:
+      - /var/lib/knowledgecrate/postgres:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    command: ["postgres", "-c", "max_connections=40", "-c", "shared_buffers=128MB", "-c", "work_mem=4MB",
+              "-c", "effective_cache_size=512MB", "-c", "log_min_duration_statement=1000", "-c", "password_encryption=scram-sha-256"]
+    shm_size: 128m
+    networks: [data, processing]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d knowledgecrate"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy: { resources: { limits: { cpus: "1.00", memory: 768M } } }
+
+  redis:
+    <<: *hardening
+    image: redis:7.4.1-alpine
+    user: "999:1000"
+    read_only: true
+    secrets: [redis_password]
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$(cat /run/secrets/redis_password)\" --appendonly yes --appendfsync everysec --maxmemory 128mb --maxmemory-policy noeviction --save '' --protected-mode yes --dir /data"]
+    volumes:
+      - /var/lib/knowledgecrate/redis:/data
+    networks: [data, processing]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$(cat /run/secrets/redis_password)\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy: { resources: { limits: { cpus: "0.50", memory: 192M } } }
+
+  # Malware scanning of every upload (the API streams each file to clamd before a job is queued).
+  # freshclam needs the internet for signature updates (edge network); clamd listens only on the
+  # internal "scan" network, which only the api shares. No published ports.
+  clamav:
+    image: clamav/clamav:1.4.7
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    cap_add: ["CHOWN", "SETUID", "SETGID", "DAC_OVERRIDE", "FOWNER"]  # entrypoint chowns the DB, drops to user clamav
+    restart: unless-stopped
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    environment:
+      CLAMD_CONF_TCPAddr: 172.31.250.10
+      CLAMD_CONF_StreamMaxLength: 210M
+      CLAMD_CONF_MaxFileSize: 210M
+      CLAMD_CONF_MaxScanSize: 400M
+      CLAMD_CONF_MaxThreads: "4"
+      CLAMD_CONF_ConcurrentDatabaseReload: "no"   # reload in place: avoids holding two databases (~2x RAM)
+      FRESHCLAM_CONF_Checks: "4"
+      TZ: Asia/Kolkata
+    volumes:
+      - clamav_db:/var/lib/clamav
+    networks:
+      edge: {}
+      scan: { ipv4_address: 172.31.250.10 }
+    healthcheck:   # clamd listens only on the scan network address, not localhost
+      test: ["CMD-SHELL", "[ \"$$(echo PING | nc 172.31.250.10 3310)\" = PONG ]"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 10m   # first start downloads ~300 MB of signatures
+    deploy: { resources: { limits: { cpus: "1.00", memory: 2048M } } }
+
+  umami:
+    <<: *hardening
+    profiles: ["analytics"]
+    image: ghcr.io/umami-software/umami:3.5.1
+    env_file: [/etc/knowledgecrate/secrets/umami.env]   # DATABASE_URL, APP_SECRET (Umami has no *_FILE support)
+    environment:
+      TRACKER_SCRIPT_NAME: kc-insights.js
+      COLLECT_API_ENDPOINT: /api/kc-collect
+      DISABLE_TELEMETRY: "1"
+      DISABLE_UPDATES: "1"
+      HOSTNAME: 0.0.0.0
+    networks:
+      edge: { ipv4_address: 172.30.0.30 }
+      data: {}
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/heartbeat || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    deploy: { resources: { limits: { cpus: "0.50", memory: 512M } } }
+
+networks:
+  edge:
+    ipam: { config: [{ subnet: 172.30.0.0/24 }] }
+  data:
+    internal: true
+  processing:
+    internal: true
+  scan:
+    internal: true
+    ipam: { config: [{ subnet: 172.31.250.0/24 }] }
+
+volumes:
+  clamav_db:
+
+secrets:
+  pg_superuser_password: { file: /etc/knowledgecrate/secrets/pg_superuser_password }
+  kc_db_password: { file: /etc/knowledgecrate/secrets/kc_db_password }
+  umami_db_password: { file: /etc/knowledgecrate/secrets/umami_db_password }
+  kc_database_url: { file: /etc/knowledgecrate/secrets/kc_database_url }
+  kc_secret_key: { file: /etc/knowledgecrate/secrets/kc_secret_key }
+  kc_smtp_password: { file: /etc/knowledgecrate/secrets/kc_smtp_password }
+  redis_password: { file: /etc/knowledgecrate/secrets/redis_password }
+  kc_redis_url: { file: /etc/knowledgecrate/secrets/kc_redis_url }

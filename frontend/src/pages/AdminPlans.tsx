@@ -1,0 +1,171 @@
+// Admin → Plans: pricing page switch, plan requests, granting/revoking prepaid passes, plan editor.
+import { useEffect, useState } from "react";
+import { Ban, Gift, Search, X } from "lucide-react";
+import { api } from "@/lib/api";
+import { useLoad } from "@/lib/useLoad";
+import { LIMIT_ROWS, rupees, toPaise } from "@/lib/plans";
+import type { PlanGrantT, PlanInfo, PlanLimits, PlanRequestT } from "@/lib/types";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Alert, Badge, Input, Label, Select, Switch, Textarea } from "@/components/ui/input";
+import { cn } from "@/lib/cn";
+
+type Msg = { k: "success" | "error"; t: string } | null;
+const day = (iso: string) => new Date(iso).toLocaleDateString();
+const STATE_CLS: Record<string, string> = { active: "text-lime-200", scheduled: "text-cyan-200", expired: "text-zinc-400", revoked: "text-rose-200" };
+
+export function PlansTab() {
+  const [msg, setMsg] = useState<Msg>(null);
+  const run = (p: Promise<unknown>, ok: string, after?: () => void) =>
+    p.then(() => { setMsg({ k: "success", t: ok }); after?.(); }).catch((e) => setMsg({ k: "error", t: (e as Error).message }));
+  const plans = useLoad<PlanInfo[]>("/api/v1/admin/plans");
+  const requests = useLoad<PlanRequestT[]>("/api/v1/admin/plans/requests");
+  const [q, setQ] = useState("");
+  const [search, setSearch] = useState("");
+  const grants = useLoad<PlanGrantT[]>(`/api/v1/admin/plans/grants${search ? `?q=${encodeURIComponent(search)}` : ""}`);
+  const [prefill, setPrefill] = useState<{ email: string; plan: string; period: string } | null>(null);
+  const refresh = () => { requests.reload(); grants.reload(); };
+
+  return (
+    <div className="space-y-6">
+      <h1 className="font-display text-2xl font-bold">Plans</h1>
+      {msg && <Alert kind={msg.k}>{msg.t}</Alert>}
+      <PricingSettings run={run} />
+
+      <Card><CardHeader><CardTitle>Open requests</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
+        <p className="text-zinc-400">Reply to the person by email with payment details (UPI or bank transfer). When the payment arrives, press <strong>Grant</strong>: their plan starts at once and they get a confirmation email.</p>
+        {requests.err && <Alert>{requests.err}</Alert>}
+        {requests.data?.length === 0 && <p className="text-zinc-500">No open requests.</p>}
+        {requests.data?.map((r) => (
+          <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 p-3">
+            <div className="min-w-0">
+              <p><strong>{r.email}</strong> · {r.plan_name}, {r.period === "year" ? "1 year" : "1 month"} · <span className="text-zinc-500">{new Date(r.created_at).toLocaleString()}</span></p>
+              {r.message && <p className="mt-1 whitespace-pre-line text-zinc-400">“{r.message}”</p>}
+            </div>
+            <div className="flex gap-2">
+              <Button size="sm" onClick={() => { setPrefill({ email: r.email ?? "", plan: r.plan, period: r.period }); document.getElementById("grant-form")?.scrollIntoView({ behavior: "smooth" }); }}><Gift className="h-4 w-4" />Grant</Button>
+              <Button size="sm" variant="ghost" onClick={() => window.confirm("Decline this request? The person is not emailed automatically.") && run(api(`/api/v1/admin/plans/requests/${r.id}/decline`, { method: "POST" }), "Request declined.", refresh)}>Decline</Button>
+            </div>
+          </div>
+        ))}
+      </CardContent></Card>
+
+      {plans.data && <GrantForm plans={plans.data} prefill={prefill} run={run} onDone={() => { setPrefill(null); refresh(); }} />}
+
+      <Card><CardHeader><CardTitle>Passes</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
+        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); setSearch(q.trim()); }}>
+          <Input aria-label="Search by email" placeholder="Search by email" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Button variant="secondary" type="submit"><Search className="h-4 w-4" />Search</Button>
+          {search && <Button variant="ghost" type="button" onClick={() => { setQ(""); setSearch(""); }}><X className="h-4 w-4" /></Button>}
+        </form>
+        <div className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-sm">
+          <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Account</th><th>Plan</th><th>From</th><th>Until</th><th>State</th><th>Received</th><th>Reference</th><th /></tr></thead>
+          <tbody>{grants.data?.map((g) => (
+            <tr key={g.id} className="border-t border-white/5">
+              <td className="p-2">{g.email}</td><td>{g.plan_name}</td><td>{day(g.starts_at)}</td><td>{day(g.ends_at)}</td>
+              <td><Badge className={STATE_CLS[g.state]}>{g.state}</Badge></td><td>{g.amount_paise != null ? rupees(g.amount_paise) : "—"}</td>
+              <td className="max-w-40 truncate text-zinc-400" title={g.revoke_reason ? `Revoked: ${g.revoke_reason}` : g.reference ?? ""}>{g.reference ?? ""}</td>
+              <td>{(g.state === "active" || g.state === "scheduled") && (
+                <Button size="sm" variant="ghost" aria-label="Revoke pass" onClick={() => {
+                  const reason = window.prompt("Why revoke this pass? (e.g. refunded) The person is not emailed automatically.");
+                  if (reason?.trim()) run(api(`/api/v1/admin/plans/grants/${g.id}/revoke`, { method: "POST", json: { reason } }), "Pass revoked. Their limits are back to Free now.", grants.reload);
+                }}><Ban className="h-4 w-4 text-rose-300" /></Button>)}</td>
+            </tr>))}
+            {grants.data?.length === 0 && <tr><td colSpan={8} className="p-3 text-zinc-500">No passes{search ? " match" : " yet"}.</td></tr>}</tbody></table></div>
+      </CardContent></Card>
+
+      {plans.data?.map((p) => <PlanEditor key={p.slug} plan={p} run={run} onSaved={plans.reload} />)}
+    </div>
+  );
+}
+
+type Run = (p: Promise<unknown>, ok: string, after?: () => void) => void;
+
+function PricingSettings({ run }: { run: Run }) {
+  const { data, reload } = useLoad<{ pricing_page_enabled: boolean; request_instructions: string }>("/api/v1/admin/settings/plans");
+  const [f, setF] = useState(data);
+  useEffect(() => setF(data), [data]);
+  if (!f) return null;
+  return (
+    <Card><CardHeader><CardTitle>Pricing page</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
+      <Switch id="pp-on" label="Show the pricing page (/pricing) and the Pricing link in the header" checked={f.pricing_page_enabled} onChange={(v) => setF({ ...f, pricing_page_enabled: v })} />
+      <p className="text-xs text-zinc-500">There is no online checkout yet: signed-in users send a request and you grant the plan after payment. Before turning this on, add your paid-plan and refund terms to the Terms page (Content).</p>
+      <div><Label htmlFor="pp-ins">What happens after a request (shown on the pricing page)</Label>
+        <Textarea id="pp-ins" rows={3} maxLength={1000} value={f.request_instructions} onChange={(e) => setF({ ...f, request_instructions: e.target.value })} /></div>
+      <Button onClick={() => run(api("/api/v1/admin/settings/plans", { method: "PUT", json: f }), "Pricing page settings saved.", reload)}>Save</Button>
+    </CardContent></Card>
+  );
+}
+
+function GrantForm({ plans, prefill, run, onDone }: { plans: PlanInfo[]; prefill: { email: string; plan: string; period: string } | null; run: Run; onDone: () => void }) {
+  const blank = { email: "", plan: plans[0]?.slug ?? "", period: "year", days: "30", amount: "", reference: "", notify: true };
+  const [f, setF] = useState(blank);
+  const plan = plans.find((p) => p.slug === f.plan);
+  useEffect(() => {
+    if (!prefill) return;
+    const p = plans.find((x) => x.slug === prefill.plan);
+    const price = prefill.period === "year" ? p?.price_year_paise : p?.price_month_paise;
+    setF({ ...blank, ...prefill, amount: price != null ? String(price / 100) : "" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefill]);
+  const amount = toPaise(f.amount);
+  const submit = () => {
+    if (Number.isNaN(amount)) return run(Promise.reject(new Error("Amount received must be a number of rupees, e.g. 999.")), "");
+    run(api("/api/v1/admin/plans/grants", { method: "POST", json: {
+      email: f.email.trim(), plan: f.plan, period: f.period, days: f.period === "custom" ? Number(f.days) : null,
+      amount_paise: amount, reference: f.reference || null, notify_user: f.notify } }),
+      `${plan?.name ?? "Plan"} granted to ${f.email.trim()}.${f.notify ? " A confirmation email is on its way." : ""}`, () => { setF(blank); onDone(); });
+  };
+  return (
+    <Card id="grant-form"><CardHeader><CardTitle>Grant a pass</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
+      <p className="text-zinc-400">The account must exist and have a verified email. If they already have a pass, the new one starts when it ends.</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div><Label htmlFor="g-email">Account email</Label><Input id="g-email" type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
+        <div><Label htmlFor="g-plan">Plan</Label><Select id="g-plan" value={f.plan} onChange={(e) => setF({ ...f, plan: e.target.value })}>{plans.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}</Select></div>
+        <div><Label htmlFor="g-period">Length</Label><Select id="g-period" value={f.period} onChange={(e) => setF({ ...f, period: e.target.value })}>
+          <option value="month">1 month (30 days)</option><option value="year">1 year (365 days)</option><option value="custom">Custom number of days</option></Select></div>
+        {f.period === "custom" && <div><Label htmlFor="g-days">Days</Label><Input id="g-days" type="number" min={1} max={3660} value={f.days} onChange={(e) => setF({ ...f, days: e.target.value })} /></div>}
+        <div><Label htmlFor="g-amt">Amount received (₹, optional)</Label><Input id="g-amt" inputMode="decimal" placeholder={plan ? String((f.period === "year" ? plan.price_year_paise ?? 0 : plan.price_month_paise ?? 0) / 100) : ""} value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} /></div>
+        <div><Label htmlFor="g-ref">Payment reference (optional)</Label><Input id="g-ref" maxLength={200} placeholder="e.g. UPI transaction ID" value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} /></div>
+      </div>
+      <Switch id="g-notify" label="Email the person a confirmation" checked={f.notify} onChange={(v) => setF({ ...f, notify: v })} />
+      <Button disabled={!f.email.trim() || !f.plan} onClick={submit}><Gift className="h-4 w-4" />Grant</Button>
+    </CardContent></Card>
+  );
+}
+
+function PlanEditor({ plan, run, onSaved }: { plan: PlanInfo; run: Run; onSaved: () => void }) {
+  const toText = (p: PlanInfo) => ({ name: p.name, description: p.description, month: p.price_month_paise != null ? String(p.price_month_paise / 100) : "",
+    year: p.price_year_paise != null ? String(p.price_year_paise / 100) : "", features: p.features.join("\n"), active: p.active, limits: { ...p.limits } });
+  const [f, setF] = useState(() => toText(plan));
+  useEffect(() => setF(toText(plan)), [plan]);
+  const save = () => {
+    const month = toPaise(f.month), year = toPaise(f.year);
+    if (Number.isNaN(month) || Number.isNaN(year)) return run(Promise.reject(new Error("Prices must be rupee amounts, e.g. 99 or 999.")), "");
+    run(api(`/api/v1/admin/plans/${plan.slug}`, { method: "PUT", json: {
+      name: f.name, description: f.description, price_month_paise: month, price_year_paise: year,
+      features: f.features.split("\n").map((s) => s.trim()).filter(Boolean), active: f.active, limits: f.limits } }), `${f.name} saved.`, onSaved);
+  };
+  const setLimit = (k: keyof PlanLimits, v: number | boolean) => setF({ ...f, limits: { ...f.limits, [k]: v } });
+  return (
+    <Card><CardHeader><CardTitle>Edit plan: {plan.name}</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div><Label htmlFor={`p-${plan.slug}-name`}>Name</Label><Input id={`p-${plan.slug}-name`} maxLength={80} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
+        <div><Label htmlFor={`p-${plan.slug}-desc`}>Short description</Label><Input id={`p-${plan.slug}-desc`} maxLength={300} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></div>
+        <div><Label htmlFor={`p-${plan.slug}-m`}>Monthly price (₹, blank = not sold monthly)</Label><Input id={`p-${plan.slug}-m`} inputMode="decimal" value={f.month} onChange={(e) => setF({ ...f, month: e.target.value })} /></div>
+        <div><Label htmlFor={`p-${plan.slug}-y`}>Yearly price (₹, blank = not sold yearly)</Label><Input id={`p-${plan.slug}-y`} inputMode="decimal" value={f.year} onChange={(e) => setF({ ...f, year: e.target.value })} /></div>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {LIMIT_ROWS.filter((r) => r.key !== "priority").map((r) => (
+          <div key={r.key}><Label htmlFor={`p-${plan.slug}-${r.key}`}>{r.label}{r.key === "retention_minutes" ? " (minutes)" : r.key === "max_upload_mb" ? " (MB, max 200)" : ""}</Label>
+            <Input id={`p-${plan.slug}-${r.key}`} type="number" min={r.key === "api_daily_jobs" ? 0 : 1} value={Number(f.limits[r.key] ?? 0)} onChange={(e) => setLimit(r.key, Number(e.target.value))} /></div>
+        ))}
+      </div>
+      <Switch id={`p-${plan.slug}-prio`} label="Priority processing (jobs go ahead of free jobs in the queue)" checked={!!f.limits.priority} onChange={(v) => setLimit("priority", v)} />
+      <div><Label htmlFor={`p-${plan.slug}-f`}>Feature bullets on the pricing page (one per line)</Label><Textarea id={`p-${plan.slug}-f`} rows={5} value={f.features} onChange={(e) => setF({ ...f, features: e.target.value })} /></div>
+      <Switch id={`p-${plan.slug}-active`} label="Offered (when off, it disappears from the pricing page; existing passes keep working)" checked={f.active} onChange={(v) => setF({ ...f, active: v })} />
+      <p className={cn("text-xs", "text-zinc-500")}>Limits apply immediately to everyone holding this plan. They never drop below the Free limits in Settings.</p>
+      <Button onClick={save}>Save plan</Button>
+    </CardContent></Card>
+  );
+}

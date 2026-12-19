@@ -1,0 +1,41 @@
+# Admin Guide
+
+Sign in with an account that has a role (or the super admin from the CLI) and open **/admin**. **Two-factor authentication is mandatory for admins:** turn it on at **/account#security** first, and keep the recovery codes somewhere safe. Every action is enforced server-side and recorded in the **Audit log**.
+
+| Section | What you can do | Permission |
+|---|---|---|
+| Dashboard | Jobs in 24 h, failures, top tools, users, open privacy requests, disk, queue, DB size (auto-refresh) | dashboard.view |
+| Jobs | Filter by state, cancel queued/processing jobs. File names are hidden by design | jobs.view / jobs.manage |
+| Users | Search, enable/disable (disabling revokes sessions); super admin assigns roles | users.view / users.manage |
+| Tool catalogue | Show/hide categories and tools, mark popular, reorder | catalogue.manage |
+| Settings | limits, registration, privacy (policy version, grievance contact, GPC), analytics (Umami, GA4), branding | settings.view + per-key permission |
+| Content | Announcements, FAQs (home or per tool slug), override Privacy/Cookies/Terms/Security text (Markdown) | content.manage |
+| Privacy requests | Track data-subject and grievance requests through open → in progress → completed/rejected | privacy.manage |
+| Audit log | Admin and auth events | audit.view |
+| Roles | Create roles, edit their permissions, delete non-built-in roles | super admin |
+| Users → sessions | See a user's active sessions, sign one or all out; reset their two-factor (super admin, not yourself) | security.manage |
+| Security | IP block/allow rules (CIDR or hashed IP, optional expiry; allow beats block), admin IP allow list | security.manage |
+| Email | SMTP server (super admin edits), test email, templates with preview, notification rules and recipients | email.manage |
+| System | Scheduled tasks (backup, retention, image cleanup: last run and result), worker and queue detail, caches, quota reset, application log (redacted), table counts | system.view / system.manage |
+| SEO | Title/description overrides per path | seo.manage |
+| Settings → branding | Colour theme | content.manage |
+
+Roles: **admin** (all permissions), **editor** (content + catalogue), **support** (jobs, users read, privacy requests), **auditor** (read-only). Only the super admin can change roles or set the custom tracking script.
+
+**Locked out?** On the host: `docker compose exec api python -m app.cli reset-mfa --email <addr>` turns two-factor off for one account; `docker compose exec api python -m app.cli unlock-admin` turns off the admin IP allow list and removes all IP rules. Both are audited.
+
+**Checking email:** after setting SMTP, `docker compose exec api python -m app.cli email-check --to <your address>` sends every email template once (with harmless sample values, subject prefixed `[test]`) and prints which ones the server accepted.
+
+**SEO overrides** change the page title and description in the browser. The prerendered HTML is not rewritten, so for crawlers that don't run JavaScript the registry text remains until it is edited in code.
+
+**Changing the policy version** re-prompts every visitor for cookie consent. Do it whenever the Privacy or Cookie policy changes materially.
+
+**Handling a privacy request:** verify the requester controls the email (reply from your mailbox). For erasure of a registered account, ask them to use Account → Delete, or disable the account and delete it via the database with the audit trail noted. Respond within 30 days.
+
+**Plans (Admin → Plans, permission `plans.manage`).** Free is the site-wide limits under Settings → limits (`user_daily_jobs`, `max_upload_mb`, `ocr_max_pages`, …); paid plans (Pro, seeded at ₹99/month, ₹999/year) have their own limits, which never drop below Free. Plans are prepaid passes with no auto-renewal and there is **no online checkout yet**:
+1. Turn on the pricing page (Plans → Pricing page) once your Terms cover paid plans and refunds. It is off by default; while off, `/pricing` is a 404 and requests are refused.
+2. A signed-in, verified user presses *Request Pro*. They get an acknowledgement email; notification recipients get "New Pro plan request" (no user email in it; turn it off under Email → Notifications).
+3. Reply to them from your own mailbox with payment details (UPI or bank transfer).
+4. When the money arrives, press **Grant** on the request (or use *Grant a pass*), record the amount and reference, and save. Their limits change at once and they get a confirmation email. A pass bought before the current one ends starts when it ends.
+5. Seven days before the last pass ends they get a reminder, and a notice when it ends (sent by the API's 5-minute check). **Revoke** (e.g. after a refund) ends a pass immediately; the person is not emailed automatically.
+Passes are kept, without the person's identity, if they delete their account, as a record of what was paid. Pro jobs go to the `jobs_priority` queue, which the worker always empties first.

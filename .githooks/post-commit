@@ -1,0 +1,4 @@
+#!/bin/sh
+# Check every new commit automatically, in the background (see scripts/ci.sh).
+# Turned on once per clone with: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/ci.sh" --background

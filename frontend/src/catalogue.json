@@ -1,0 +1,4989 @@
+{
+ "categories": [
+  {
+   "slug": "pdf",
+   "name": "PDF tools",
+   "description": "Merge, split, compress, protect and convert PDFs."
+  },
+  {
+   "slug": "image",
+   "name": "Image tools",
+   "description": "Resize, compress, crop, rotate and convert images."
+  },
+  {
+   "slug": "json",
+   "name": "JSON tools",
+   "description": "Format, validate, compare and convert JSON."
+  },
+  {
+   "slug": "xml",
+   "name": "XML tools",
+   "description": "Format, validate, query and convert XML safely."
+  },
+  {
+   "slug": "convert",
+   "name": "Converters",
+   "description": "Convert Office documents, text and data formats."
+  },
+  {
+   "slug": "developer",
+   "name": "Developer tools",
+   "description": "Encoders, hashes, UUIDs and timestamps."
+  },
+  {
+   "slug": "archive",
+   "name": "Archive & text",
+   "description": "ZIP files and everyday text utilities."
+  },
+  {
+   "slug": "codes",
+   "name": "QR & barcode tools",
+   "description": "QR codes, password-protected QR codes and barcodes."
+  },
+  {
+   "slug": "calculators",
+   "name": "Calculators",
+   "description": "Units, area, CBM/CFT and currency."
+  }
+ ],
+ "tools": [
+  {
+   "slug": "merge-pdf",
+   "category": "pdf",
+   "path": "/pdf/merge-pdf",
+   "name": "Merge PDF",
+   "short": "Combine multiple PDFs into one document in the order you choose.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 2,
+   "max_files": 20,
+   "options": [],
+   "steps": [
+    "Add between 2 and 20 PDFs.",
+    "Drag them in the list until they are in the order you want; the top file comes first.",
+    "Press Merge PDF and download merged.pdf."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "split-pdf",
+    "rearrange-pages",
+    "compress-pdf"
+   ],
+   "keywords": [
+    "combine pdf",
+    "join pdf"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": false,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "split-pdf",
+   "category": "pdf",
+   "path": "/pdf/split-pdf",
+   "name": "Split PDF",
+   "short": "Split a PDF into single pages or custom ranges, delivered as a ZIP.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "mode",
+     "type": "select",
+     "label": "Split mode",
+     "default": "each",
+     "choices": [
+      {
+       "value": "each",
+       "label": "Every page"
+      },
+      {
+       "value": "ranges",
+       "label": "Custom ranges"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "ranges",
+     "type": "text",
+     "label": "Ranges (one output per range)",
+     "required": false,
+     "help": "e.g. 1-3;4-6;7"
+    }
+   ],
+   "steps": [
+    "Add one PDF.",
+    "Keep \"Every page\" for one file per page, or pick \"Custom ranges\" and separate the parts with semicolons: 1-3;4-6;7 gives three PDFs.",
+    "Download the ZIP with the parts."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "extract-pages",
+    "merge-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "compress-pdf",
+   "category": "pdf",
+   "path": "/pdf/compress-pdf",
+   "name": "Compress PDF",
+   "short": "Reduce PDF file size with Ghostscript while keeping it readable.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "level",
+     "type": "select",
+     "label": "Compression",
+     "default": "ebook",
+     "choices": [
+      {
+       "value": "screen",
+       "label": "Strong (72 dpi)"
+      },
+      {
+       "value": "ebook",
+       "label": "Recommended (150 dpi)"
+      },
+      {
+       "value": "printer",
+       "label": "Light (300 dpi)"
+      },
+      {
+       "value": "target",
+       "label": "Target file size"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "target_kb",
+     "type": "int",
+     "label": "Target size (KB)",
+     "default": 500,
+     "min": 10,
+     "max": 200000,
+     "required": false,
+     "help": "The result will be at or under this size where possible. 1 MB = 1024 KB.",
+     "show_if": {
+      "option": "level",
+      "value": "target"
+     }
+    }
+   ],
+   "steps": [
+    "Add the PDF that is too big.",
+    "\"Recommended\" brings pictures down to 150 dpi. If a form sets a limit, choose \"Target file size\" and type the limit in KB.",
+    "Compare the old and new size under the result before you download it."
+   ],
+   "faqs": [
+    {
+     "q": "Can I compress to an exact size?",
+     "a": "Choose \"Target file size\" and enter the size in KB, for example 200 KB for an upload form. KnowledgeCrate lowers image resolution and quality step by step and keeps the best-looking result that fits. If the PDF is mostly text it may not shrink that far; you then get the smallest readable version and a note saying so."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "merge-pdf",
+    "pdf-to-images"
+   ],
+   "keywords": [
+    "reduce pdf size",
+    "pdf under 200kb",
+    "pdf size reducer"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "extract-pages",
+   "category": "pdf",
+   "path": "/pdf/extract-pages",
+   "name": "Extract pages",
+   "short": "Create a new PDF containing only the pages you select.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "pages",
+     "type": "pages",
+     "label": "Pages to keep",
+     "max": 5000,
+     "required": true,
+     "help": "Page numbers and ranges, e.g. 1-3,5,8-10. Pages start at 1."
+    }
+   ],
+   "steps": [
+    "Add a PDF and wait for the page thumbnails.",
+    "Click the pages you want, or type them, for example 1-3,5.",
+    "Download a new PDF with only those pages, in their original order."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "delete-pages",
+    "split-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "delete-pages",
+   "category": "pdf",
+   "path": "/pdf/delete-pages",
+   "name": "Delete pages",
+   "short": "Remove selected pages from a PDF.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "pages",
+     "type": "pages",
+     "label": "Pages to delete",
+     "max": 5000,
+     "required": true,
+     "help": "Page numbers and ranges, e.g. 1-3,5,8-10. Pages start at 1."
+    }
+   ],
+   "steps": [
+    "Add a PDF to see its pages.",
+    "Click the bin on each page you want gone, or type the page numbers.",
+    "Download the shorter PDF. The file on your device is not touched."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "extract-pages",
+    "rearrange-pages"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "rearrange-pages",
+   "category": "pdf",
+   "path": "/pdf/rearrange-pages",
+   "name": "Rearrange pages",
+   "short": "Drag PDF pages into a new order and drop the ones you don't need.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "order",
+     "type": "pages",
+     "label": "New page order",
+     "max": 5000,
+     "required": true,
+     "help": "Pages in the new order, e.g. 3,1,2,4-10. Pages you leave out are removed."
+    }
+   ],
+   "steps": [
+    "Add a PDF to lay its pages out as thumbnails.",
+    "Drag pages to a new place, or use the arrows. Bin a page to leave it out; you can restore it.",
+    "Download the PDF in the new order."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "rotate-pdf",
+    "delete-pages"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "insert-pages",
+   "category": "pdf",
+   "path": "/pdf/insert-pages",
+   "name": "Insert pages",
+   "short": "Insert the pages of a second PDF into the first at a chosen position.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 2,
+   "max_files": 2,
+   "options": [
+    {
+     "name": "after_page",
+     "type": "int",
+     "label": "Insert after page (0 = at start)",
+     "default": 0,
+     "min": 0,
+     "max": 10000,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add the main PDF first and the PDF to insert second.",
+    "Type the page number after which the second PDF should go. 0 puts it at the very start.",
+    "Download the combined PDF."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "merge-pdf",
+    "rearrange-pages"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "rotate-pdf",
+   "category": "pdf",
+   "path": "/pdf/rotate-pdf",
+   "name": "Rotate PDF",
+   "short": "Rotate all or selected PDF pages by 90, 180 or 270 degrees.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "angle",
+     "type": "select",
+     "label": "Rotation",
+     "default": "90",
+     "choices": [
+      {
+       "value": "90",
+       "label": "90° clockwise"
+      },
+      {
+       "value": "180",
+       "label": "180°"
+      },
+      {
+       "value": "270",
+       "label": "90° anticlockwise"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "pages",
+     "type": "pages",
+     "label": "Pages (blank = all)",
+     "max": 5000,
+     "required": false,
+     "help": "Page numbers and ranges, e.g. 1-3,5,8-10. Pages start at 1."
+    },
+    {
+     "name": "rotations",
+     "type": "text",
+     "label": "Per-page rotation",
+     "max": 10000,
+     "required": false,
+     "help": "Set by the page previews, e.g. 1:90,3:180. Overrides rotation and pages.",
+     "hidden": true
+    }
+   ],
+   "steps": [
+    "Add a PDF.",
+    "Turn single pages with the arrow on their thumbnail, or choose an angle and, if needed, a page list. A blank list turns every page.",
+    "Download the PDF; it now opens the right way up in any reader."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "rearrange-pages"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "resize-pdf",
+   "category": "pdf",
+   "path": "/pdf/resize-pdf",
+   "name": "Resize PDF pages",
+   "short": "Change the page size (A3, A4, A5, Letter, Legal…): scale the content to fit, or keep it the same size and centre it.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "size",
+     "type": "select",
+     "label": "New page size",
+     "default": "a4",
+     "choices": [
+      {
+       "value": "a4",
+       "label": "A4 (210 × 297 mm)"
+      },
+      {
+       "value": "a3",
+       "label": "A3 (297 × 420 mm)"
+      },
+      {
+       "value": "a5",
+       "label": "A5 (148 × 210 mm)"
+      },
+      {
+       "value": "letter",
+       "label": "Letter (8.5 × 11 in)"
+      },
+      {
+       "value": "legal",
+       "label": "Legal (8.5 × 14 in)"
+      },
+      {
+       "value": "tabloid",
+       "label": "Tabloid (11 × 17 in)"
+      },
+      {
+       "value": "custom",
+       "label": "Custom size"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "width_mm",
+     "type": "int",
+     "label": "Width (mm)",
+     "default": 210,
+     "min": 20,
+     "max": 2000,
+     "required": false,
+     "show_if": {
+      "option": "size",
+      "value": "custom"
+     }
+    },
+    {
+     "name": "height_mm",
+     "type": "int",
+     "label": "Height (mm)",
+     "default": 297,
+     "min": 20,
+     "max": 2000,
+     "required": false,
+     "show_if": {
+      "option": "size",
+      "value": "custom"
+     }
+    },
+    {
+     "name": "mode",
+     "type": "select",
+     "label": "Content",
+     "default": "fit",
+     "choices": [
+      {
+       "value": "fit",
+       "label": "Scale to fit (shrink or enlarge), centred"
+      },
+      {
+       "value": "shrink",
+       "label": "Shrink only if too big, otherwise keep size and centre"
+      },
+      {
+       "value": "actual",
+       "label": "Keep the original size, centred (may crop if the new page is smaller)"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "orientation",
+     "type": "select",
+     "label": "Orientation",
+     "default": "auto",
+     "choices": [
+      {
+       "value": "auto",
+       "label": "Same as each page"
+      },
+      {
+       "value": "portrait",
+       "label": "Portrait"
+      },
+      {
+       "value": "landscape",
+       "label": "Landscape"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "margin_mm",
+     "type": "int",
+     "label": "Margin (mm)",
+     "default": 0,
+     "min": 0,
+     "max": 50,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add a PDF.",
+    "Pick the new paper size, then decide whether the content is scaled to fit, only shrunk when it is too big, or left at its own size.",
+    "Set a margin in millimetres if your printer cuts off the edges, then download."
+   ],
+   "faqs": [
+    {
+     "q": "Is the text still sharp?",
+     "a": "Yes. Pages are placed as vectors, so text and drawings are not turned into images. Links, form fields and comments are not carried over."
+    },
+    {
+     "q": "A3 to A4 or A4 to A3?",
+     "a": "Pick the new size and \"Scale to fit\": the content shrinks or grows to fill the new page while keeping its proportions."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "rotate-pdf",
+    "compress-pdf"
+   ],
+   "keywords": [
+    "a3 to a4",
+    "a4 to a3",
+    "legal to a4",
+    "change pdf page size",
+    "scale pdf"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "watermark-pdf",
+   "category": "pdf",
+   "path": "/pdf/watermark-pdf",
+   "name": "Add watermark to PDF",
+   "short": "Stamp text (e.g. CONFIDENTIAL, गोपनीय) or your logo on PDF pages: diagonal, centred, top, bottom or tiled.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf",
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon",
+    "image/svg+xml"
+   ],
+   "extensions": [
+    ".pdf",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".heic",
+    ".heif",
+    ".avif",
+    ".ico",
+    ".svg"
+   ],
+   "min_files": 1,
+   "max_files": 2,
+   "options": [
+    {
+     "name": "kind",
+     "type": "select",
+     "label": "Watermark",
+     "default": "text",
+     "choices": [
+      {
+       "value": "text",
+       "label": "Text"
+      },
+      {
+       "value": "image",
+       "label": "Image or logo (add it with the PDF)"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "text",
+     "type": "text",
+     "label": "Text",
+     "default": "CONFIDENTIAL",
+     "max": 100,
+     "required": false,
+     "show_if": {
+      "option": "kind",
+      "value": "text"
+     }
+    },
+    {
+     "name": "colour",
+     "type": "select",
+     "label": "Colour",
+     "default": "grey",
+     "choices": [
+      {
+       "value": "grey",
+       "label": "Grey"
+      },
+      {
+       "value": "red",
+       "label": "Red"
+      },
+      {
+       "value": "blue",
+       "label": "Blue"
+      },
+      {
+       "value": "green",
+       "label": "Green"
+      },
+      {
+       "value": "black",
+       "label": "Black"
+      }
+     ],
+     "required": false,
+     "show_if": {
+      "option": "kind",
+      "value": "text"
+     }
+    },
+    {
+     "name": "position",
+     "type": "select",
+     "label": "Position",
+     "default": "diagonal",
+     "choices": [
+      {
+       "value": "diagonal",
+       "label": "Diagonal across the page"
+      },
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "top",
+       "label": "Top"
+      },
+      {
+       "value": "bottom",
+       "label": "Bottom"
+      },
+      {
+       "value": "tiled",
+       "label": "Repeated (tiled)"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "size",
+     "type": "select",
+     "label": "Size",
+     "default": "medium",
+     "choices": [
+      {
+       "value": "small",
+       "label": "Small"
+      },
+      {
+       "value": "medium",
+       "label": "Medium"
+      },
+      {
+       "value": "large",
+       "label": "Large"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "opacity",
+     "type": "int",
+     "label": "Opacity (%)",
+     "default": 30,
+     "min": 5,
+     "max": 100,
+     "required": false,
+     "help": "Lower is fainter. 20–40% keeps the page readable."
+    },
+    {
+     "name": "layer",
+     "type": "select",
+     "label": "Layer",
+     "default": "over",
+     "choices": [
+      {
+       "value": "over",
+       "label": "On top of the content"
+      },
+      {
+       "value": "under",
+       "label": "Behind the content (hidden by solid backgrounds, e.g. scans)"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "pages",
+     "type": "pages",
+     "label": "Pages (blank = all)",
+     "max": 5000,
+     "required": false,
+     "help": "Page numbers and ranges, e.g. 1-3,5,8-10. Pages start at 1."
+    }
+   ],
+   "steps": [
+    "Add your PDF. For a logo, add the image along with it.",
+    "Type the text or switch to \"Image or logo\", then set position, size and opacity. 20–40% keeps the page readable.",
+    "Limit it to certain pages if you like, and download the stamped PDF."
+   ],
+   "faqs": [
+    {
+     "q": "Can it be removed?",
+     "a": "A watermark is added on top of (or under) the page content as a separate layer. It discourages copying but anyone with a PDF editor can remove it; it is not protection. For that, use Protect PDF."
+    },
+    {
+     "q": "Which languages work?",
+     "a": "Latin, Hindi and other Indian scripts, Arabic and Hebrew text are drawn with Noto fonts and shaped correctly."
+    },
+    {
+     "q": "Which image works best?",
+     "a": "A PNG logo with a transparent background. JPG, WebP, SVG and other images also work."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "page-numbers-pdf",
+    "protect-pdf"
+   ],
+   "keywords": [
+    "watermark pdf",
+    "add logo to pdf",
+    "confidential stamp pdf",
+    "draft watermark"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "page-numbers-pdf",
+   "category": "pdf",
+   "path": "/pdf/page-numbers-pdf",
+   "name": "Add page numbers to PDF",
+   "short": "Number the pages of a PDF: position, style (1, Page 1 of 10…), start number, skip the cover.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "position",
+     "type": "select",
+     "label": "Position",
+     "default": "bottom-center",
+     "choices": [
+      {
+       "value": "bottom-center",
+       "label": "Bottom centre"
+      },
+      {
+       "value": "bottom-right",
+       "label": "Bottom right"
+      },
+      {
+       "value": "bottom-left",
+       "label": "Bottom left"
+      },
+      {
+       "value": "top-center",
+       "label": "Top centre"
+      },
+      {
+       "value": "top-right",
+       "label": "Top right"
+      },
+      {
+       "value": "top-left",
+       "label": "Top left"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "format",
+     "type": "select",
+     "label": "Style",
+     "default": "n",
+     "choices": [
+      {
+       "value": "n",
+       "label": "1"
+      },
+      {
+       "value": "page_n",
+       "label": "Page 1"
+      },
+      {
+       "value": "page_n_of",
+       "label": "Page 1 of 10"
+      },
+      {
+       "value": "n_of",
+       "label": "1 / 10"
+      },
+      {
+       "value": "dash",
+       "label": "- 1 -"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "start_at",
+     "type": "int",
+     "label": "First number",
+     "default": 1,
+     "min": 0,
+     "max": 100000,
+     "required": false
+    },
+    {
+     "name": "skip_first",
+     "type": "bool",
+     "label": "Don't number the first page (cover)",
+     "default": false,
+     "required": false
+    },
+    {
+     "name": "font_size",
+     "type": "int",
+     "label": "Text size (pt)",
+     "default": 11,
+     "min": 6,
+     "max": 48,
+     "required": false
+    },
+    {
+     "name": "margin_mm",
+     "type": "int",
+     "label": "Distance from the edge (mm)",
+     "default": 12,
+     "min": 3,
+     "max": 50,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add a PDF.",
+    "Choose the corner or centre, and a style such as 1 or Page 1 of 10.",
+    "Has the file a cover? Turn on \"Don't number the first page\", or set a different first number, then download."
+   ],
+   "faqs": [
+    {
+     "q": "Does it change my pages?",
+     "a": "No. The numbers are added as text on each page; the existing content stays as it is."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "watermark-pdf",
+    "merge-pdf"
+   ],
+   "keywords": [
+    "add page numbers to pdf",
+    "number pdf pages",
+    "pdf pagination"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "pdf-to-text",
+   "category": "pdf",
+   "path": "/pdf/pdf-to-text",
+   "name": "PDF to text",
+   "short": "Extract the text of a PDF into a plain .txt file (UTF-8, all languages).",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "pages",
+     "type": "pages",
+     "label": "Pages (blank = all)",
+     "max": 5000,
+     "required": false,
+     "help": "Page numbers and ranges, e.g. 1-3,5,8-10. Pages start at 1."
+    },
+    {
+     "name": "page_breaks",
+     "type": "bool",
+     "label": "Mark where each page starts",
+     "default": true,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add a PDF that has real text in it, not a scan.",
+    "Leave the page box blank for everything, or list pages. \"Mark where each page starts\" puts a line before each page.",
+    "Download the .txt file. The note under it tells you if some pages had no text."
+   ],
+   "faqs": [
+    {
+     "q": "My PDF is scanned. Why is the result empty?",
+     "a": "Scanned pages are pictures with no text inside. Run OCR PDF first to add a text layer, then extract the text."
+    },
+    {
+     "q": "Is the layout kept?",
+     "a": "The text is in reading order, top to bottom. Columns and tables become plain lines; use PDF to Word or PDF to Excel to keep more structure."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "ocr-pdf",
+    "pdf-to-word"
+   ],
+   "keywords": [
+    "pdf to txt",
+    "extract text from pdf",
+    "copy text from pdf"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "text/plain"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "protect-pdf",
+   "category": "pdf",
+   "path": "/pdf/protect-pdf",
+   "name": "Protect PDF",
+   "short": "Encrypt a PDF with a password (AES-256).",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "password",
+     "type": "password",
+     "label": "Password",
+     "min": 6,
+     "max": 128,
+     "required": true
+    }
+   ],
+   "steps": [
+    "Add the PDF you want to lock.",
+    "Type a password of 6 characters or more and keep a copy of it: we can't recover it for you.",
+    "Download the encrypted PDF and send the password separately."
+   ],
+   "faqs": [
+    {
+     "q": "Do you keep my password?",
+     "a": "No. The password is used once to encrypt the file and is removed from the job record when processing finishes."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "unlock-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "unlock-pdf",
+   "category": "pdf",
+   "path": "/pdf/unlock-pdf",
+   "name": "Unlock PDF",
+   "short": "Remove password protection from a PDF you have the password for.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "password",
+     "type": "password",
+     "label": "Current password",
+     "max": 128,
+     "required": true
+    }
+   ],
+   "steps": [
+    "Add the locked PDF.",
+    "Type the password you normally open it with.",
+    "Download a copy that opens without asking for one."
+   ],
+   "faqs": [
+    {
+     "q": "Can you crack a PDF password?",
+     "a": "No. You must supply the correct password. KnowledgeCrate does not attempt to break encryption."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "protect-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "pdf-to-images",
+   "category": "pdf",
+   "path": "/pdf/pdf-to-images",
+   "name": "PDF to images",
+   "short": "Render each PDF page as a JPG or PNG image.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "format",
+     "type": "select",
+     "label": "Image format",
+     "default": "jpeg",
+     "choices": [
+      {
+       "value": "jpeg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "dpi",
+     "type": "select",
+     "label": "Resolution",
+     "default": "150",
+     "choices": [
+      {
+       "value": "72",
+       "label": "72 dpi"
+      },
+      {
+       "value": "150",
+       "label": "150 dpi"
+      },
+      {
+       "value": "300",
+       "label": "300 dpi"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add a PDF of up to 200 pages.",
+    "Choose JPG for small files or PNG for crisp text and line art. 150 dpi suits screens; 300 dpi suits printing.",
+    "One page downloads as a single picture, several pages as a ZIP."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "images-to-pdf",
+    "compress-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "images-to-pdf",
+   "category": "pdf",
+   "path": "/pdf/images-to-pdf",
+   "name": "Images to PDF",
+   "short": "Combine any images (JPG, PNG, WebP, HEIC, AVIF, SVG, TIFF, GIF, BMP, ICO) into one PDF.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon",
+    "image/svg+xml"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".heic",
+    ".heif",
+    ".avif",
+    ".ico",
+    ".svg"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "page_size",
+     "type": "select",
+     "label": "Page size",
+     "default": "fit",
+     "choices": [
+      {
+       "value": "fit",
+       "label": "Fit image"
+      },
+      {
+       "value": "a4",
+       "label": "A4"
+      },
+      {
+       "value": "letter",
+       "label": "Letter"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add up to 20 pictures. Formats can be mixed, iPhone HEIC photos included.",
+    "Drag them into order; each becomes one page.",
+    "\"Fit image\" makes each page as big as its picture. A4 and Letter add a small margin and turn sideways for wide pictures."
+   ],
+   "faqs": [
+    {
+     "q": "Can I convert iPhone photos (HEIC)?",
+     "a": "Yes. HEIC/HEIF, AVIF and SVG are supported along with the usual formats. SVGs stay sharp (vector) in the PDF; they must be self-contained, without links to outside files."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "pdf-to-images",
+    "merge-pdf"
+   ],
+   "keywords": [
+    "jpg to pdf",
+    "png to pdf",
+    "heic to pdf",
+    "svg to pdf",
+    "any image to pdf"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": false,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon",
+     "image/svg+xml"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp",
+     ".gif",
+     ".bmp",
+     ".tif",
+     ".tiff",
+     ".heic",
+     ".heif",
+     ".avif",
+     ".ico",
+     ".svg"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "jpg-to-pdf",
+   "category": "pdf",
+   "path": "/pdf/jpg-to-pdf",
+   "name": "JPG to PDF",
+   "short": "Convert JPG photos into a PDF.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "page_size",
+     "type": "select",
+     "label": "Page size",
+     "default": "fit",
+     "choices": [
+      {
+       "value": "fit",
+       "label": "Fit image"
+      },
+      {
+       "value": "a4",
+       "label": "A4"
+      },
+      {
+       "value": "letter",
+       "label": "Letter"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add your JPG photos, up to 20 at once.",
+    "Put them in page order and choose A4 or Letter if the PDF will be printed.",
+    "Download one PDF. Photos taken sideways are turned upright using the camera's own marker."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "png-to-pdf",
+    "images-to-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": false,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "image/jpeg"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "png-to-pdf",
+   "category": "pdf",
+   "path": "/pdf/png-to-pdf",
+   "name": "PNG to PDF",
+   "short": "Convert PNG images into a PDF.",
+   "mode": "job",
+   "accepts": [
+    "image/png"
+   ],
+   "extensions": [
+    ".png"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "page_size",
+     "type": "select",
+     "label": "Page size",
+     "default": "fit",
+     "choices": [
+      {
+       "value": "fit",
+       "label": "Fit image"
+      },
+      {
+       "value": "a4",
+       "label": "A4"
+      },
+      {
+       "value": "letter",
+       "label": "Letter"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add up to 20 PNG files, such as screenshots.",
+    "Sort them, then keep \"Fit image\" so each screenshot fills its page exactly.",
+    "Download the PDF."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "jpg-to-pdf",
+    "images-to-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": false,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "image/png"
+    ],
+    "extensions": [
+     ".png"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "ocr-pdf",
+   "category": "pdf",
+   "path": "/pdf/ocr-pdf",
+   "name": "OCR PDF",
+   "short": "Make scanned PDFs searchable with Tesseract OCR in 18 languages, including 10 Indian languages.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "language",
+     "type": "select",
+     "label": "Document language",
+     "default": "eng",
+     "choices": [
+      {
+       "value": "eng",
+       "label": "English"
+      },
+      {
+       "value": "hin",
+       "label": "Hindi (हिन्दी)"
+      },
+      {
+       "value": "ben",
+       "label": "Bengali (বাংলা)"
+      },
+      {
+       "value": "mar",
+       "label": "Marathi (मराठी)"
+      },
+      {
+       "value": "tel",
+       "label": "Telugu (తెలుగు)"
+      },
+      {
+       "value": "tam",
+       "label": "Tamil (தமிழ்)"
+      },
+      {
+       "value": "guj",
+       "label": "Gujarati (ગુજરાતી)"
+      },
+      {
+       "value": "urd",
+       "label": "Urdu (اردو)"
+      },
+      {
+       "value": "kan",
+       "label": "Kannada (ಕನ್ನಡ)"
+      },
+      {
+       "value": "ori",
+       "label": "Odia (ଓଡ଼ିଆ)"
+      },
+      {
+       "value": "mal",
+       "label": "Malayalam (മലയാളം)"
+      },
+      {
+       "value": "chi_sim",
+       "label": "Chinese, simplified (简体中文)"
+      },
+      {
+       "value": "chi_tra",
+       "label": "Chinese, traditional (繁體中文)"
+      },
+      {
+       "value": "spa",
+       "label": "Spanish (Español)"
+      },
+      {
+       "value": "ara",
+       "label": "Arabic (العربية)"
+      },
+      {
+       "value": "fra",
+       "label": "French (Français)"
+      },
+      {
+       "value": "por",
+       "label": "Portuguese (Português)"
+      },
+      {
+       "value": "rus",
+       "label": "Russian (Русский)"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "with_english",
+     "type": "bool",
+     "label": "The document also contains English text",
+     "default": true,
+     "required": false,
+     "help": "Recognises both languages. Slower; turn off for documents with no English.",
+     "show_if": {
+      "option": "language",
+      "value": "!eng"
+     }
+    }
+   ],
+   "steps": [
+    "Add a scanned PDF.",
+    "Set the language the document is written in. For mixed Hindi and English papers, leave \"also contains English\" on.",
+    "Download a PDF that looks the same, but whose text you can search and copy."
+   ],
+   "faqs": [
+    {
+     "q": "Which languages are supported?",
+     "a": "English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Chinese (simplified and traditional), Spanish, Arabic, French, Portuguese and Russian."
+    },
+    {
+     "q": "Is there a page limit?",
+     "a": "OCR is slow on a small server, so it is limited to 30 pages per file."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "pdf-to-word"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "pdf-to-word",
+   "category": "pdf",
+   "path": "/pdf/pdf-to-word",
+   "name": "PDF to Word",
+   "short": "Extract PDF text and paragraphs into an editable DOCX.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a PDF with selectable text. Scans need OCR PDF first.",
+    "Press PDF to Word; there is nothing to set.",
+    "Open the DOCX and check it: text, font size, bold and italic are carried over, but pictures and column layouts are not."
+   ],
+   "faqs": [
+    {
+     "q": "Will the layout be identical?",
+     "a": "No. Text and paragraph order are kept; complex layouts, columns and images are simplified. Scanned PDFs need OCR first."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "ocr-pdf",
+    "word-to-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "pdf-to-excel",
+   "category": "pdf",
+   "path": "/pdf/pdf-to-excel",
+   "name": "PDF to Excel",
+   "short": "Extract tables from a PDF into an XLSX workbook.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a PDF of up to 100 pages with tables in it.",
+    "Press PDF to Excel. Each table found gets its own sheet: P2-T1 is the first table on page 2.",
+    "Check the numbers in the XLSX before you use them, above all where cells were merged."
+   ],
+   "faqs": [
+    {
+     "q": "What if no tables are detected?",
+     "a": "Each page's text lines are placed in rows of a sheet instead, so nothing is lost."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "excel-to-pdf",
+    "pdf-to-word"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "pdf-to-powerpoint",
+   "category": "pdf",
+   "path": "/pdf/pdf-to-powerpoint",
+   "name": "PDF to PowerPoint",
+   "short": "Turn each PDF page into a PowerPoint slide.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a PDF of up to 100 pages.",
+    "Press PDF to PowerPoint. The slides take the shape of the first page.",
+    "Open the PPTX. Each page is a picture on its slide, so you can add notes or shapes on top but not edit the words."
+   ],
+   "faqs": [
+    {
+     "q": "Is the slide text editable?",
+     "a": "No. Each slide contains a high-resolution image of the page."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "powerpoint-to-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "resize-image",
+   "category": "image",
+   "path": "/image/resize-image",
+   "name": "Resize image",
+   "short": "Change image width and height in pixels or by percentage.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "width",
+     "type": "int",
+     "label": "Width (px, 0 = auto)",
+     "default": 0,
+     "min": 0,
+     "max": 10000,
+     "required": false
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "label": "Height (px, 0 = auto)",
+     "default": 0,
+     "min": 0,
+     "max": 10000,
+     "required": false
+    },
+    {
+     "name": "percent",
+     "type": "int",
+     "label": "Or scale % (0 = use pixels)",
+     "default": 0,
+     "min": 0,
+     "max": 400,
+     "required": false
+    },
+    {
+     "name": "keep_ratio",
+     "type": "bool",
+     "label": "Keep aspect ratio",
+     "default": true,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add up to 20 JPG, PNG or WebP pictures.",
+    "Type a width or a height and leave the other at 0, or use a percentage, which takes priority over pixels.",
+    "With \"Keep aspect ratio\" on, pictures fit inside your size without stretching. Several files come back as a ZIP."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "compress-image",
+    "crop-image"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "compress-image",
+   "category": "image",
+   "path": "/image/compress-image",
+   "name": "Compress image",
+   "short": "Shrink JPG, PNG and WebP files with adjustable quality.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "quality",
+     "type": "int",
+     "label": "Quality (10–95)",
+     "default": 75,
+     "min": 10,
+     "max": 95,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add up to 20 pictures.",
+    "Start at quality 75. Go lower for web thumbnails and higher for photos you will print.",
+    "For PNG, any quality under 90 cuts the picture to 256 colours: good for logos and screenshots, less so for photos."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "resize-image",
+    "convert-image"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "crop-image",
+   "category": "image",
+   "path": "/image/crop-image",
+   "name": "Crop image",
+   "short": "Crop an image to an exact pixel rectangle.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "left",
+     "type": "int",
+     "label": "Left (px)",
+     "default": 0,
+     "min": 0,
+     "max": 100000,
+     "required": false
+    },
+    {
+     "name": "top",
+     "type": "int",
+     "label": "Top (px)",
+     "default": 0,
+     "min": 0,
+     "max": 100000,
+     "required": false
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "label": "Width (px)",
+     "default": 100,
+     "min": 1,
+     "max": 100000,
+     "required": true
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "label": "Height (px)",
+     "default": 100,
+     "min": 1,
+     "max": 100000,
+     "required": true
+    }
+   ],
+   "steps": [
+    "Add one picture.",
+    "Drag the box over the part to keep and pull its edges, or type exact pixel values.",
+    "Download the cropped picture in the same format."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "resize-image",
+    "image-dimensions"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "rotate-image",
+   "category": "image",
+   "path": "/image/rotate-image",
+   "name": "Rotate image",
+   "short": "Rotate or flip images.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "angle",
+     "type": "select",
+     "label": "Rotation",
+     "default": "90",
+     "choices": [
+      {
+       "value": "90",
+       "label": "90° clockwise"
+      },
+      {
+       "value": "180",
+       "label": "180°"
+      },
+      {
+       "value": "270",
+       "label": "90° anticlockwise"
+      },
+      {
+       "value": "flip_h",
+       "label": "Flip horizontal"
+      },
+      {
+       "value": "flip_v",
+       "label": "Flip vertical"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add up to 20 pictures.",
+    "Choose a quarter turn, a half turn, or a left-right or top-bottom flip. The preview shows the result.",
+    "Download them. The same change is made to every picture in the batch."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "crop-image"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "convert-image",
+   "category": "image",
+   "path": "/image/convert-image",
+   "name": "Convert image",
+   "short": "Convert any image (incl. HEIC, AVIF, TIFF) to JPG, PNG or WebP; batch up to 20 files.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".heic",
+    ".heif",
+    ".avif",
+    ".ico"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "format",
+     "type": "select",
+     "label": "Output format",
+     "default": "png",
+     "choices": [
+      {
+       "value": "jpeg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add up to 20 pictures in any mix of formats, HEIC, AVIF and TIFF included.",
+    "Pick JPG, PNG or WebP as the output.",
+    "Download the results. JPG has no transparency, so clear areas turn white."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "jpg-to-png",
+    "png-to-jpg",
+    "webp-converter"
+   ],
+   "keywords": [
+    "batch image conversion"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp",
+     ".gif",
+     ".bmp",
+     ".tif",
+     ".tiff",
+     ".heic",
+     ".heif",
+     ".avif",
+     ".ico"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "jpg-to-png",
+   "category": "image",
+   "path": "/image/jpg-to-png",
+   "name": "JPG to PNG",
+   "short": "Convert JPG photos to lossless PNG.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [],
+   "steps": [
+    "Add your JPG files.",
+    "Press JPG to PNG. There are no settings.",
+    "Download the PNGs. They won't look sharper than the JPGs and will often be larger, but saving them again loses nothing."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "png-to-jpg",
+    "convert-image"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp"
+    ],
+    "takes": [
+     "image/jpeg"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "png-to-jpg",
+   "category": "image",
+   "path": "/image/png-to-jpg",
+   "name": "PNG to JPG",
+   "short": "Convert PNG images to smaller JPG files.",
+   "mode": "job",
+   "accepts": [
+    "image/png"
+   ],
+   "extensions": [
+    ".png"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [],
+   "steps": [
+    "Add your PNG files.",
+    "Press PNG to JPG. Transparent areas are filled with white.",
+    "Download the JPGs, which are usually far smaller for photos."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "jpg-to-png",
+    "compress-image"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp"
+    ],
+    "takes": [
+     "image/png"
+    ],
+    "extensions": [
+     ".png"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "webp-converter",
+   "category": "image",
+   "path": "/image/webp-converter",
+   "name": "WebP converter",
+   "short": "Convert images to or from WebP.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "format",
+     "type": "select",
+     "label": "Output format",
+     "default": "webp",
+     "choices": [
+      {
+       "value": "jpeg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add JPG, PNG or WebP files.",
+    "Choose WebP to make pictures lighter for a website, or JPG or PNG to open a WebP in older software.",
+    "Download the converted files. Camera data such as GPS position is left out."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "convert-image"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "image-dimensions",
+   "category": "image",
+   "path": "/image/image-dimensions",
+   "name": "Image dimensions",
+   "short": "See an image's width, height, type and size instantly.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Choose up to 20 pictures from your device.",
+    "Read off width and height in pixels, the file type, the size in KB and the width-to-height ratio."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "resize-image",
+    "crop-image"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "ico-generator",
+   "category": "image",
+   "path": "/image/ico-generator",
+   "name": "ICO file generator",
+   "short": "Turn any image into a Windows .ico icon with all standard sizes.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon",
+    "image/svg+xml"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".heic",
+    ".heif",
+    ".avif",
+    ".ico",
+    ".svg"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "sizes",
+     "type": "select",
+     "label": "Icon sizes",
+     "default": "all",
+     "choices": [
+      {
+       "value": "all",
+       "label": "16 to 256 px (all standard sizes)"
+      },
+      {
+       "value": "small",
+       "label": "16, 32, 48 px"
+      },
+      {
+       "value": "large",
+       "label": "256 px only"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "fit",
+     "type": "select",
+     "label": "Non-square images",
+     "default": "contain",
+     "choices": [
+      {
+       "value": "contain",
+       "label": "Fit inside, transparent padding"
+      },
+      {
+       "value": "cover",
+       "label": "Crop to a centred square"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add a picture, ideally a square one.",
+    "Keep all seven sizes for a Windows program icon, or take 16, 32 and 48 px for a website. Choose padding or cropping if it isn't square.",
+    "Download the .ico file."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "favicon-generator",
+    "convert-image"
+   ],
+   "keywords": [
+    "png to ico",
+    "jpg to ico",
+    "icon converter"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/x-icon"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon",
+     "image/svg+xml"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp",
+     ".gif",
+     ".bmp",
+     ".tif",
+     ".tiff",
+     ".heic",
+     ".heif",
+     ".avif",
+     ".ico",
+     ".svg"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "favicon-generator",
+   "category": "image",
+   "path": "/image/favicon-generator",
+   "name": "Favicon generator",
+   "short": "Create a complete favicon set (ICO, PNGs, Apple touch icon, web manifest) from any image.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon",
+    "image/svg+xml"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".heic",
+    ".heif",
+    ".avif",
+    ".ico",
+    ".svg"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "fit",
+     "type": "select",
+     "label": "Non-square images",
+     "default": "contain",
+     "choices": [
+      {
+       "value": "contain",
+       "label": "Fit inside, transparent padding"
+      },
+      {
+       "value": "cover",
+       "label": "Crop to a centred square"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "background",
+     "type": "text",
+     "label": "Apple touch icon background",
+     "default": "#ffffff",
+     "max": 7,
+     "required": false,
+     "help": "Hex colour such as #ffffff. iPhones don't show transparency."
+    },
+    {
+     "name": "app_name",
+     "type": "text",
+     "label": "Site name (for the web manifest)",
+     "max": 60,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add your logo. A square SVG or a PNG of at least 512 px gives the cleanest result.",
+    "Set the colour behind the Apple touch icon and, if you like, your site's name.",
+    "Unzip the download into your site's root folder and paste the lines from head-tags.html into <head>."
+   ],
+   "faqs": [
+    {
+     "q": "What do I get?",
+     "a": "A ZIP with favicon.ico (16/32/48 px), 16 and 32 px PNGs, a 180 px Apple touch icon, 192 and 512 px Android icons, site.webmanifest and the HTML tags to paste into your page's <head>."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "ico-generator",
+    "resize-image"
+   ],
+   "keywords": [
+    "favicon maker",
+    "favicon from png",
+    "apple touch icon"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/zip"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon",
+     "image/svg+xml"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp",
+     ".gif",
+     ".bmp",
+     ".tif",
+     ".tiff",
+     ".heic",
+     ".heif",
+     ".avif",
+     ".ico",
+     ".svg"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "image-to-pdf",
+   "category": "image",
+   "path": "/image/image-to-pdf",
+   "name": "Image to PDF",
+   "short": "Put one or more images into a PDF.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon",
+    "image/svg+xml"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".heic",
+    ".heif",
+    ".avif",
+    ".ico",
+    ".svg"
+   ],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [
+    {
+     "name": "page_size",
+     "type": "select",
+     "label": "Page size",
+     "default": "fit",
+     "choices": [
+      {
+       "value": "fit",
+       "label": "Fit image"
+      },
+      {
+       "value": "a4",
+       "label": "A4"
+      },
+      {
+       "value": "letter",
+       "label": "Letter"
+      }
+     ],
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add one picture or up to 20.",
+    "Choose a page that matches the picture, or A4 or Letter.",
+    "Download the PDF."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "pdf-to-images"
+   ],
+   "keywords": [],
+   "input": "files",
+   "canonical": "/pdf/images-to-pdf",
+   "workflow": {
+    "each": false,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon",
+     "image/svg+xml"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp",
+     ".gif",
+     ".bmp",
+     ".tif",
+     ".tiff",
+     ".heic",
+     ".heif",
+     ".avif",
+     ".ico",
+     ".svg"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "json-formatter",
+   "category": "json",
+   "path": "/json/json-formatter",
+   "name": "JSON formatter & beautifier",
+   "short": "Pretty-print JSON with your choice of indentation.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste JSON on the left.",
+    "Indent by 2 spaces, 4 spaces or a tab.",
+    "Copy the result or save it as formatted.json. If the JSON is broken, you see the line and column instead."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "json-validator",
+    "json-minifier",
+    "json-viewer"
+   ],
+   "keywords": [
+    "json beautifier",
+    "pretty print json"
+   ],
+   "input": "files",
+   "popular": true
+  },
+  {
+   "slug": "json-minifier",
+   "category": "json",
+   "path": "/json/json-minifier",
+   "name": "JSON minifier",
+   "short": "Remove whitespace to make JSON compact.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste JSON on the left.",
+    "The right side holds the same data on one line, and the character counts show how much you saved.",
+    "Copy it or save minified.json."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "json-formatter"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "json-validator",
+   "category": "json",
+   "path": "/json/json-validator",
+   "name": "JSON validator",
+   "short": "Check JSON syntax and see the exact error position.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste the JSON you want to check.",
+    "It is checked as you type. A mistake is reported with its line and column, for example a comma after the last item."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "json-formatter"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": true
+  },
+  {
+   "slug": "json-compare",
+   "category": "json",
+   "path": "/json/json-compare",
+   "name": "JSON compare",
+   "short": "Find the differences between two JSON documents.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste the old JSON on the left and the new one on the right.",
+    "Read the table: each row gives the path, such as $.b[2], and whether the value was added, removed or changed.",
+    "Key order is ignored. The order of items in an array is not."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "text-compare"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "json-sort-keys",
+   "category": "json",
+   "path": "/json/json-sort-keys",
+   "name": "Sort JSON keys",
+   "short": "Sort object keys alphabetically, recursively.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste JSON on the left.",
+    "Keys are sorted A to Z at every level; arrays keep their order.",
+    "Save sorted.json. Two sorted files are much easier to compare in Git."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "json-formatter"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "json-escape",
+   "category": "json",
+   "path": "/json/json-escape",
+   "name": "JSON escape / unescape",
+   "short": "Escape text into a JSON string literal, or reverse it.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste plain text and keep Escape on to get it ready for a JSON string.",
+    "Switch to Unescape to turn \\n, \\\" and \\u codes back into normal text.",
+    "Copy the result."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "html-escape"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "json-to-csv",
+   "category": "json",
+   "path": "/json/json-to-csv",
+   "name": "JSON to CSV",
+   "short": "Convert an array of JSON objects to CSV.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste a JSON array of objects.",
+    "Choose comma, semicolon or tab. Excel in many European settings expects a semicolon.",
+    "Save data.csv. Nested values get their own columns, and missing ones are left empty."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "csv-to-json"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "csv-to-json",
+   "category": "json",
+   "path": "/json/csv-to-json",
+   "name": "CSV to JSON",
+   "short": "Convert CSV with a header row into JSON.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste CSV with the column names in the first row.",
+    "Pick the delimiter the file uses.",
+    "Save data.json. Numbers and true/false become real JSON values, so a code like 00123 loses its zeros."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "json-to-csv"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "json-to-xml",
+   "category": "json",
+   "path": "/json/json-to-xml",
+   "name": "JSON to XML",
+   "short": "Convert JSON into well-formed XML.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste JSON on the left.",
+    "Name the root element; it is \"root\" unless you change it.",
+    "Save data.xml. Keys that aren't allowed as XML names are adjusted with underscores."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "xml-to-json"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "json-viewer",
+   "category": "json",
+   "path": "/json/json-viewer",
+   "name": "JSON viewer",
+   "short": "Explore JSON as a collapsible tree.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste JSON on the left.",
+    "Click a name in the tree to open or close it. The number beside it is how many items it holds."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "json-formatter"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "xml-formatter",
+   "category": "xml",
+   "path": "/xml/xml-formatter",
+   "name": "XML formatter & beautifier",
+   "short": "Indent and pretty-print XML.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste XML on the left.",
+    "It is indented by two spaces per level as you type.",
+    "Copy it or save formatted.xml."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "xml-validator",
+    "xml-minifier"
+   ],
+   "keywords": [
+    "xml beautifier"
+   ],
+   "input": "files",
+   "popular": true
+  },
+  {
+   "slug": "xml-minifier",
+   "category": "xml",
+   "path": "/xml/xml-minifier",
+   "name": "XML minifier",
+   "short": "Strip insignificant whitespace from XML.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste XML on the left.",
+    "Blank space between tags and all comments are removed.",
+    "Save minified.xml. Keep the original if you need the comments."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "xml-formatter"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "xml-validator",
+   "category": "xml",
+   "path": "/xml/xml-validator",
+   "name": "XML validator",
+   "short": "Check that XML is well-formed and see where it breaks.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste your XML.",
+    "A green line means it is well-formed; otherwise the parser's message says where it stopped.",
+    "To check it against a schema as well, use the XSD validator."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "xsd-validator"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "xml-to-json",
+   "category": "xml",
+   "path": "/xml/xml-to-json",
+   "name": "XML to JSON",
+   "short": "Convert XML into JSON.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste XML on the left.",
+    "Attributes become keys that start with @, and repeated tags become arrays.",
+    "Save data.json. A tag that appears only once is not an array, so allow for both in your code."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "json-to-xml"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "xml-compare",
+   "category": "xml",
+   "path": "/xml/xml-compare",
+   "name": "XML compare",
+   "short": "Compare two XML documents after normalising formatting.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste the original XML and the changed version.",
+    "Both are formatted the same way first, so different indentation doesn't count as a change.",
+    "Lines marked + were added and lines marked − were removed."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "text-compare"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "xml-escape",
+   "category": "xml",
+   "path": "/xml/xml-escape",
+   "name": "XML escape / unescape",
+   "short": "Escape or unescape XML special characters.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste text and keep Escape on to make &, <, > and quotes safe inside XML.",
+    "Use Unescape to go from &amp; back to a plain &.",
+    "Copy the result."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "html-escape"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "xml-viewer",
+   "category": "xml",
+   "path": "/xml/xml-viewer",
+   "name": "XML viewer",
+   "short": "Explore XML as a collapsible tree with attributes, counts and search.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste XML to see it as a tree.",
+    "Type in the search box to highlight matching tags, attributes and text.",
+    "Use Expand all for small files. The line below shows the number of elements and the depth."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "xml-formatter",
+    "xpath-query"
+   ],
+   "keywords": [
+    "xml tree viewer",
+    "view xml online"
+   ],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "xpath-query",
+   "category": "xml",
+   "path": "/xml/xpath-query",
+   "name": "XPath query",
+   "short": "Run XPath 1.0 expressions against XML.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste the XML you want to search.",
+    "Type an XPath 1.0 expression. The sample //book[price > 10]/title/text() lists the titles of books over 10.",
+    "Matches appear one per line with a count."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "xml-formatter"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "xsd-validator",
+   "category": "xml",
+   "path": "/xml/xsd-validator",
+   "name": "XSD validator",
+   "short": "Validate XML against an XML Schema (XSD).",
+   "mode": "api",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste the XML on the left and its schema on the right.",
+    "Press Validate. Both are sent to our server, checked in memory and dropped.",
+    "Fix the errors listed by line and column, then validate again."
+   ],
+   "faqs": [
+    {
+     "q": "Are external schemas or entities loaded?",
+     "a": "No. External entities, DTDs, network access and xs:import/xs:include of remote files are disabled for security."
+    },
+    {
+     "q": "Is my XML stored?",
+     "a": "No. It is validated in memory and discarded immediately."
+    }
+   ],
+   "related": [
+    "xml-validator"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "word-to-pdf",
+   "category": "convert",
+   "path": "/convert/word-to-pdf",
+   "name": "Word to PDF",
+   "short": "Convert DOCX, DOC, ODT and RTF documents to PDF with LibreOffice.",
+   "mode": "job",
+   "accepts": [
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/msword",
+    "application/vnd.oasis.opendocument.text",
+    "application/rtf"
+   ],
+   "extensions": [
+    ".docx",
+    ".doc",
+    ".odt",
+    ".rtf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a DOCX, DOC, ODT or RTF file.",
+    "Press Word to PDF. LibreOffice does the conversion on our server.",
+    "Look through the PDF: if the document uses a font we don't have, a similar one is used and lines may break differently."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "pdf-to-word",
+    "excel-to-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "application/msword",
+     "application/vnd.oasis.opendocument.text",
+     "application/rtf"
+    ],
+    "extensions": [
+     ".docx",
+     ".doc",
+     ".odt",
+     ".rtf"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "excel-to-pdf",
+   "category": "convert",
+   "path": "/convert/excel-to-pdf",
+   "name": "Excel to PDF",
+   "short": "Convert XLSX, XLS and ODS spreadsheets to PDF.",
+   "mode": "job",
+   "accepts": [
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/vnd.ms-excel",
+    "application/vnd.oasis.opendocument.spreadsheet"
+   ],
+   "extensions": [
+    ".xlsx",
+    ".xls",
+    ".ods"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "In your spreadsheet, set the print area and page orientation first; the PDF follows them.",
+    "Add the XLSX, XLS or ODS file and press Excel to PDF.",
+    "Download the PDF. Wide sheets run over several pages unless you set them to fit one page wide."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "pdf-to-excel"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "application/vnd.ms-excel",
+     "application/vnd.oasis.opendocument.spreadsheet"
+    ],
+    "extensions": [
+     ".xlsx",
+     ".xls",
+     ".ods"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "powerpoint-to-pdf",
+   "category": "convert",
+   "path": "/convert/powerpoint-to-pdf",
+   "name": "PowerPoint to PDF",
+   "short": "Convert PPTX, PPT and ODP presentations to PDF.",
+   "mode": "job",
+   "accepts": [
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/vnd.ms-powerpoint",
+    "application/vnd.oasis.opendocument.presentation"
+   ],
+   "extensions": [
+    ".pptx",
+    ".ppt",
+    ".odp"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a PPTX, PPT or ODP file.",
+    "Press PowerPoint to PDF.",
+    "Download a PDF with one slide per page. Animations and videos are not kept."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "pdf-to-powerpoint"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "application/vnd.ms-powerpoint",
+     "application/vnd.oasis.opendocument.presentation"
+    ],
+    "extensions": [
+     ".pptx",
+     ".ppt",
+     ".odp"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "html-to-pdf",
+   "category": "convert",
+   "path": "/convert/html-to-pdf",
+   "name": "HTML to PDF",
+   "short": "Convert an HTML file into a PDF, with its CSS styling and print rules.",
+   "mode": "job",
+   "accepts": [
+    "text/html"
+   ],
+   "extensions": [
+    ".html",
+    ".htm"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "page_size",
+     "type": "select",
+     "label": "Page size",
+     "default": "a4",
+     "choices": [
+      {
+       "value": "a4",
+       "label": "A4 (210 × 297 mm)"
+      },
+      {
+       "value": "a3",
+       "label": "A3 (297 × 420 mm)"
+      },
+      {
+       "value": "a5",
+       "label": "A5 (148 × 210 mm)"
+      },
+      {
+       "value": "letter",
+       "label": "Letter (8.5 × 11 in)"
+      },
+      {
+       "value": "legal",
+       "label": "Legal (8.5 × 14 in)"
+      },
+      {
+       "value": "tabloid",
+       "label": "Tabloid (11 × 17 in)"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "orientation",
+     "type": "select",
+     "label": "Orientation",
+     "default": "portrait",
+     "choices": [
+      {
+       "value": "portrait",
+       "label": "Portrait"
+      },
+      {
+       "value": "landscape",
+       "label": "Landscape"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "margin_mm",
+     "type": "int",
+     "label": "Margin (mm)",
+     "default": 15,
+     "min": 0,
+     "max": 50,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Save your page as a single .html file with its CSS inside it.",
+    "Choose paper, orientation and margin. An @page rule in the file wins over these.",
+    "Download the PDF."
+   ],
+   "faqs": [
+    {
+     "q": "Are images and stylesheets loaded?",
+     "a": "Only what is inside the file: inline <style> and images embedded as data: URIs. Nothing is fetched from your computer or the internet, and JavaScript is not run. To convert a live page, use Web page to PDF."
+    },
+    {
+     "q": "Do my page's own print styles win?",
+     "a": "Yes. CSS @page rules and print styles in the file take priority over the page size chosen here."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "weblink-to-pdf",
+    "word-to-pdf"
+   ],
+   "keywords": [
+    "html file to pdf",
+    "convert html to pdf"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "text/html"
+    ],
+    "extensions": [
+     ".html",
+     ".htm"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "weblink-to-pdf",
+   "category": "convert",
+   "path": "/convert/weblink-to-pdf",
+   "name": "Web page to PDF",
+   "short": "Save a web page (link) as a PDF. Works best for articles and other pages that don't need JavaScript.",
+   "mode": "job",
+   "accepts": [
+    "application/zip"
+   ],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "page_size",
+     "type": "select",
+     "label": "Page size",
+     "default": "a4",
+     "choices": [
+      {
+       "value": "a4",
+       "label": "A4 (210 × 297 mm)"
+      },
+      {
+       "value": "a3",
+       "label": "A3 (297 × 420 mm)"
+      },
+      {
+       "value": "a5",
+       "label": "A5 (148 × 210 mm)"
+      },
+      {
+       "value": "letter",
+       "label": "Letter (8.5 × 11 in)"
+      },
+      {
+       "value": "legal",
+       "label": "Legal (8.5 × 14 in)"
+      },
+      {
+       "value": "tabloid",
+       "label": "Tabloid (11 × 17 in)"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "orientation",
+     "type": "select",
+     "label": "Orientation",
+     "default": "portrait",
+     "choices": [
+      {
+       "value": "portrait",
+       "label": "Portrait"
+      },
+      {
+       "value": "landscape",
+       "label": "Landscape"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "margin_mm",
+     "type": "int",
+     "label": "Margin (mm)",
+     "default": 12,
+     "min": 0,
+     "max": 50,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Sign in with a verified account.",
+    "Paste the full address of a public page and choose the paper size.",
+    "Download the PDF. Articles come out best; pages built by JavaScript may be empty."
+   ],
+   "faqs": [
+    {
+     "q": "Why does a page look incomplete?",
+     "a": "KnowledgeCrate downloads the page's HTML, stylesheets and images, but does not run JavaScript. Pages that build their content with scripts, or that need a login, can come out empty or partial."
+    },
+    {
+     "q": "Why do I need an account?",
+     "a": "The server fetches the page for you. Requiring a verified account and a daily limit keeps the service from being misused to hammer other websites."
+    },
+    {
+     "q": "Which links are refused?",
+     "a": "Only public http(s) websites on the standard ports. Private, local and internal network addresses are always refused."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "html-to-pdf"
+   ],
+   "keywords": [
+    "url to pdf",
+    "website to pdf",
+    "save webpage as pdf",
+    "link to pdf"
+   ],
+   "input": "url",
+   "popular": false
+  },
+  {
+   "slug": "text-to-pdf",
+   "category": "convert",
+   "path": "/convert/text-to-pdf",
+   "name": "Text to PDF",
+   "short": "Turn a plain-text file into a clean A4 PDF.",
+   "mode": "job",
+   "accepts": [
+    "text/plain"
+   ],
+   "extensions": [
+    ".txt"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a .txt file.",
+    "Press Text to PDF. The text is set in a typewriter font on A4, and lines over 95 characters are wrapped.",
+    "Download the PDF. For Hindi or other non-Latin text, put it in a Word file and use Word to PDF instead."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "word-to-pdf"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "text/plain"
+    ],
+    "extensions": [
+     ".txt"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "base64-encoder",
+   "category": "developer",
+   "path": "/developer/base64-encoder",
+   "name": "Base64 encode / decode",
+   "short": "Encode text to Base64 or decode it back (UTF-8).",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Type or paste text; accents, Hindi and emoji work.",
+    "Choose encode or decode. Swap moves the result back to the input so you can check the round trip.",
+    "Copy the result. Base64 is not encryption: anyone can decode it."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "url-encoder"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": true
+  },
+  {
+   "slug": "url-encoder",
+   "category": "developer",
+   "path": "/developer/url-encoder",
+   "name": "URL encode / decode",
+   "short": "Percent-encode or decode URL components.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste one value from a web address, such as a search term.",
+    "Encode turns spaces, & and / into % codes; decode reverses it.",
+    "Encode each value separately. Running a full address through it also encodes the :// and slashes."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "base64-encoder"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "html-escape",
+   "category": "developer",
+   "path": "/developer/html-escape",
+   "name": "HTML escape / unescape",
+   "short": "Escape HTML special characters or reverse it.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste the code or text you want to show on a page.",
+    "Escape turns <, >, & and quotes into entities, so browsers display them instead of running them.",
+    "Copy it into your HTML."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "xml-escape"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "uuid-generator",
+   "category": "developer",
+   "path": "/developer/uuid-generator",
+   "name": "UUID generator",
+   "short": "Generate random version 4 UUIDs in bulk.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Type how many you need, up to 1,000.",
+    "Turn on Uppercase if your system expects capitals.",
+    "Press Generate, then copy the list or save uuids.txt."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "hash-generator"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "hash-generator",
+   "category": "developer",
+   "path": "/developer/hash-generator",
+   "name": "Hash generator",
+   "short": "SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Type or paste the text.",
+    "All four SHA hashes update as you type. One different space gives a completely different hash.",
+    "Copy the one you need. Use SHA-256 unless something old asks for SHA-1."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "base64-encoder"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "timestamp-converter",
+   "category": "developer",
+   "path": "/developer/timestamp-converter",
+   "name": "Timestamp converter",
+   "short": "Convert Unix timestamps to dates and back (UTC and IST).",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste a Unix timestamp. Seconds and milliseconds are told apart by their length.",
+    "Read it as UTC, Indian time, your own time zone and ISO 8601.",
+    "To go the other way, pick a date and time on the right and copy the seconds."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "uuid-generator"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "qr-code-generator",
+   "category": "codes",
+   "path": "/codes/qr-code-generator",
+   "name": "QR code generator",
+   "short": "QR codes for links, text, Wi-Fi, contact cards, email, phone and UPI payments. PNG or SVG.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Choose what the code holds: a link, text, Wi-Fi, contact, email, phone, SMS or UPI payment.",
+    "Fill in the details. Use high error correction if it will be printed small or may get scratched.",
+    "Scan the preview with your phone, then save it as SVG for print or PNG for screens."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "secure-qr-code",
+    "barcode-generator"
+   ],
+   "keywords": [
+    "qr code maker",
+    "wifi qr code",
+    "upi qr code",
+    "vcard qr"
+   ],
+   "input": "files",
+   "popular": true
+  },
+  {
+   "slug": "secure-qr-code",
+   "category": "codes",
+   "path": "/codes/secure-qr-code",
+   "name": "Password-protected QR code",
+   "short": "A QR code whose message can only be read with a password. Encrypted on your device; nothing is stored.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Write the message and choose a long password.",
+    "Press Create protected QR code. The encryption happens on your device.",
+    "Save the code, and give the password to the reader some other way, not next to the code."
+   ],
+   "faqs": [
+    {
+     "q": "How does it work?",
+     "a": "Your message is encrypted in your browser (AES-256-GCM, key from your password with PBKDF2, 600,000 rounds) and the encrypted text is put inside the QR code as a knowledgecrate.in link. Scanning it opens a page that asks for the password and decrypts on the phone. The encrypted part is after the # in the link, so it is never sent to the server, and nothing is stored."
+    },
+    {
+     "q": "How strong is it?",
+     "a": "As strong as the password. Anyone with the QR code can try passwords offline, so use a long one (four or more random words) and share it separately."
+    },
+    {
+     "q": "Does it need KnowledgeCrate to open?",
+     "a": "Yes: the scanner opens knowledgecrate.in/q to decrypt. Keep that in mind for codes that must work for many years."
+    },
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "qr-code-generator"
+   ],
+   "keywords": [
+    "secure qr code",
+    "encrypted qr code",
+    "qr code with password"
+   ],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "barcode-generator",
+   "category": "codes",
+   "path": "/codes/barcode-generator",
+   "name": "Barcode generator",
+   "short": "1D barcodes: Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, Codabar, MSI and more. PNG or SVG.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Pick the type: EAN-13 or UPC-A for retail, ITF-14 for cartons, Code 128 for your own labels.",
+    "Type the value. For EAN, UPC and ITF-14 you can leave out the check digit and it is worked out for you.",
+    "Adjust bar height and width, then save as SVG or PNG. This draws the bars; numbers for shop products come from GS1."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "qr-code-generator"
+   ],
+   "keywords": [
+    "ean 13 generator",
+    "code 128 barcode",
+    "upc barcode",
+    "1d barcode"
+   ],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "unit-converter",
+   "category": "calculators",
+   "path": "/calculators/unit-converter",
+   "name": "Unit converter",
+   "short": "Length, area, volume, weight, temperature, speed and data units, including Indian units.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Choose what you are measuring, such as length, area or weight.",
+    "Type a value and pick the two units. The result changes as you type, and the arrows swap the units."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "cbm-calculator",
+    "currency-converter"
+   ],
+   "keywords": [
+    "mm to cm",
+    "cm to inch",
+    "feet to metre",
+    "kg to lbs",
+    "sq ft to sq m"
+   ],
+   "input": "files",
+   "popular": true
+  },
+  {
+   "slug": "cbm-calculator",
+   "category": "calculators",
+   "path": "/calculators/cbm-calculator",
+   "name": "Area, CBM & CFT calculator",
+   "short": "Area of a floor or plot, and CBM/CFT volume and courier volumetric weight for boxes and shipments.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "For a shipment, choose the unit and type the length, width, height, number of boxes and weight of each carton size.",
+    "Set the divisor your carrier uses: 5000 for most couriers, 6000 for air freight.",
+    "Read CBM, CFT and the chargeable weight. For rooms and plots, use the area section below."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "unit-converter"
+   ],
+   "keywords": [
+    "cbm calculator",
+    "cft calculator",
+    "volumetric weight",
+    "carton volume",
+    "area calculator"
+   ],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "currency-converter",
+   "category": "calculators",
+   "path": "/calculators/currency-converter",
+   "name": "Currency converter",
+   "short": "Convert between about 30 currencies, including INR, at the European Central Bank's daily reference rates.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Type an amount and choose the two currencies.",
+    "The line below shows the rate both ways and the date it was published.",
+    "Expect your bank or card to give a slightly different rate."
+   ],
+   "faqs": [
+    {
+     "q": "Where do the rates come from?",
+     "a": "The European Central Bank's euro foreign exchange reference rates, published once each working day around 16:00 CET. They are for information only, not the rate your bank or card will give you."
+    },
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "unit-converter"
+   ],
+   "keywords": [
+    "inr to usd",
+    "usd to inr",
+    "exchange rate"
+   ],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "create-zip",
+   "category": "archive",
+   "path": "/archive/create-zip",
+   "name": "Create ZIP",
+   "short": "Bundle up to 20 files into a ZIP archive.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf",
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/msword",
+    "application/vnd.oasis.opendocument.text",
+    "application/rtf",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/vnd.ms-excel",
+    "application/vnd.oasis.opendocument.spreadsheet",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/vnd.ms-powerpoint",
+    "application/vnd.oasis.opendocument.presentation",
+    "text/plain",
+    "text/csv",
+    "application/json",
+    "application/xml"
+   ],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 20,
+   "options": [],
+   "steps": [
+    "Add up to 20 files of the supported types.",
+    "Press Create ZIP.",
+    "Download archive.zip. It has no password; protect a PDF first if it is private."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "extract-zip"
+   ],
+   "keywords": [],
+   "input": "files",
+   "workflow": {
+    "each": false,
+    "makes": [
+     "application/zip"
+    ],
+    "takes": [
+     "application/pdf",
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon",
+     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "application/msword",
+     "application/vnd.oasis.opendocument.text",
+     "application/rtf",
+     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "application/vnd.ms-excel",
+     "application/vnd.oasis.opendocument.spreadsheet",
+     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "application/vnd.ms-powerpoint",
+     "application/vnd.oasis.opendocument.presentation",
+     "text/plain",
+     "text/csv",
+     "application/json",
+     "application/xml"
+    ],
+    "extensions": []
+   },
+   "popular": false
+  },
+  {
+   "slug": "extract-zip",
+   "category": "archive",
+   "path": "/archive/extract-zip",
+   "name": "Extract ZIP",
+   "short": "Safely extract files from a ZIP archive and download them.",
+   "mode": "job",
+   "accepts": [
+    "application/zip"
+   ],
+   "extensions": [
+    ".zip"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a ZIP file.",
+    "Press Extract ZIP. We check its real unpacked size as it opens.",
+    "Download only the files you need from the list."
+   ],
+   "faqs": [
+    {
+     "q": "Are there limits?",
+     "a": "Up to 200 entries and 200 MB uncompressed. Nested archives are not expanded and suspicious archives are rejected."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "create-zip",
+    "extract-7z",
+    "extract-rar"
+   ],
+   "keywords": [
+    "unzip",
+    "open zip file"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf",
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon",
+     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "application/msword",
+     "application/vnd.oasis.opendocument.text",
+     "application/rtf",
+     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "application/vnd.ms-excel",
+     "application/vnd.oasis.opendocument.spreadsheet",
+     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "application/vnd.ms-powerpoint",
+     "application/vnd.oasis.opendocument.presentation",
+     "text/plain",
+     "text/csv",
+     "application/json",
+     "application/xml"
+    ],
+    "takes": [
+     "application/zip"
+    ],
+    "extensions": [
+     ".zip"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "extract-7z",
+   "category": "archive",
+   "path": "/archive/extract-7z",
+   "name": "Extract 7z",
+   "short": "Safely extract files from a 7-Zip (.7z) archive and download them.",
+   "mode": "job",
+   "accepts": [
+    "application/x-7z-compressed"
+   ],
+   "extensions": [
+    ".7z"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a .7z file without a password.",
+    "Press Extract 7z.",
+    "Pick your files from the list. A file in a folder shows the folder in its name: docs/a.txt becomes docs_a.txt."
+   ],
+   "faqs": [
+    {
+     "q": "Are there limits?",
+     "a": "Up to 200 files and 200 MB unpacked. Folders are flattened into file names, links are skipped and nested archives are not expanded."
+    },
+    {
+     "q": "Can I open a password-protected 7z?",
+     "a": "Not yet. Encrypted archives are refused rather than guessed at."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "extract-rar",
+    "extract-zip"
+   ],
+   "keywords": [
+    "open 7z file",
+    "7zip extractor",
+    "unzip 7z"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf",
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon",
+     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "application/msword",
+     "application/vnd.oasis.opendocument.text",
+     "application/rtf",
+     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "application/vnd.ms-excel",
+     "application/vnd.oasis.opendocument.spreadsheet",
+     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "application/vnd.ms-powerpoint",
+     "application/vnd.oasis.opendocument.presentation",
+     "text/plain",
+     "text/csv",
+     "application/json",
+     "application/xml"
+    ],
+    "takes": [
+     "application/x-7z-compressed"
+    ],
+    "extensions": [
+     ".7z"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "extract-rar",
+   "category": "archive",
+   "path": "/archive/extract-rar",
+   "name": "Extract RAR",
+   "short": "Safely extract files from a RAR archive (RAR4 and RAR5) and download them.",
+   "mode": "job",
+   "accepts": [
+    "application/vnd.rar"
+   ],
+   "extensions": [
+    ".rar"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Add a single .rar file, old (RAR4) or new (RAR5) format.",
+    "Press Extract RAR. You don't need WinRAR.",
+    "Download the files one by one from the list."
+   ],
+   "faqs": [
+    {
+     "q": "Are there limits?",
+     "a": "Up to 200 files and 200 MB unpacked. Folders are flattened into file names, links are skipped and nested archives are not expanded."
+    },
+    {
+     "q": "Are multi-part or password-protected RAR files supported?",
+     "a": "No. Upload a single-part archive without a password. Encrypted archives are refused rather than guessed at."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "extract-7z",
+    "extract-zip"
+   ],
+   "keywords": [
+    "open rar file",
+    "rar extractor",
+    "unrar online"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf",
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon",
+     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "application/msword",
+     "application/vnd.oasis.opendocument.text",
+     "application/rtf",
+     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "application/vnd.ms-excel",
+     "application/vnd.oasis.opendocument.spreadsheet",
+     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "application/vnd.ms-powerpoint",
+     "application/vnd.oasis.opendocument.presentation",
+     "text/plain",
+     "text/csv",
+     "application/json",
+     "application/xml"
+    ],
+    "takes": [
+     "application/vnd.rar"
+    ],
+    "extensions": [
+     ".rar"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "text-compare",
+   "category": "archive",
+   "path": "/archive/text-compare",
+   "name": "Text compare",
+   "short": "Compare two texts line by line and highlight changes.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste the original on the left and the new version on the right, up to 4,000 lines each.",
+    "Green lines with + are new and red lines with − are gone. An edited line shows up as both.",
+    "Line numbers for both versions are on the left."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "json-compare",
+    "xml-compare"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": true
+  },
+  {
+   "slug": "word-counter",
+   "category": "archive",
+   "path": "/archive/word-counter",
+   "name": "Word & character counter",
+   "short": "Count words, characters, lines and reading time.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Type or paste your text.",
+    "Words, characters with and without spaces, lines, sentences and paragraphs are counted as you type.",
+    "Reading time assumes 225 words a minute."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "case-converter"
+   ],
+   "keywords": [
+    "character counter"
+   ],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "line-sorter",
+   "category": "archive",
+   "path": "/archive/line-sorter",
+   "name": "Sort lines",
+   "short": "Sort lines alphabetically, numerically or in reverse.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste a list with one item per line.",
+    "Sort A to Z, Z to A, by number or by length, or just reverse it. Numeric puts 2 before 10.",
+    "Copy the list or save sorted.txt."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "remove-duplicate-lines"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "remove-duplicate-lines",
+   "category": "archive",
+   "path": "/archive/remove-duplicate-lines",
+   "name": "Remove duplicate lines",
+   "short": "Delete repeated lines while keeping order.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste your list.",
+    "Turn on Ignore case if Green and green should count as the same.",
+    "The first copy of each line stays in place. The heading says how many were removed; save the rest as unique.txt."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "line-sorter"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  },
+  {
+   "slug": "case-converter",
+   "category": "archive",
+   "path": "/archive/case-converter",
+   "name": "Text case converter",
+   "short": "UPPER, lower, Title, sentence, camelCase, snake_case and more.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Paste your text.",
+    "Choose a style: Title Case for headings, or camelCase, snake_case and CONSTANT_CASE for code.",
+    "Copy the result. The code styles drop punctuation and keep only English letters and digits."
+   ],
+   "faqs": [
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "word-counter"
+   ],
+   "keywords": [],
+   "input": "files",
+   "popular": false
+  }
+ ]
+}

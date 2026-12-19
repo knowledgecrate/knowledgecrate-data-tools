@@ -1,0 +1,8 @@
+# Secret scanner settings (scripts/publish-source.sh). Only fixed test values are allowed here.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "RFC 6238 example key, and the dummy key of the test run"
+regexTarget = "secret"
+regexes = ['''^GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ$''', '''^test-secret-key-0123456789abcdef0123456789$''']

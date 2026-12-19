@@ -1,0 +1,102 @@
+{
+ "/": {
+  "title": "KnowledgeCrate — Free online PDF, image, JSON & XML tools",
+  "description": "Merge, split and compress PDFs, convert Office files and images, format JSON and XML. Fast, free and private: files auto-delete after 60 minutes.",
+  "noindex": false
+ },
+ "/tools": {
+  "title": "All tools",
+  "description": "Browse every KnowledgeCrate tool: PDF, image, JSON, XML, converters, developer and text utilities.",
+  "noindex": false
+ },
+ "/workflows": {
+  "title": "Workflows: chain file tools in one run",
+  "description": "Chain file tools into one run: compress, watermark, add page numbers and protect a PDF, or resize and convert a batch of images, with one download.",
+  "noindex": false
+ },
+ "/developers": {
+  "title": "KnowledgeCrate API for developers",
+  "description": "Convert, compress and process files from your own programs with a personal API key: Word to PDF, merge, OCR and more.",
+  "noindex": false
+ },
+ "/pricing": {
+  "title": "Pricing",
+  "description": "KnowledgeCrate is free to use. Pro gives you more file jobs, bigger uploads, longer storage and priority processing.",
+  "noindex": false
+ },
+ "/privacy": {
+  "title": "Privacy Policy",
+  "description": "How KnowledgeCrate collects, uses, protects and deletes personal data.",
+  "noindex": false
+ },
+ "/cookies": {
+  "title": "Cookie Policy",
+  "description": "The cookies and similar technologies KnowledgeCrate uses and how to control them.",
+  "noindex": false
+ },
+ "/terms": {
+  "title": "Terms of Use",
+  "description": "The rules for using KnowledgeCrate.",
+  "noindex": false
+ },
+ "/security": {
+  "title": "Security",
+  "description": "How KnowledgeCrate protects your files and data.",
+  "noindex": false
+ },
+ "/privacy-request": {
+  "title": "Your privacy rights",
+  "description": "Exercise your data protection rights or raise a grievance.",
+  "noindex": false
+ },
+ "/login": {
+  "title": "Sign in",
+  "description": "Sign in to KnowledgeCrate",
+  "noindex": true
+ },
+ "/register": {
+  "title": "Create your account",
+  "description": "Create your KnowledgeCrate account",
+  "noindex": true
+ },
+ "/verify": {
+  "title": "Verify your email",
+  "description": "Verify your email address",
+  "noindex": true
+ },
+ "/auth/magic": {
+  "title": "Sign in",
+  "description": "Sign in to KnowledgeCrate",
+  "noindex": true
+ },
+ "/auth/reset": {
+  "title": "Reset your password",
+  "description": "Reset your KnowledgeCrate password",
+  "noindex": true
+ },
+ "/forgot-password": {
+  "title": "Forgot password",
+  "description": "Reset your KnowledgeCrate password",
+  "noindex": true
+ },
+ "/account": {
+  "title": "Your account",
+  "description": "Manage your KnowledgeCrate account",
+  "noindex": true
+ },
+ "/admin": {
+  "title": "Admin",
+  "description": "KnowledgeCrate administration",
+  "noindex": true
+ },
+ "/q": {
+  "title": "Open a protected QR code",
+  "description": "Enter the password to read a password-protected QR code.",
+  "noindex": true
+ },
+ "/404": {
+  "title": "Page not found",
+  "description": "This page does not exist.",
+  "noindex": true
+ }
+}

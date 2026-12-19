@@ -1,0 +1,9 @@
+# KnowledgeCrate maintenance (installed by scripts/install-cron.sh; times are UTC, 21:00 UTC = 02:30 IST).
+# Job/file cleanup is not here: the worker's scheduler runs it every 5 minutes.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0  21 * * *  root  @ROOT@/scripts/cron-run.sh backup @ROOT@/scripts/backup.sh
+# Encrypted off-site copy; only once scripts/offsite-setup.sh has created the rclone config.
+40 21 * * *  root  [ -f /etc/knowledgecrate/rclone/rclone.conf ] && @ROOT@/scripts/cron-run.sh offsite_backup @ROOT@/scripts/offsite-backup.sh
+45 21 1 * *  root  @ROOT@/scripts/cron-run.sh analytics_retention @ROOT@/scripts/analytics-retention.sh
+15 22 * * 0  root  @ROOT@/scripts/cron-run.sh docker_prune docker image prune -f
