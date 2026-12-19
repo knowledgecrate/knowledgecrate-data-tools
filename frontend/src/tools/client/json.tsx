@@ -154,7 +154,7 @@ function Node({ k, v, depth }: { k: string; v: unknown; depth: number }) {
     <div>
       <button className="flex items-center gap-1 py-0.5 hover:text-white" aria-expanded={open} onClick={() => setOpen(!open)}>
         <ChevronRight className={`h-4 w-4 transition-transform ${open ? "rotate-90" : ""}`} /><span className="text-cyan-200">{k}</span>
-        <span className="text-zinc-500">{Array.isArray(v) ? `[${entries.length}]` : `{${entries.length}}`}</span>
+        <span className="text-mute">{Array.isArray(v) ? `[${entries.length}]` : `{${entries.length}}`}</span>
       </button>
       {open && <div className="ml-2 border-l border-white/10 pl-2">{entries.slice(0, 2000).map(([ck, cv]) => <Node key={ck} k={ck} v={cv} depth={depth + 1} />)}</div>}
     </div>

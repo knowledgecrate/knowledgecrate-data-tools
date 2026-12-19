@@ -84,7 +84,7 @@ export default function Home() {
                 {Icon && <Icon className={cn("relative h-8 w-8", CATEGORY_TINT[c.slug]?.split(" ").pop())} aria-hidden="true" />}
                 <h3 className="relative mt-4 font-display text-lg font-semibold">{c.name}</h3>
                 <p className="relative mt-1 text-sm text-zinc-400">{c.description}</p>
-                <p className="relative mt-3 text-xs font-medium text-zinc-500">{count(c.slug)} tools →</p>
+                <p className="relative mt-3 text-xs font-medium text-mute">{count(c.slug)} tools →</p>
               </Link>
             );
           })}
@@ -107,7 +107,7 @@ export default function Home() {
             { icon: Zap, t: "Grab it", d: "Download the result. Refresh-proof: your job keeps running if you reload." },
           ].map((s, i) => (
             <div key={s.t} className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-              <span className="absolute right-5 top-4 font-display text-5xl font-bold text-white/5">0{i + 1}</span>
+              <span aria-hidden="true" data-n={`0${i + 1}`} className="absolute right-5 top-4 font-display text-5xl font-bold text-white/5 before:content-[attr(data-n)]" />
               <s.icon className="h-7 w-7 text-neon-cyan" aria-hidden="true" />
               <h3 className="mt-4 font-display text-xl font-semibold">{s.t}</h3>
               <p className="mt-2 text-sm text-zinc-400">{s.d}</p>

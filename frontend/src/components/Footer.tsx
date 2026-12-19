@@ -39,7 +39,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/5 py-6 text-center text-xs text-zinc-500">© {new Date().getFullYear()} KnowledgeCrate · knowledgecrate.in · <a className="hover:text-white" href="/third-party-licenses.txt">Open-source licences</a> · <a className="hover:text-white" href="https://github.com/knowledgecrate/knowledgecrate-data-tools" target="_blank" rel="noopener noreferrer">Source code</a></div>
+      <div className="border-t border-white/5 py-6 text-center text-xs text-mute">© {new Date().getFullYear()} KnowledgeCrate · knowledgecrate.in · <a className="hover:text-white" href="/third-party-licenses.txt">Open-source licences</a> · <a className="hover:text-white" href="https://github.com/knowledgecrate/knowledgecrate-data-tools" target="_blank" rel="noopener noreferrer">Source code</a></div>
     </footer>
   );
 }

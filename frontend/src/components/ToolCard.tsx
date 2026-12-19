@@ -4,7 +4,7 @@ import type { ToolInfo } from "@/lib/types";
 import { CATEGORY_ICON, CATEGORY_TINT } from "./icons";
 import { cn } from "@/lib/cn";
 
-export function ToolCard({ tool }: { tool: ToolInfo }) {
+export function ToolCard({ tool, heading: H = "h3" }: { tool: ToolInfo; heading?: "h2" | "h3" }) {
   const Icon = CATEGORY_ICON[tool.category] ?? ArrowUpRight;
   return (
     <Link to={tool.path}
@@ -13,10 +13,10 @@ export function ToolCard({ tool }: { tool: ToolInfo }) {
         <span className={cn("grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br", CATEGORY_TINT[tool.category])}>
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
-        <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neon-cyan" aria-hidden="true" />
+        <ArrowUpRight className="h-4 w-4 text-mute transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neon-cyan" aria-hidden="true" />
       </div>
       <div>
-        <h3 className="font-display font-semibold tracking-tight text-zinc-50">{tool.name}</h3>
+        <H className="font-display font-semibold tracking-tight text-zinc-50">{tool.name}</H>
         <p className="mt-1 line-clamp-2 text-sm text-zinc-400">{tool.short}</p>
       </div>
       {tool.mode === "client" && (

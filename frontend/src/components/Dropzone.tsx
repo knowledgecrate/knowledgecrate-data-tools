@@ -64,11 +64,11 @@ export function Dropzone({ files, setFiles, accept, maxFiles, maxMb, disabled }:
               className={cn("flex items-center gap-3 rounded-xl border bg-white/[0.03] px-3 py-2 text-sm transition",
                 dragOver === i && dragFrom !== i ? "border-neon-cyan bg-cyan-400/10" : "border-white/10",
                 dragFrom === i && "opacity-40", sortable && "cursor-grab active:cursor-grabbing")}>
-              {sortable && <GripVertical className="h-4 w-4 shrink-0 text-zinc-600" aria-hidden="true" />}
-              <span className="w-6 text-center text-xs text-zinc-500">{i + 1}</span>
+              {sortable && <GripVertical className="h-4 w-4 shrink-0 text-mute" aria-hidden="true" />}
+              <span className="w-6 text-center text-xs text-mute">{i + 1}</span>
               <FileThumb file={f} />
               <span className="flex-1 truncate">{f.name}</span>
-              <span className="text-xs text-zinc-500">{bytes(f.size)}</span>
+              <span className="text-xs text-mute">{bytes(f.size)}</span>
               {canPreview(f) && <button type="button" aria-label={`Preview ${f.name}`} title="Preview" onClick={() => setPreview(f)} className="rounded p-1 hover:bg-white/10"><Eye className="h-4 w-4" /></button>}
               {files.length > 1 && (<>
                 <button type="button" aria-label={`Move ${f.name} up`} disabled={i === 0 || disabled} onClick={() => move(i, -1)} className="rounded p-1 hover:bg-white/10 disabled:opacity-30"><ArrowUp className="h-4 w-4" /></button>
@@ -122,5 +122,5 @@ function FileThumb({ file }: { file: File }) {
   const box = "h-12 w-10 shrink-0 rounded bg-white/5 object-contain";
   if (isImage && url && !failed) return <img src={url} alt="" onError={() => setFailed(true)} className={box} />;
   if (isPdf && !failed) return <canvas ref={canvas} aria-hidden="true" className="h-12 w-10 shrink-0 rounded bg-white/5 object-contain" />;
-  return <span className={cn(box, "grid place-items-center")} aria-hidden="true"><FileText className="h-5 w-5 text-zinc-500" /></span>;
+  return <span className={cn(box, "grid place-items-center")} aria-hidden="true"><FileText className="h-5 w-5 text-mute" /></span>;
 }

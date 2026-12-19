@@ -43,7 +43,7 @@ export default function SecureQrOpen() {
           <pre className="whitespace-pre-wrap break-words rounded-xl border border-white/10 bg-ink-900/80 p-4 text-sm">{message}</pre>
           {isLink && (<>
             <a href={message.trim()} rel="noopener noreferrer nofollow" target="_blank" className="text-neon-cyan underline">Open this link</a>
-            <p className="text-xs text-zinc-500">Only open links from people you trust.</p>
+            <p className="text-xs text-mute">Only open links from people you trust.</p>
           </>)}
         </div>
       )}

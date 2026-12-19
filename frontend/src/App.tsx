@@ -1,15 +1,16 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AppProvider } from "@/lib/app-context";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { trackPageview } from "@/lib/analytics";
-import Home from "@/pages/Home";
-import Category from "@/pages/Category";
-import ToolPage from "@/pages/ToolPage";
 import NotFound from "@/pages/NotFound";
 
+// Each page is its own download; scripts/prerender.mjs preloads the one a page needs.
+const Home = lazy(() => import("@/pages/Home"));
+const Category = lazy(() => import("@/pages/Category"));
+const ToolPage = lazy(() => import("@/pages/ToolPage"));
 const AllTools = lazy(() => import("@/pages/AllTools"));
 const Account = lazy(() => import("@/pages/Account"));
 const Admin = lazy(() => import("@/pages/Admin"));
@@ -26,7 +27,13 @@ const Legal = { Privacy: lazy(() => import("@/pages/Legal").then((m) => ({ defau
 
 function RouteEffects() {
   const loc = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); trackPageview(); }, [loc.pathname]);
+  const last = useRef(loc.pathname);
+  useEffect(() => {
+    window.scrollTo(0, 0); trackPageview();
+    if (last.current === loc.pathname) return; // first load: the browser handles focus
+    last.current = loc.pathname;
+    document.getElementById("main")?.focus({ preventScroll: true }); // keyboard and screen-reader users start at the new page
+  }, [loc.pathname]);
   return null;
 }
 
@@ -37,8 +44,8 @@ export default function App() {
         <RouteEffects />
         <div className="flex min-h-screen flex-col">
           <Header />
-          <main id="main" className="flex-1">
-            <Suspense fallback={<div className="py-32 text-center text-zinc-500">Loading…</div>}>
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            <Suspense fallback={<div className="min-h-screen py-32 text-center text-mute">Loading…</div>}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/tools" element={<AllTools />} />

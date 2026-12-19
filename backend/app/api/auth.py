@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, EmailStr, Field
@@ -120,6 +120,7 @@ class RegisterIn(BaseModel):
     password: str = Field(min_length=1, max_length=256)
     display_name: str | None = Field(None, max_length=120)
     accept_terms: bool
+    birth_date: date  # only compared with today, never stored or logged
 
 
 class EmailIn(BaseModel):
@@ -160,6 +161,17 @@ class DeleteIn(BaseModel):
     code: str | None = Field(None, pattern=r"^\d{6}$")
 
 
+MIN_AGE = 18
+
+
+def _check_age(born: date) -> None:
+    today = now().date()
+    if born > today or today.year - born.year > 120:
+        raise HTTPException(400, "Please enter your date of birth.")
+    if today.year - born.year - ((today.month, today.day) < (born.month, born.day)) < MIN_AGE:
+        raise HTTPException(403, f"You must be at least {MIN_AGE} to create an account. You can use the tools without one.")
+
+
 # ------------------------------------------------------------------ endpoints
 @router.get("/csrf")
 def csrf(request: Request, response: Response):
@@ -174,6 +186,7 @@ def register(body: RegisterIn, request: Request, bg: BackgroundTasks, db: Sessio
         raise HTTPException(403, "Registration is currently closed.")
     if not body.accept_terms:
         raise HTTPException(400, "You must accept the Terms and Privacy Policy.")
+    _check_age(body.birth_date)
     if problems := password_problems(body.password):
         raise HTTPException(400, " ".join(problems))
     existing = db.execute(select(User).where(User.email_normalized == norm(body.email))).scalar_one_or_none()
@@ -190,7 +203,7 @@ def register(body: RegisterIn, request: Request, bg: BackgroundTasks, db: Sessio
     db.add(user)
     db.flush()
     code = _issue_otp(db, user, OTPPurpose.VERIFY_EMAIL)
-    audit(db, "user.register", request, user.id)
+    audit(db, "user.register", request, user.id, age_checked=True)
     db.commit()
     subj, txt = mail.render(db, "verify_email", code=code)
     bg.add_task(mail.send, user.email, subj, txt)

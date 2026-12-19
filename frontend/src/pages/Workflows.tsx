@@ -174,7 +174,7 @@ export default function Workflows() {
                   className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-neon-cyan/50 hover:bg-white/[0.06]">
                   <p className="font-semibold">{s.name}</p>
                   <p className="mt-1 text-sm text-zinc-400">{s.description}</p>
-                  <p className="mt-2 text-xs text-zinc-500">{s.steps.map((st) => bySlug.get(st.tool)?.name).join(" → ")}</p>
+                  <p className="mt-2 text-xs text-mute">{s.steps.map((st) => bySlug.get(st.tool)?.name).join(" → ")}</p>
                 </button>
               ))}
               <button type="button" onClick={() => load("", [])}
@@ -197,7 +197,7 @@ export default function Workflows() {
                     <li key={w.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                       <div className="min-w-0">
                         <p className="truncate font-medium">{w.name}</p>
-                        <p className="truncate text-xs text-zinc-500">{w.steps.map((s) => bySlug.get(s.tool)?.name ?? s.tool).join(" → ")}
+                        <p className="truncate text-xs text-mute">{w.steps.map((s) => bySlug.get(s.tool)?.name ?? s.tool).join(" → ")}
                           {w.last_run_at && ` · last run ${new Date(w.last_run_at).toLocaleDateString()}`}</p>
                       </div>
                       <div className="flex gap-2">
@@ -254,7 +254,7 @@ export default function Workflows() {
                               onChange={(v) => setStep(i, { options: { ...s.options, [o.name]: v } })} />)}
                           </div>
                         )}
-                        {t.options.some((o) => o.type === "password") && <p className="mt-2 text-xs text-zinc-500">Passwords are used for this run only and never saved.</p>}
+                        {t.options.some((o) => o.type === "password") && <p className="mt-2 text-xs text-mute">Passwords are used for this run only and never saved.</p>}
                       </li>
                     );
                   })}
@@ -270,7 +270,7 @@ export default function Workflows() {
                         return ok.length ? <optgroup key={c.slug} label={c.name}>{ok.map((x) => <option key={x.slug} value={x.slug}>{x.name}</option>)}</optgroup> : null;
                       })}
                     </Select>
-                    {last && !tools.some((x) => canFollow(last, x)) && <p className="mt-1 text-xs text-zinc-500">No tool can take what {last.name} produces.</p>}
+                    {last && !tools.some((x) => canFollow(last, x)) && <p className="mt-1 text-xs text-mute">No tool can take what {last.name} produces.</p>}
                   </div>
                 ) : (
                   <p className="text-sm text-zinc-400">That's the most steps your plan allows ({lim.max_steps}).</p>
@@ -302,7 +302,7 @@ export default function Workflows() {
                   </Button>
                   {canSave && <Button size="lg" variant="secondary" onClick={save} disabled={busy || !steps.length}><Save className="h-5 w-5" />{savedId ? "Save changes" : "Save"}</Button>}
                 </div>
-                {!me && <p className="text-xs text-zinc-500"><Link to="/register" className="underline">A free account</Link> raises your daily limit.</p>}
+                {!me && <p className="text-xs text-mute"><Link to="/register" className="underline">A free account</Link> raises your daily limit.</p>}
               </CardContent>
             </Card>
           </div>

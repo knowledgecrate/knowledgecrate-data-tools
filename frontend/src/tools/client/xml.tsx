@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { escapeXml, formatXml, parseXml, unescapeXml, xmlToJson, xpath } from "@/lib/xml";
 import { lineDiff } from "@/lib/diff";
 import { api } from "@/lib/api";
-import { DiffView } from "./text";
+import { DiffView } from "./DiffView";
 import { Err, InputPane, Ok, OutputPane, Toolbar } from "./common";
 
 const SAMPLE = `<?xml version="1.0"?><catalog><book id="b1" lang="en"><title>Crate Notes</title><price>12.5</price></book><book id="b2"><title>JSON &amp; XML</title><price>9</price></book></catalog>`;
@@ -31,7 +31,7 @@ export function XmlValidator() {
     <div className="space-y-4">
       <InputPane id="in" label="XML to check" value={text} onChange={setText} rows={16} />
       {r && (r.ok ? <Ok msg="✓ Well-formed XML" /> : <Err msg={r.error} />)}
-      <p className="text-xs text-zinc-500">Checks well-formedness. To validate against a schema use the XSD validator.</p>
+      <p className="text-xs text-mute">Checks well-formedness. To validate against a schema use the XSD validator.</p>
     </div>
   );
 }
@@ -44,7 +44,7 @@ export function XmlToJson() {
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-2"><InputPane id="in" label="XML input" value={text} onChange={setText} /><OutputPane value={out} filename="data.json" mime="application/json" /></div>
       <Err msg={r && !r.ok ? r.error : null} />
-      <p className="text-xs text-zinc-500">Attributes become “@name” keys; mixed text becomes “#text”; repeated elements become arrays.</p>
+      <p className="text-xs text-mute">Attributes become “@name” keys; mixed text becomes “#text”; repeated elements become arrays.</p>
     </div>
   );
 }
@@ -118,7 +118,7 @@ export function XsdValidator() {
         <ul className="space-y-1 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 font-mono text-xs text-rose-100">
           {res.errors.map((e, i) => <li key={i}>Line {e.line}, col {e.column}: {e.message}</li>)}
         </ul>))}
-      <p className="text-xs text-zinc-500">Validated on our server in memory with external entities, DTDs and network access disabled. Nothing is stored.</p>
+      <p className="text-xs text-mute">Validated on our server in memory with external entities, DTDs and network access disabled. Nothing is stored.</p>
     </div>
   );
 }
@@ -144,13 +144,13 @@ function XNode({ el, depth, q, expand }: { el: Element; depth: number; q: string
   if (!kids.length) return <div className="py-0.5 pl-5">{head}</div>;
   return (
     <div>
-      <button className="flex items-start gap-1 py-0.5 text-left hover:text-white" aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>
-        <ChevronRight className={`mt-0.5 h-4 w-4 shrink-0 transition-transform ${isOpen ? "rotate-90" : ""}`} /><span>{head} <span className="text-zinc-500">({kids.length})</span></span>
+      <button className="flex items-start gap-1 py-1 text-left hover:text-white" aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>
+        <ChevronRight className={`mt-0.5 h-4 w-4 shrink-0 transition-transform ${isOpen ? "rotate-90" : ""}`} /><span>{head} <span className="text-mute">({kids.length})</span></span>
       </button>
       {isOpen && <div className="ml-2 border-l border-white/10 pl-2">
         {text && <div className="py-0.5 pl-5 text-zinc-200">{text.slice(0, 500)}</div>}
         {kids.slice(0, 2000).map((k, i) => <XNode key={i} el={k} depth={depth + 1} q={q} expand={expand} />)}
-        {kids.length > 2000 && <div className="pl-5 text-zinc-500">… {kids.length - 2000} more</div>}
+        {kids.length > 2000 && <div className="pl-5 text-mute">… {kids.length - 2000} more</div>}
       </div>}
     </div>
   );
@@ -180,7 +180,7 @@ export function XmlViewer() {
           <div className="h-[290px] overflow-auto rounded-xl border border-white/10 bg-ink-900/80 p-3 font-mono text-xs">
             {r?.ok && <XNode key={expand} el={r.doc.documentElement} depth={0} q={q.trim().toLowerCase()} expand={expand} />}
           </div>
-          {stats && <p className="mt-1 text-xs text-zinc-500">{stats.elements} elements · depth {stats.depth}. Shown in your browser only.</p>}
+          {stats && <p className="mt-1 text-xs text-mute">{stats.elements} elements · depth {stats.depth}. Shown in your browser only.</p>}
         </div>
       </div>
       <Err msg={r && !r.ok ? r.error : null} />

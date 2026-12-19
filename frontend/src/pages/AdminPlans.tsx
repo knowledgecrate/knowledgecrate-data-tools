@@ -35,11 +35,11 @@ export function PlansTab() {
       <Card><CardHeader><CardTitle>Open requests</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
         <p className="text-zinc-400">Reply to the person by email with payment details (UPI or bank transfer). When the payment arrives, press <strong>Grant</strong>: their plan starts at once and they get a confirmation email.</p>
         {requests.err && <Alert>{requests.err}</Alert>}
-        {requests.data?.length === 0 && <p className="text-zinc-500">No open requests.</p>}
+        {requests.data?.length === 0 && <p className="text-mute">No open requests.</p>}
         {requests.data?.map((r) => (
           <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 p-3">
             <div className="min-w-0">
-              <p><strong>{r.email}</strong> · {r.plan_name}, {r.period === "year" ? "1 year" : "1 month"} · <span className="text-zinc-500">{new Date(r.created_at).toLocaleString()}</span></p>
+              <p><strong>{r.email}</strong> · {r.plan_name}, {r.period === "year" ? "1 year" : "1 month"} · <span className="text-mute">{new Date(r.created_at).toLocaleString()}</span></p>
               {r.message && <p className="mt-1 whitespace-pre-line text-zinc-400">“{r.message}”</p>}
             </div>
             <div className="flex gap-2">
@@ -71,7 +71,7 @@ export function PlansTab() {
                   if (reason?.trim()) run(api(`/api/v1/admin/plans/grants/${g.id}/revoke`, { method: "POST", json: { reason } }), "Pass revoked. Their limits are back to Free now.", grants.reload);
                 }}><Ban className="h-4 w-4 text-rose-300" /></Button>)}</td>
             </tr>))}
-            {grants.data?.length === 0 && <tr><td colSpan={8} className="p-3 text-zinc-500">No passes{search ? " match" : " yet"}.</td></tr>}</tbody></table></div>
+            {grants.data?.length === 0 && <tr><td colSpan={8} className="p-3 text-mute">No passes{search ? " match" : " yet"}.</td></tr>}</tbody></table></div>
       </CardContent></Card>
 
       {plans.data?.map((p) => <PlanEditor key={p.slug} plan={p} run={run} onSaved={plans.reload} />)}
@@ -89,7 +89,7 @@ function PricingSettings({ run }: { run: Run }) {
   return (
     <Card><CardHeader><CardTitle>Pricing page</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
       <Switch id="pp-on" label="Show the pricing page (/pricing) and the Pricing link in the header" checked={f.pricing_page_enabled} onChange={(v) => setF({ ...f, pricing_page_enabled: v })} />
-      <p className="text-xs text-zinc-500">There is no online checkout yet: signed-in users send a request and you grant the plan after payment. Before turning this on, add your paid-plan and refund terms to the Terms page (Content).</p>
+      <p className="text-xs text-mute">There is no online checkout yet: signed-in users send a request and you grant the plan after payment. Before turning this on, add your paid-plan and refund terms to the Terms page (Content).</p>
       <div><Label htmlFor="pp-ins">What happens after a request (shown on the pricing page)</Label>
         <Textarea id="pp-ins" rows={3} maxLength={1000} value={f.request_instructions} onChange={(e) => setF({ ...f, request_instructions: e.target.value })} /></div>
       <Button onClick={() => run(api("/api/v1/admin/settings/plans", { method: "PUT", json: f }), "Pricing page settings saved.", reload)}>Save</Button>
@@ -164,7 +164,7 @@ function PlanEditor({ plan, run, onSaved }: { plan: PlanInfo; run: Run; onSaved:
       <Switch id={`p-${plan.slug}-prio`} label="Priority processing (jobs go ahead of free jobs in the queue)" checked={!!f.limits.priority} onChange={(v) => setLimit("priority", v)} />
       <div><Label htmlFor={`p-${plan.slug}-f`}>Feature bullets on the pricing page (one per line)</Label><Textarea id={`p-${plan.slug}-f`} rows={5} value={f.features} onChange={(e) => setF({ ...f, features: e.target.value })} /></div>
       <Switch id={`p-${plan.slug}-active`} label="Offered (when off, it disappears from the pricing page; existing passes keep working)" checked={f.active} onChange={(v) => setF({ ...f, active: v })} />
-      <p className={cn("text-xs", "text-zinc-500")}>Limits apply immediately to everyone holding this plan. They never drop below the Free limits in Settings.</p>
+      <p className={cn("text-xs", "text-mute")}>Limits apply immediately to everyone holding this plan. They never drop below the Free limits in Settings.</p>
       <Button onClick={save}>Save plan</Button>
     </CardContent></Card>
   );

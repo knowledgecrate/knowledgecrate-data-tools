@@ -74,7 +74,7 @@ function ResultThumb({ jobId, out, token, onOpen }: { jobId: string; out: JobOut
     <li className="w-36">
       <button type="button" disabled={!ready} onClick={() => file && onOpen(file)} aria-label={`Preview ${out.name}`}
         className="group relative grid h-44 w-36 place-items-center overflow-hidden rounded-xl border border-white/10 bg-black/30 p-2 hover:border-neon-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan disabled:cursor-default">
-        {failed ? <FileText className="h-8 w-8 text-zinc-500" aria-hidden="true" />
+        {failed ? <FileText className="h-8 w-8 text-mute" aria-hidden="true" />
           : pdf ? <canvas ref={canvas} aria-hidden="true" className="max-h-full max-w-full rounded bg-white shadow" />
           : url ? <img src={url} alt="" className="max-h-full max-w-full rounded object-contain" />
           : null}
@@ -82,7 +82,7 @@ function ResultThumb({ jobId, out, token, onOpen }: { jobId: string; out: JobOut
         {ready && <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/70 p-1 opacity-0 transition group-hover:opacity-100"><Eye className="h-3.5 w-3.5" /></span>}
       </button>
       <p className="mt-1 truncate text-xs text-zinc-400" title={out.name}>{out.name}</p>
-      <p className="text-xs text-zinc-500">{failed ? "No preview" : pages !== null ? `${pages} page${pages === 1 ? "" : "s"} · ${bytes(out.size)}` : bytes(out.size)}</p>
+      <p className="text-xs text-mute">{failed ? "No preview" : pages !== null ? `${pages} page${pages === 1 ? "" : "s"} · ${bytes(out.size)}` : bytes(out.size)}</p>
     </li>
   );
 }

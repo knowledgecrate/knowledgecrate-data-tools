@@ -451,3 +451,18 @@ def test_settings_change_reaches_other_processes(db):
     settings_store._cache["branding"] = (time.monotonic(), {"site_name": "STALE"})  # simulate another process
     settings_store._epoch.update(checked=0.0)
     assert settings_store.get(db, "branding")["site_name"] == "KnowledgeCrate"
+
+
+# ------------------------------------------------------------------ legal details
+def test_legal_details_are_checked_and_public(client, db):
+    make_user(db, "root@example.com", super_admin=True)
+    admin_login(client, "root@example.com")
+    url = "/api/v1/admin/settings/privacy"
+    for bad in ({"grievance_email": "not an address"}, {"grievance_email": ""}, {"legal_name": 5}, {"legal_name": "x" * 201},
+                {"postal_address": "x" * 501}, {"policy_version": " "}):
+        assert client.put(url, json=bad).status_code == 400, bad
+    assert client.get("/api/v1/site").json()["privacy"]["legal_name"] == ""
+    assert client.put(url, json={"legal_name": " Example Tools ", "postal_address": "1 Main Road\nPune 411001",
+                                 "grievance_email": "help@example.com"}).status_code == 200
+    p = client.get("/api/v1/site").json()["privacy"]
+    assert (p["legal_name"], p["postal_address"], p["grievance_email"]) == ("Example Tools", "1 Main Road\nPune 411001", "help@example.com")

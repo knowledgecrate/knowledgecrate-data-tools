@@ -60,7 +60,7 @@ export function HashTool() {
           <div className="flex items-center justify-between"><span className="text-sm font-semibold">{a}</span><CopyBtn text={out[a] || ""} /></div>
           <code className="block break-all font-mono text-xs text-zinc-300">{out[a]}</code>
         </div>))}</div>
-      <p className="text-xs text-zinc-500">SHA-1 is shown for compatibility only; don't use it for security. MD5 is not offered because it is broken.</p>
+      <p className="text-xs text-mute">SHA-1 is shown for compatibility only; don't use it for security. MD5 is not offered because it is broken.</p>
     </div>
   );
 }
@@ -80,18 +80,18 @@ export function TimestampTool() {
         <Label htmlFor="ts">Unix timestamp (seconds or milliseconds)</Label>
         <div className="flex gap-2"><Input id="ts" className="font-mono" value={ts} onChange={(e) => setTs(e.target.value)} /><Button variant="secondary" onClick={() => setTs(String(Math.floor(Date.now() / 1000)))}>Now</Button></div>
         {valid ? (<dl className="space-y-1 text-sm">
-          <div><dt className="text-zinc-500">UTC</dt><dd>{fmt("UTC")}</dd></div>
-          <div><dt className="text-zinc-500">India (IST)</dt><dd>{fmt("Asia/Kolkata")}</dd></div>
-          <div><dt className="text-zinc-500">Your time zone</dt><dd>{d!.toString()}</dd></div>
-          <div><dt className="text-zinc-500">ISO 8601</dt><dd className="font-mono">{d!.toISOString()}</dd></div>
+          <div><dt className="text-mute">UTC</dt><dd>{fmt("UTC")}</dd></div>
+          <div><dt className="text-mute">India (IST)</dt><dd>{fmt("Asia/Kolkata")}</dd></div>
+          <div><dt className="text-mute">Your time zone</dt><dd>{d!.toString()}</dd></div>
+          <div><dt className="text-mute">ISO 8601</dt><dd className="font-mono">{d!.toISOString()}</dd></div>
         </dl>) : <Err msg={ts.trim() ? "Not a valid timestamp." : null} />}
       </div>
       <div className="space-y-3 rounded-2xl border border-white/10 p-5">
         <Label htmlFor="iso">Date & time (your local time)</Label>
         <Input id="iso" type="datetime-local" value={iso} onChange={(e) => setIso(e.target.value)} />
         {!isNaN(fromIso.getTime()) && (<dl className="space-y-1 text-sm">
-          <div><dt className="text-zinc-500">Seconds</dt><dd className="flex items-center gap-2 font-mono">{Math.floor(fromIso.getTime() / 1000)}<CopyBtn text={String(Math.floor(fromIso.getTime() / 1000))} /></dd></div>
-          <div><dt className="text-zinc-500">Milliseconds</dt><dd className="font-mono">{fromIso.getTime()}</dd></div>
+          <div><dt className="text-mute">Seconds</dt><dd className="flex items-center gap-2 font-mono">{Math.floor(fromIso.getTime() / 1000)}<CopyBtn text={String(Math.floor(fromIso.getTime() / 1000))} /></dd></div>
+          <div><dt className="text-mute">Milliseconds</dt><dd className="font-mono">{fromIso.getTime()}</dd></div>
         </dl>)}
       </div>
     </div>

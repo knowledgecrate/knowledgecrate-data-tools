@@ -16,8 +16,33 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const HEAD = /<!--kc:head-->[\s\S]*?<!--\/kc:head-->/;
 if (!HEAD.test(base) || !base.includes("<!--kc:noscript-->")) throw new Error("index.html lost its kc:head or kc:noscript marker");
 
+// Preload the page's own code and the two main fonts: otherwise the browser only finds them after running the app.
+const manifest = read(path.join(dist, ".vite/manifest.json"));
+const entry = Object.keys(manifest).find((k) => manifest[k].isEntry);
+// A file that another page also uses is listed as "_Name-hash.js" instead of by its path.
+const shared = (k) => { const hits = Object.keys(manifest).filter((x) => x.startsWith("_") && manifest[x].name === path.basename(k, ".tsx")); return hits.length === 1 ? hits[0] : k; };
+const chunks = (key, seen = new Set()) => {
+  const k = manifest[key] ? key : shared(key);
+  if (!manifest[k]) throw new Error(`${k} is not a page file of its own`);
+  if (k !== entry && !seen.has(k)) { seen.add(k); (manifest[k].imports ?? []).forEach((i) => i !== entry && chunks(i, seen)); }
+  return seen;
+};
+const font = (re) => { const f = fs.readdirSync(path.join(dist, "assets")).filter((x) => re.test(x)); if (f.length !== 1) throw new Error(`font ${re}: ${f.length} files`); return f[0]; };
+const FONTS = [font(/^inter-latin-wght-normal-.*\.woff2$/), font(/^space-grotesk-latin-wght-normal-.*\.woff2$/)]
+  .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`);
+const PAGE_FILE = { "/": "Home", "/tools": "AllTools", "/workflows": "Workflows", "/developers": "Developers", "/pricing": "Pricing",
+  "/privacy": "Legal", "/cookies": "Legal", "/terms": "Legal", "/security": "Legal", "/privacy-request": "PrivacyRequest",
+  "/login": "Auth", "/register": "Auth", "/verify": "Auth", "/auth/magic": "Auth", "/auth/reset": "Auth", "/forgot-password": "Auth",
+  "/account": "Account", "/admin": "Admin", "/q": "SecureQrOpen" };
+const GROUP = Object.fromEntries([...fs.readFileSync("src/tools/client/index.tsx", "utf8").matchAll(/"([a-z0-9-]+)": (json|xml|dev|text|codes|calc)\(/g)].map((m) => [m[1], m[2]]));
+const toolFiles = (t) => {
+  if (t.mode !== "job" && !GROUP[t.slug]) throw new Error(`${t.slug}: no group in src/tools/client/index.tsx`);
+  return ["src/pages/ToolPage.tsx", t.mode === "job" ? "src/tools/JobTool.tsx" : `src/tools/client/${GROUP[t.slug]}.tsx`];
+};
+const preload = (files) => [...FONTS, ...[...files.reduce((seen, f) => chunks(f, seen), new Set())].map((k) => `<link rel="modulepreload" crossorigin href="/${manifest[k].file}" />`)].join("\n    ");
+
 const urls = [];
-function page(route, { title, description, noindex = false, canonical = route }, body) {
+function page(route, { title, description, noindex = false, canonical = route }, body, files = PAGE_FILE[route] ? [`src/pages/${PAGE_FILE[route]}.tsx`] : []) {
   const t = esc(title.includes("KnowledgeCrate") ? title : `${title} | KnowledgeCrate`);
   const d = esc(description), url = ORIGIN + canonical;
   const tags = [
@@ -29,12 +54,14 @@ function page(route, { title, description, noindex = false, canonical = route },
     `<meta property="og:description" content="${d}" />`,
     `<meta property="og:url" content="${url}" />`,
   ].join("\n    ");
+  if (!files.length && route !== "/404") throw new Error(`${route}: add its page file to PAGE_FILE`);
   const html = base
+    .replace("</head>", () => `  ${preload(files)}\n  </head>`)
     .replace(HEAD, () => `<!--# block name="kchead" -->${tags}<!--# endblock --><!--# include virtual="/_kc/seo-head?path=${route}" stub="kchead" -->`)
     .replace("<!--kc:noscript-->", () => `<noscript>${body}</noscript>`);
-  const file = route === "/404" ? path.join(dist, "404.html") : path.join(dist, route, "index.html");
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+  const target = route === "/404" ? path.join(dist, "404.html") : path.join(dist, route, "index.html");
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, html);
   if (!noindex && canonical === route && route !== "/pricing") urls.push(route); // pricing can be switched off: only the live sitemap knows
 }
 
@@ -47,10 +74,11 @@ for (const [route, p] of Object.entries(pages)) {
 }
 for (const c of cat.categories)
   page(`/${c.slug}`, { title: `${c.name} — free online`, description: c.description },
-    `<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p>${list(cat.tools.filter((t) => t.category === c.slug))}`);
+    `<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p>${list(cat.tools.filter((t) => t.category === c.slug))}`, ["src/pages/Category.tsx"]);
 for (const t of cat.tools)
   page(t.path, { title: `${t.name} — free online tool`, description: t.short, canonical: t.canonical },
-    `<h1>${esc(t.name)}</h1><p>${esc(t.short)}</p><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>${t.faqs.map((f) => `<h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>`).join("")}`);
+    `<h1>${esc(t.name)}</h1><p>${esc(t.short)}</p><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>${t.faqs.map((f) => `<h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>`).join("")}`, toolFiles(t));
+fs.rmSync(path.join(dist, ".vite"), { recursive: true }); // build information, not for visitors
 
 // Fallback only: nginx serves the live sitemap from the API.
 fs.writeFileSync(path.join(dist, "sitemap.xml"),

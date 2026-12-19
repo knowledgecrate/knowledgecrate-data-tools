@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Cookie, ShieldCheck, X } from "lucide-react";
 import { useApp } from "@/lib/app-context";
@@ -37,6 +37,25 @@ export function CookieConsent() {
     return () => window.removeEventListener("kc:open-consent", open);
   }, [version]);
 
+  // Keyboard: focus moves into the dialog, Tab stays inside, Escape closes, focus returns afterwards
+  const dialog = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = dialog.current;
+    if (!modal || !el) return;
+    const before = document.activeElement as HTMLElement | null;
+    const items = () => Array.from(el.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled]), a[href]"));
+    items()[0]?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setModal(false); return; }
+      if (e.key !== "Tab") return;
+      const all = items(), first = all[0], last = all[all.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("keydown", key); before?.focus?.(); };
+  }, [modal]);
+
   const decide = async (a: boolean, source: "banner" | "settings") => {
     await saveConsent(version, { analytics: a, marketing: false }, source);
     setAnalytics(a && !gpc);
@@ -64,7 +83,7 @@ export function CookieConsent() {
         </section>
       )}
       {modal && (
-        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="kc-consent-title">
+        <div ref={dialog} className="fixed inset-0 z-[70] grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="kc-consent-title">
           <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-ink-900 p-6 shadow-2xl">
             <div className="flex items-start justify-between">
               <h2 id="kc-consent-title" className="font-display text-xl font-bold">Cookie settings</h2>

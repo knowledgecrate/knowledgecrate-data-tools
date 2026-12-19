@@ -77,7 +77,9 @@ def defaults() -> dict[str, dict]:
             "custom_script_url": "",  # https URL only; its host must also be in CSP_EXTRA_SCRIPT_SRC
         },
         "privacy": {
-            "policy_version": "2026-12-10",
+            "policy_version": "2026-12-19",
+            "legal_name": "",  # person or company that runs the site; shown on the legal pages when filled in
+            "postal_address": "",
             "grievance_officer_name": "",
             "grievance_email": "privacy@knowledgecrate.in",
             "honor_gpc": True,

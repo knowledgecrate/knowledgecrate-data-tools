@@ -8,7 +8,7 @@ Sign in with an account that has a role (or the super admin from the CLI) and op
 | Jobs | Filter by state, cancel queued/processing jobs. File names are hidden by design | jobs.view / jobs.manage |
 | Users | Search, enable/disable (disabling revokes sessions); super admin assigns roles | users.view / users.manage |
 | Tool catalogue | Show/hide categories and tools, mark popular, reorder | catalogue.manage |
-| Settings | limits, registration, privacy (policy version, grievance contact, GPC), analytics (Umami, GA4), branding | settings.view + per-key permission |
+| Settings | limits, registration, privacy (policy version, operator name and postal address, grievance contact, GPC), analytics (Umami, GA4), branding | settings.view + per-key permission |
 | Content | Announcements, FAQs (home or per tool slug), override Privacy/Cookies/Terms/Security text (Markdown) | content.manage |
 | Privacy requests | Track data-subject and grievance requests through open → in progress → completed/rejected | privacy.manage |
 | Audit log | Admin and auth events | audit.view |

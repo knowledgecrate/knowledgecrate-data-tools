@@ -16,7 +16,7 @@ export default function Category() {
     <div className="mx-auto max-w-7xl px-4 pt-14">
       <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{cat.name}</h1>
       <p className="mt-3 max-w-2xl text-lg text-zinc-400">{cat.description}</p>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{tools.map((t) => <ToolCard key={t.slug} tool={t} />)}</div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{tools.map((t) => <ToolCard key={t.slug} tool={t} heading="h2" />)}</div>
     </div>
   );
 }

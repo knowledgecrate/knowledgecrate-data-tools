@@ -54,7 +54,7 @@ export function JobResult({ job, token, trackAs, showSizeChange, againLabel = "P
             <p className="text-sm text-zinc-300">{sizeChange(job.input_bytes, job.outputs.reduce((n, o) => n + o.size, 0))}</p>
           ) : null}
           <ResultPreview job={job} token={token} />
-          <p className="text-xs text-zinc-500">Available until {new Date(job.expires_at).toLocaleTimeString()}, then deleted automatically.</p>
+          <p className="text-xs text-mute">Available until {new Date(job.expires_at).toLocaleTimeString()}, then deleted automatically.</p>
         </div>
       )}
       <div className="flex flex-wrap gap-2">

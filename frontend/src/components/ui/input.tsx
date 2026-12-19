@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
-const base = "w-full rounded-xl border border-white/10 bg-ink-900/80 px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet disabled:opacity-50";
+const base = "w-full rounded-xl border border-white/10 bg-ink-900/80 px-3 text-sm text-zinc-100 placeholder:text-mute focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet disabled:opacity-50";
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => (
   <input ref={ref} className={cn(base, "h-10", className)} {...p} />
 ));

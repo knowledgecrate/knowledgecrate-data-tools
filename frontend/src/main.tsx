@@ -5,4 +5,14 @@ import "@fontsource-variable/space-grotesk";
 import "./index.css";
 import App from "./App";
 
+// A tab left open during an update asks for page files that no longer exist: load the new version, once.
+window.addEventListener("vite:preloadError", (e) => {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem("kc_reload") ?? 0) < 60_000) return;
+    sessionStorage.setItem("kc_reload", String(Date.now()));
+  } catch { return; }
+  e.preventDefault();
+  window.location.reload();
+});
+
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);

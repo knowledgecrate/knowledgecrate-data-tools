@@ -11,7 +11,7 @@ function Code({ children }: { children: string }) {
   return (
     <div className="relative">
       <div className="absolute right-2 top-2"><CopyBtn text={children} /></div>
-      <pre className="overflow-x-auto rounded-xl border border-white/10 bg-ink-900/80 p-4 pr-24 font-mono text-xs leading-relaxed text-zinc-200">{children}</pre>
+      <pre tabIndex={0} role="group" aria-label="Code example" className="overflow-x-auto rounded-xl border border-white/10 bg-ink-900/80 p-4 pr-24 font-mono text-xs leading-relaxed text-zinc-200">{children}</pre>
     </div>
   );
 }
@@ -130,7 +130,7 @@ export default function Developers() {
 
       <Card><CardHeader><CardTitle>Endpoints</CardTitle></CardHeader><CardContent className="overflow-x-auto text-sm">
         <table className="w-full text-left">
-          <thead className="text-zinc-500"><tr><th className="py-1 pr-4">Request</th><th>What it does</th></tr></thead>
+          <thead className="text-mute"><tr><th className="py-1 pr-4">Request</th><th>What it does</th></tr></thead>
           <tbody className="text-zinc-300 [&_td]:py-1.5 [&_td]:pr-4 [&_td:first-child]:font-mono [&_td:first-child]:text-xs [&_tr]:border-t [&_tr]:border-white/5">
             <tr><td>GET /api/v1/catalogue</td><td>All tools. Tools with <code>"mode": "job"</code> work through the API; others run only in the browser.</td></tr>
             <tr><td>GET /api/v1/tools/&#123;slug&#125;</td><td>One tool: accepted file types, file count and options.</td></tr>
@@ -189,7 +189,7 @@ export default function Developers() {
           </ul>
         </CardContent></Card>
       )}
-      <p className="text-xs text-zinc-500">Please don't send files you aren't allowed to process. The <Link to="/terms" className="underline">Terms of use</Link> and <Link to="/privacy" className="underline">Privacy policy</Link> apply to API use as to the website.</p>
+      <p className="text-xs text-mute">Please don't send files you aren't allowed to process. The <Link to="/terms" className="underline">Terms of use</Link> and <Link to="/privacy" className="underline">Privacy policy</Link> apply to API use as to the website.</p>
     </div>
   );
 }

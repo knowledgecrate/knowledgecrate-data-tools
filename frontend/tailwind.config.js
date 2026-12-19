@@ -10,6 +10,7 @@ export default {
       },
       colors: {
         ink: { 950: "#06060b", 900: "#0b0b14", 800: "#12121f", 700: "#1b1b2d" },
+        mute: "#9494a0", // small secondary text: at least 4.5:1 on every surface (WCAG AA); zinc-500 is not
         // accent colours come from CSS variables so admins can switch theme presets at runtime (index.css)
         neon: {
           pink: "rgb(var(--kc-pink) / <alpha-value>)",

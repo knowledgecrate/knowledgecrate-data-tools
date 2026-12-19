@@ -41,7 +41,7 @@ export function PlanCard() {
         {data.grants.length > 0 && (
           <details><summary className="cursor-pointer text-zinc-400">Plan history</summary>
             <ul className="mt-2 space-y-1">{data.grants.map((g) => (
-              <li key={g.id} className="flex flex-wrap justify-between gap-2"><span>{g.plan_name}: {day(g.starts_at)} – {day(g.ends_at)}</span><span className="text-zinc-500">{g.state}</span></li>
+              <li key={g.id} className="flex flex-wrap justify-between gap-2"><span>{g.plan_name}: {day(g.starts_at)} – {day(g.ends_at)}</span><span className="text-mute">{g.state}</span></li>
             ))}</ul>
           </details>
         )}

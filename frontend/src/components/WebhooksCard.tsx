@@ -69,7 +69,7 @@ export function WebhooksCard() {
               {e.enabled ? <Badge className="text-lime-300">on</Badge> : <Badge className="text-zinc-400">off</Badge>}
             </div>
             {!e.enabled && e.disabled_reason && <p className="text-xs text-amber-200">{e.disabled_reason}</p>}
-            <p className="text-xs text-zinc-500">Last successful delivery: {e.last_success_at ? new Date(e.last_success_at).toLocaleString() : "none yet"}
+            <p className="text-xs text-mute">Last successful delivery: {e.last_success_at ? new Date(e.last_success_at).toLocaleString() : "none yet"}
               {e.consecutive_failures > 0 && ` · ${e.consecutive_failures} failed in a row`}</p>
             <div className="flex flex-wrap gap-2">
               {e.enabled && data.allowed && <Button size="sm" variant="secondary" onClick={() => test(e)}>Send test</Button>}
@@ -90,13 +90,13 @@ export function WebhooksCard() {
           <details className="rounded-xl border border-white/10 p-3">
             <summary className="cursor-pointer text-zinc-300">Recent deliveries ({data.deliveries.length})</summary>
             <div className="mt-2 overflow-x-auto"><table className="w-full text-xs">
-              <thead className="text-left text-zinc-500"><tr><th className="py-1">When</th><th>Event</th><th>Result</th><th>Tries</th></tr></thead>
+              <thead className="text-left text-mute"><tr><th className="py-1">When</th><th>Event</th><th>Result</th><th>Tries</th></tr></thead>
               <tbody>{data.deliveries.map((d) => (
                 <tr key={d.id} className="border-t border-white/5">
                   <td className="py-1.5">{new Date(d.created_at).toLocaleString()}</td>
                   <td className="font-mono">{d.event}</td>
                   <td className={STATUS_TINT[d.status]}>{d.status}{d.last_status_code ? ` (HTTP ${d.last_status_code})` : ""}{d.last_error && d.status !== "sent" ? `: ${d.last_error}` : ""}
-                    {d.next_attempt_at && <span className="text-zinc-500"> · next try {new Date(d.next_attempt_at).toLocaleTimeString()}</span>}</td>
+                    {d.next_attempt_at && <span className="text-mute"> · next try {new Date(d.next_attempt_at).toLocaleTimeString()}</span>}</td>
                   <td>{d.attempts}</td>
                 </tr>))}</tbody>
             </table></div>

@@ -112,10 +112,10 @@ function Overview() {
           <ul className="space-y-1 text-sm">{Object.entries(data.jobs_by_state).map(([k, v]) => <li key={k} className="flex justify-between"><span>{k}</span><span className="font-mono">{v}</span></li>)}</ul>
         </CardContent></Card>
         <Card><CardHeader><CardTitle className="flex items-center gap-2"><BarChart3 className="h-4 w-4" />Top tools (24h)</CardTitle></CardHeader><CardContent>
-          {data.top_tools_24h.length ? <ul className="space-y-1 text-sm">{data.top_tools_24h.map((t) => <li key={t.tool} className="flex justify-between"><span>{t.tool}</span><span className="font-mono">{t.count}</span></li>)}</ul> : <p className="text-sm text-zinc-500">No jobs yet.</p>}
+          {data.top_tools_24h.length ? <ul className="space-y-1 text-sm">{data.top_tools_24h.map((t) => <li key={t.tool} className="flex justify-between"><span>{t.tool}</span><span className="font-mono">{t.count}</span></li>)}</ul> : <p className="text-sm text-mute">No jobs yet.</p>}
         </CardContent></Card>
       </div>
-      <p className="text-xs text-zinc-500">Website analytics live in the Umami dashboard (LAN/localhost only; see docs/ANALYTICS.md).</p>
+      <p className="text-xs text-mute">Website analytics live in the Umami dashboard (LAN/localhost only; see docs/ANALYTICS.md).</p>
     </div>
   );
 }
@@ -135,10 +135,10 @@ function Jobs() {
         <tbody>{data?.map((j) => (
           <tr key={j.id} className="border-t border-white/5">
             <td className="p-2 whitespace-nowrap">{new Date(j.created_at).toLocaleString()}</td><td>{j.tool}</td><td><Badge>{j.state}</Badge></td>
-            <td className="text-xs text-zinc-500">{j.user_id ? "user" : "guest"}</td><td className="max-w-xs truncate text-xs text-rose-200">{j.error}</td>
+            <td className="text-xs text-mute">{j.user_id ? "user" : "guest"}</td><td className="max-w-xs truncate text-xs text-rose-200">{j.error}</td>
             <td>{["QUEUED", "PROCESSING"].includes(j.state) && <Button size="sm" variant="secondary" onClick={() => api(`/api/v1/admin/jobs/${j.id}/cancel`, { method: "POST" }).then(reload)}>Cancel</Button>}</td>
           </tr>))}</tbody></table></div>
-      <p className="text-xs text-zinc-500">File names and contents are deliberately not shown to administrators.</p>
+      <p className="text-xs text-mute">File names and contents are deliberately not shown to administrators.</p>
     </div>
   );
 }
@@ -162,15 +162,15 @@ function UsersTab({ superAdmin, canSecurity, canManage }: { superAdmin: boolean;
         <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Email</th><th>Status</th><th>Two-factor</th><th>Roles</th><th>Last login</th><th /></tr></thead>
         <tbody>{data?.map((u) => (<Fragment key={u.id}>
           <tr className="border-t border-white/5 align-top">
-            <td className="p-2">{u.email}{u.is_super_admin && <Badge className="ml-2 text-fuchsia-200">super admin</Badge>}<div className="font-mono text-[10px] text-zinc-600">{u.id}</div></td>
+            <td className="p-2">{u.email}{u.is_super_admin && <Badge className="ml-2 text-fuchsia-200">super admin</Badge>}<div className="font-mono text-[10px] text-mute">{u.id}</div></td>
             <td className="py-2"><Badge>{u.status}</Badge></td>
-            <td className="py-2">{u.mfa_enabled ? <Badge className="text-lime-200">on</Badge> : <Badge className={u.roles.length || u.is_super_admin ? "text-amber-200" : "text-zinc-500"}>off</Badge>}</td>
+            <td className="py-2">{u.mfa_enabled ? <Badge className="text-lime-200">on</Badge> : <Badge className={u.roles.length || u.is_super_admin ? "text-amber-200" : "text-mute"}>off</Badge>}</td>
             <td className="py-2">{superAdmin && !u.is_super_admin ? (
               <div className="flex flex-wrap gap-x-3 gap-y-1">{roles.data?.map((r) => (
                 <label key={r.name} className="flex items-center gap-1 text-xs"><input type="checkbox" checked={u.roles.includes(r.name)}
                   onChange={(e) => patch(u.id, { roles: e.target.checked ? [...u.roles, r.name] : u.roles.filter((x) => x !== r.name) }, "Roles updated. The user must sign in again.")} />{r.name}</label>))}</div>
-            ) : u.roles.join(", ") || <span className="text-zinc-600">—</span>}</td>
-            <td className="py-2 text-xs text-zinc-500">{u.last_login_at ? new Date(u.last_login_at).toLocaleString() : "never"}</td>
+            ) : u.roles.join(", ") || <span className="text-mute">—</span>}</td>
+            <td className="py-2 text-xs text-mute">{u.last_login_at ? new Date(u.last_login_at).toLocaleString() : "never"}</td>
             <td className="space-x-1 whitespace-nowrap py-2">
               {canSecurity && <Button size="sm" variant="ghost" onClick={() => setOpen(open === u.id ? null : u.id)}>Sessions</Button>}
               {canManage && !u.is_super_admin && (u.status === "DISABLED"
@@ -191,11 +191,11 @@ function UserSessions({ user, superAdmin, onChange }: { user: U; superAdmin: boo
   return (
     <div className="space-y-2 text-sm">
       {(err || msg) && <Alert kind={err ? "error" : "info"}>{err ?? msg}</Alert>}
-      {data?.length === 0 && <p className="text-zinc-500">No active sessions.</p>}
+      {data?.length === 0 && <p className="text-mute">No active sessions.</p>}
       {data?.map((s) => (
         <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 p-2">
           <div><p className="text-xs">{s.user_agent || "Unknown device"}{s.current && <Badge className="ml-2">this session</Badge>}{s.mfa && <Badge className="ml-2 text-lime-200">2FA</Badge>}</p>
-            <p className="text-xs text-zinc-500">Signed in {new Date(s.created_at).toLocaleString()} · last seen {new Date(s.last_seen_at).toLocaleString()} · source {s.source}…</p></div>
+            <p className="text-xs text-mute">Signed in {new Date(s.created_at).toLocaleString()} · last seen {new Date(s.last_seen_at).toLocaleString()} · source {s.source}…</p></div>
           {!s.current && <Button size="sm" variant="ghost" onClick={() => act(api(`/api/v1/admin/users/${user.id}/sessions/${s.id}`, { method: "DELETE" }), "Session signed out.")}>Sign out</Button>}
         </div>))}
       <div className="flex flex-wrap gap-2">
@@ -219,10 +219,10 @@ function Tools() {
       {data?.categories.map((c) => (
         <Card key={c.slug}><CardHeader className="flex flex-row items-center justify-between"><CardTitle>{c.name}</CardTitle>
           <div className="w-40"><Switch id={`cat-${c.slug}`} label="Visible" checked={c.visible !== false} onChange={(v) => patchCat(c.slug, { visible: v })} /></div></CardHeader>
-          <CardContent><table className="w-full text-sm"><thead className="text-left text-zinc-500"><tr><th className="py-1">Tool</th><th>Mode</th><th>Order</th><th>Popular</th><th>Visible</th></tr></thead>
+          <CardContent><table className="w-full text-sm"><thead className="text-left text-mute"><tr><th className="py-1">Tool</th><th>Mode</th><th>Order</th><th>Popular</th><th>Visible</th></tr></thead>
             <tbody>{data.tools.filter((t) => t.category === c.slug).map((t) => (
               <tr key={t.slug} className="border-t border-white/5">
-                <td className="py-1.5">{t.name}</td><td className="text-xs text-zinc-500">{t.mode}</td>
+                <td className="py-1.5">{t.name}</td><td className="text-xs text-mute">{t.mode}</td>
                 <td><Input aria-label={`Order of ${t.name}`} type="number" className="h-8 w-20" defaultValue={t.sort_order} onBlur={(e) => Number(e.target.value) !== t.sort_order && patch(t.slug, { sort_order: Number(e.target.value) })} /></td>
                 <td><input type="checkbox" aria-label={`${t.name} popular`} checked={!!t.popular} onChange={(e) => patch(t.slug, { popular: e.target.checked })} /></td>
                 <td><input type="checkbox" aria-label={`${t.name} visible`} checked={t.visible !== false} onChange={(e) => patch(t.slug, { visible: e.target.checked })} /></td>
@@ -260,7 +260,11 @@ function SettingsTab({ superAdmin }: { superAdmin: boolean }) {
             <div key={k}><Label htmlFor="s-theme">theme</Label>
               <Select id="s-theme" value={String(v)} onChange={(e) => setDraft({ ...draft, theme: e.target.value })}>
                 {["neon", "ocean", "sunset", "forest", "mono"].map((t) => <option key={t}>{t}</option>)}
-              </Select><p className="mt-1 text-xs text-zinc-500">Accent colours for the whole site. Visitors see the change on their next page load.</p></div>
+              </Select><p className="mt-1 text-xs text-mute">Accent colours for the whole site. Visitors see the change on their next page load.</p></div>
+          );
+          if (key === "privacy" && k === "postal_address") return (
+            <div key={k}><Label htmlFor="s-address">postal address</Label>
+              <Textarea id="s-address" className="min-h-[90px] font-sans" maxLength={500} value={String(v ?? "")} onChange={(e) => setDraft({ ...draft, postal_address: e.target.value })} /></div>
           );
           return typeof v === "boolean"
             ? <Switch key={k} id={`s-${k}`} label={k.replace(/_/g, " ")} checked={v} disabled={locked} onChange={(nv) => setDraft({ ...draft, [k]: nv })} />
@@ -268,11 +272,11 @@ function SettingsTab({ superAdmin }: { superAdmin: boolean }) {
                 <Input id={`s-${k}`} disabled={locked} type={typeof v === "number" ? "number" : "text"} value={String(v ?? "")}
                   onChange={(e) => setDraft({ ...draft, [k]: typeof v === "number" ? Number(e.target.value) : e.target.value })} /></div>;
         })}
-        {key === "analytics" && <p className="text-xs text-zinc-500">GA4 loads only when enabled here <em>and</em> the visitor opts in. Custom script: super admin only, https URL only (no inline code), host must also be listed in the server's CSP_EXTRA_SCRIPT_SRC.</p>}
-        {key === "workflows" && <p className="text-xs text-zinc-500">Chains of tools at /workflows. "free_" limits apply to visitors and free accounts, "paid_" to paid plans. Batch files: how many files one run may take when it handles each file separately (each file counts as one job). Saved: how many workflows an account can keep (0 = can't save).</p>}
-        {key === "malware" && <p className="text-xs text-zinc-500">Every upload is scanned with ClamAV before processing; infected files are refused and deleted. "block when unavailable": refuse uploads while the scanner is down (safer) instead of accepting them unscanned.</p>}
-        {key === "api" && <p className="text-xs text-zinc-500">Turns the jobs API (personal API keys) on or off for everyone. Daily API limits: "api daily jobs" under limits (Free) and each plan in Plans; 0 means no API access. Webhooks (signed messages to the user's server when an API job finishes): "webhooks free" / "webhooks paid".</p>}
-        {key === "privacy" && <p className="text-xs text-zinc-500">Changing policy_version re-prompts every visitor for cookie consent.</p>}
+        {key === "analytics" && <p className="text-xs text-mute">GA4 loads only when enabled here <em>and</em> the visitor opts in. Custom script: super admin only, https URL only (no inline code), host must also be listed in the server's CSP_EXTRA_SCRIPT_SRC.</p>}
+        {key === "workflows" && <p className="text-xs text-mute">Chains of tools at /workflows. "free_" limits apply to visitors and free accounts, "paid_" to paid plans. Batch files: how many files one run may take when it handles each file separately (each file counts as one job). Saved: how many workflows an account can keep (0 = can't save).</p>}
+        {key === "malware" && <p className="text-xs text-mute">Every upload is scanned with ClamAV before processing; infected files are refused and deleted. "block when unavailable": refuse uploads while the scanner is down (safer) instead of accepting them unscanned.</p>}
+        {key === "api" && <p className="text-xs text-mute">Turns the jobs API (personal API keys) on or off for everyone. Daily API limits: "api daily jobs" under limits (Free) and each plan in Plans; 0 means no API access. Webhooks (signed messages to the user's server when an API job finishes): "webhooks free" / "webhooks paid".</p>}
+        {key === "privacy" && <p className="text-xs text-mute">"Legal name" (the person or company that runs the site), "postal address" and the grievance contact are public: they appear on the Privacy and Terms pages once filled in. Changing policy_version re-prompts every visitor for cookie consent.</p>}
         {msg && <Alert kind={msg.k}>{msg.t}</Alert>}
         <Button onClick={save}>Save</Button>
       </CardContent></Card>
@@ -316,11 +320,11 @@ function PrivacyTab() {
       {err && <Alert>{err}</Alert>}
       {data?.map((r) => (
         <Card key={r.id}><CardContent className="space-y-2 pt-5 text-sm">
-          <div className="flex flex-wrap items-center gap-2"><Badge>{r.kind}</Badge><Badge className={r.status === "open" ? "text-amber-200" : ""}>{r.status}</Badge><span className="text-xs text-zinc-500">{new Date(r.created_at).toLocaleString()} · {r.id.slice(0, 8)}</span></div>
+          <div className="flex flex-wrap items-center gap-2"><Badge>{r.kind}</Badge><Badge className={r.status === "open" ? "text-amber-200" : ""}>{r.status}</Badge><span className="text-xs text-mute">{new Date(r.created_at).toLocaleString()} · {r.id.slice(0, 8)}</span></div>
           <pre className="whitespace-pre-wrap font-sans text-zinc-300">{r.details}</pre>
           <div className="flex gap-2">{["in_progress", "completed", "rejected"].map((s) => <Button key={s} size="sm" variant="secondary" onClick={() => api(`/api/v1/admin/privacy-requests/${r.id}`, { method: "PATCH", json: { status: s } }).then(reload)}>{s.replace("_", " ")}</Button>)}</div>
         </CardContent></Card>))}
-      {data?.length === 0 && <p className="text-zinc-500">No requests.</p>}
+      {data?.length === 0 && <p className="text-mute">No requests.</p>}
     </div>
   );
 }
@@ -378,12 +382,12 @@ function LegalPageEditor() {
         <a href={`/${slug}`} target="_blank" rel="noreferrer" className="ml-auto text-xs text-neon-cyan underline">View live page</a>
       </div>
       {source === "built-in" && <Alert kind="info">Not edited yet: this is the built-in text, ready to edit. Contact details (grievance email and officer) are copied in as they are now; if you change them in Settings later, update them here too.</Alert>}
-      {source === "published" && <p className="text-xs text-zinc-500">Editing the published text.</p>}
+      {source === "published" && <p className="text-xs text-mute">Editing the published text.</p>}
       <div><Label htmlFor="lp-title">Title</Label><Input id="lp-title" maxLength={200} value={page.title} onChange={(e) => setPage({ ...page, title: e.target.value })} /></div>
       <div><Label htmlFor="lp-version">Version (shown on the page; use the date of the change)</Label><Input id="lp-version" maxLength={20} value={page.version} onChange={(e) => setPage({ ...page, version: e.target.value })} /></div>
       <div><Label htmlFor="lp-body">Text (Markdown: ## heading, - list item, **bold**, [link](https://…))</Label>
         <Textarea id="lp-body" className="min-h-[420px] font-mono text-xs" value={page.body_markdown} onChange={(e) => setPage({ ...page, body_markdown: e.target.value })} /></div>
-      {slug === "privacy" && <p className="text-xs text-zinc-500">To ask every visitor for cookie consent again after a privacy change, also change policy_version under Settings → privacy.</p>}
+      {slug === "privacy" && <p className="text-xs text-mute">To ask every visitor for cookie consent again after a privacy change, also change policy_version under Settings → privacy.</p>}
       {msg && <Alert kind={msg.k}>{msg.t}</Alert>}
       <div><Button disabled={!page.title || !page.body_markdown || !page.version} onClick={publish}>Publish</Button></div>
       {grab && <div ref={hidden} hidden aria-hidden="true"><Body /></div>}

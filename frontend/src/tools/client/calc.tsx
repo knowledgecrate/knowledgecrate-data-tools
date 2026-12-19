@@ -53,7 +53,7 @@ export function UnitConverter() {
           </table>
         </div>
       )}
-      {cat === "area" && <p className="text-xs text-zinc-500">Local land units (bigha, kanal, ground, etc.) differ from state to state and are not included. Cent and guntha use their common values.</p>}
+      {cat === "area" && <p className="text-xs text-mute">Local land units (bigha, kanal, ground, etc.) differ from state to state and are not included. Cent and guntha use their common values.</p>}
     </div>
   );
 }
@@ -108,7 +108,7 @@ export function CbmCalculator() {
           <Stat k="Total CBM" v={`${fmt(t.cbm, 6)} m³`} /><Stat k="Total CFT" v={`${fmt(t.cft, 6)} ft³`} /><Stat k="Boxes" v={fmt(t.qty)} />
           <Stat k="Gross weight" v={`${fmt(t.grossKg, 6)} kg`} /><Stat k={`Volumetric weight (÷${divisor})`} v={`${fmt(t.volKg, 6)} kg`} /><Stat k="Chargeable weight" v={`${fmt(t.chargeableKg, 6)} kg`} />
         </dl>
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-mute">
           Container fit (typical usable volume): {CONTAINERS.map((c) => `${c.label} ≈ ${t.cbm > 0 ? Math.round((t.cbm / c.usable) * 100) : 0}%`).join(" · ")}.
           Carriers set their own divisors and rounding; check with yours before quoting.
         </p>
@@ -185,7 +185,7 @@ export function CurrencyConverter() {
         </div>
       </div>
       <p className="text-sm text-zinc-300">1 {from} = {fmt(fxConvert(1, from, to, fx.rates), 6)} {to} · 1 {to} = {fmt(fxConvert(1, to, from, fx.rates), 6)} {from}</p>
-      <p className="text-xs text-zinc-500">Reference rates published by the European Central Bank for {fx.date} (updated once each working day). These are not the rates a bank, card or
+      <p className="text-xs text-mute">Reference rates published by the European Central Bank for {fx.date} (updated once each working day). These are not the rates a bank, card or
         money changer will give you, and are for information only.</p>
     </div>
   );

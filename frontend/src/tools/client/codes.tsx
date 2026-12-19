@@ -22,7 +22,7 @@ function QrOutput({ text, name, ecc, fg, bg, px }: { text: string; name: string;
     try { return { m: qrMatrix(text, ecc) }; } catch (e) { return { error: (e as Error).message }; }
   }, [text, ecc]);
   useEffect(() => { if (res && "m" in res && res.m && canvas.current) drawQr(canvas.current, res.m, px, fg, bg); }, [res, px, fg, bg]);
-  if (!res) return <p className="text-sm text-zinc-500">Fill in the fields to see your QR code.</p>;
+  if (!res) return <p className="text-sm text-mute">Fill in the fields to see your QR code.</p>;
   if ("error" in res) return <Err msg={res.error ?? null} />;
   const m = res.m!;
   return (
@@ -35,7 +35,7 @@ function QrOutput({ text, name, ecc, fg, bg, px }: { text: string; name: string;
         <Button size="sm" onClick={() => canvas.current?.toBlob((b) => b && download(b, `${name}.png`, "image/png"))}><Download className="h-4 w-4" />PNG</Button>
         <Button size="sm" variant="secondary" onClick={() => download(qrSvg(m, fg, bg), `${name}.svg`, "image/svg+xml")}><Download className="h-4 w-4" />SVG</Button>
       </Toolbar>
-      <p className="text-xs text-zinc-500">{m.length}×{m.length} modules · {new TextEncoder().encode(text).length} bytes. Test-scan it before printing.</p>
+      <p className="text-xs text-mute">{m.length}×{m.length} modules · {new TextEncoder().encode(text).length} bytes. Test-scan it before printing.</p>
     </div>
   );
 }
@@ -118,7 +118,7 @@ export function QrGenerator() {
               {v("security") !== "nopass" && inp("password", "Password", { type: "text" })}
             </div>
             <Switch id="qr-hidden" label="Hidden network" checked={hidden} onChange={setHidden} />
-            <p className="text-xs text-zinc-500">Anyone who scans this code can read the Wi-Fi password.</p>
+            <p className="text-xs text-mute">Anyone who scans this code can read the Wi-Fi password.</p>
           </>)}
           {kind === "vcard" && (
             <div className="grid gap-3 sm:grid-cols-2">
@@ -134,7 +134,7 @@ export function QrGenerator() {
           {kind === "upi" && (<>
             <div className="grid gap-3 sm:grid-cols-2">{inp("vpa", "UPI ID", { placeholder: "shop@okbank" })}{inp("pn", "Payee name")}
               {inp("am", "Amount in ₹ (optional)", { type: "number", min: 0, step: "0.01" })}{inp("tn", "Note (optional)", { maxLength: 80 })}</div>
-            <p className="text-xs text-zinc-500">Check the UPI ID carefully: money sent to a wrong ID usually can't be recovered. Scan it with your own UPI app before sharing.</p>
+            <p className="text-xs text-mute">Check the UPI ID carefully: money sent to a wrong ID usually can't be recovered. Scan it with your own UPI app before sharing.</p>
           </>)}
           <Err msg={problem} />
           <Look {...{ ecc, setEcc, fg, setFg, bg, setBg, px, setPx }} />
@@ -173,12 +173,12 @@ export function SecureQr() {
         <Field id="sq-msg" label="Secret message (text, link, code…)">
           <Textarea id="sq-msg" rows={5} maxLength={MAX_SECRET_CHARS} value={msg} onChange={(e) => setMsg(e.target.value)} />
         </Field>
-        <p className="text-right text-xs text-zinc-500">{msg.length}/{MAX_SECRET_CHARS}</p>
+        <p className="text-right text-xs text-mute">{msg.length}/{MAX_SECRET_CHARS}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field id="sq-pw" label="Password"><Input id="sq-pw" type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} /></Field>
           <Field id="sq-pw2" label="Repeat password"><Input id="sq-pw2" type="password" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} /></Field>
         </div>
-        <p className="text-xs text-zinc-500">Encrypted on this device before the code is drawn; the message and password are never sent to us.
+        <p className="text-xs text-mute">Encrypted on this device before the code is drawn; the message and password are never sent to us.
           There is no reset: if the password is forgotten, nobody can read the message. Tell people the password separately, not next to the code.</p>
         <Err msg={error} />
         <Button onClick={make} disabled={busy}><Lock className="h-4 w-4" />{busy ? "Encrypting…" : "Create protected QR code"}</Button>
@@ -186,7 +186,7 @@ export function SecureQr() {
       </div>
       <div className="space-y-2">
         <QrOutput text={link} name="protected-qr" ecc={ecc} fg={fg} bg={bg} px={px} />
-        {link && <p className="text-xs text-zinc-500">Scanning opens knowledgecrate.in/q, which asks for the password and decrypts the message in the browser.</p>}
+        {link && <p className="text-xs text-mute">Scanning opens knowledgecrate.in/q, which asks for the password and decrypts the message in the browser.</p>}
       </div>
     </div>
   );
@@ -265,7 +265,7 @@ export function BarcodeGenerator() {
         </Field>
         <Field id="bc-value" label="Value"><Input id="bc-value" value={value} maxLength={80} onChange={(e) => setValue(e.target.value)} autoComplete="off" /></Field>
       </div>
-      <p className="text-xs text-zinc-500">{hint}</p>
+      <p className="text-xs text-mute">{hint}</p>
       <div className="grid gap-3 sm:grid-cols-3">
         <Field id="bc-h" label={`Bar height: ${height}px`}><input id="bc-h" type="range" min={30} max={200} value={height} onChange={(e) => setHeight(Number(e.target.value))} className="w-full" /></Field>
         <Field id="bc-w" label={`Bar width: ${width}`}><input id="bc-w" type="range" min={1} max={4} value={width} onChange={(e) => setWidth(Number(e.target.value))} className="w-full" /></Field>
@@ -277,7 +277,7 @@ export function BarcodeGenerator() {
         <Button size="sm" disabled={!!error || !value} onClick={png}><Download className="h-4 w-4" />PNG</Button>
         <Button size="sm" variant="secondary" disabled={!!error || !value} onClick={() => download(svgText(), `barcode-${format.toLowerCase()}.svg`, "image/svg+xml")}><Download className="h-4 w-4" />SVG</Button>
       </Toolbar>
-      <p className="text-xs text-zinc-500">Retail EAN/UPC numbers must be issued to your company by GS1; making the barcode image doesn't register a number.</p>
+      <p className="text-xs text-mute">Retail EAN/UPC numbers must be issued to your company by GS1; making the barcode image doesn't register a number.</p>
     </div>
   );
 }

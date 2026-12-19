@@ -1,15 +1,16 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ChevronRight, Lock, ShieldCheck } from "lucide-react";
 import { useApp } from "@/lib/app-context";
 import { setSeo } from "@/lib/seo";
 import { track } from "@/lib/analytics";
-import { JobTool } from "@/tools/JobTool";
 import { CLIENT_TOOLS } from "@/tools/client";
 import { ToolCard } from "@/components/ToolCard";
 import { Faq } from "@/components/Faq";
 import { Badge } from "@/components/ui/input";
 import NotFound from "./NotFound";
+
+const JobTool = lazy(() => import("@/tools/JobTool").then((m) => ({ default: m.JobTool })));
 
 export default function ToolPage() {
   const { category, slug } = useParams();
@@ -29,7 +30,7 @@ export default function ToolPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-zinc-500">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm text-mute">
         <Link to="/" className="hover:text-white">Home</Link><ChevronRight className="h-3.5 w-3.5" />
         <Link to={`/${tool.category}`} className="hover:text-white">{cat?.name}</Link><ChevronRight className="h-3.5 w-3.5" />
         <span className="text-zinc-300">{tool.name}</span>
@@ -46,7 +47,7 @@ export default function ToolPage() {
       </header>
 
       <section className="mt-10 rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-8" aria-label={`${tool.name} workspace`}>
-        {tool.mode === "job" ? <JobTool tool={tool} /> : Client ? <Client /> : null}
+        <Suspense fallback={<div className="min-h-[24rem] py-32 text-center text-mute">Loading…</div>}>{tool.mode === "job" ? <JobTool tool={tool} /> : Client ? <Client /> : null}</Suspense>
       </section>
 
       <div className="mt-16 grid gap-10 lg:grid-cols-2">

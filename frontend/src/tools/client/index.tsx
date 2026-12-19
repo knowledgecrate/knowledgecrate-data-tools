@@ -1,49 +1,57 @@
-import type { ComponentType } from "react";
-import * as J from "./json";
-import * as X from "./xml";
-import * as D from "./dev";
-import * as T from "./text";
-import * as C from "./codes";
-import * as K from "./calc";
+import { createElement, lazy, type ComponentType } from "react";
+
+// Each group is its own download, so a tool page doesn't load the other tools. scripts/prerender.mjs reads
+// the group names below to preload the right one.
+const group = <M extends Record<string, unknown>>(load: () => Promise<M>) =>
+  (name: Extract<keyof M, string>, props: Record<string, unknown> = {}): ComponentType => lazy(async () => {
+    const Tool = (await load())[name] as ComponentType<Record<string, unknown>>;
+    return { default: () => createElement(Tool, props) };
+  });
+const json = group(() => import("./json"));
+const xml = group(() => import("./xml"));
+const dev = group(() => import("./dev"));
+const text = group(() => import("./text"));
+const codes = group(() => import("./codes"));
+const calc = group(() => import("./calc"));
 
 // Every client/api tool in the registry must have a component here; tools without
 // one are hidden by ToolPage (never shown as an empty page).
 export const CLIENT_TOOLS: Record<string, ComponentType> = {
-  "json-formatter": () => <J.JsonFormatter />,
-  "json-minifier": () => <J.JsonFormatter minify />,
-  "json-validator": J.JsonValidator,
-  "json-compare": J.JsonCompare,
-  "json-sort-keys": J.JsonSortKeys,
-  "json-escape": J.JsonEscape,
-  "json-to-csv": J.JsonToCsv,
-  "csv-to-json": J.CsvToJson,
-  "json-to-xml": J.JsonToXml,
-  "json-viewer": J.JsonViewer,
-  "xml-formatter": () => <X.XmlFormatter />,
-  "xml-minifier": () => <X.XmlFormatter minify />,
-  "xml-validator": X.XmlValidator,
-  "xml-to-json": X.XmlToJson,
-  "xml-compare": X.XmlCompare,
-  "xml-escape": X.XmlEscape,
-  "xpath-query": X.XPathQuery,
-  "xsd-validator": X.XsdValidator,
-  "base64-encoder": D.Base64Tool,
-  "url-encoder": D.UrlTool,
-  "html-escape": D.HtmlEscapeTool,
-  "uuid-generator": D.UuidTool,
-  "hash-generator": D.HashTool,
-  "timestamp-converter": D.TimestampTool,
-  "image-dimensions": D.ImageDimensions,
-  "text-compare": T.TextCompare,
-  "word-counter": T.WordCounter,
-  "line-sorter": T.LineSorter,
-  "remove-duplicate-lines": T.DuplicateLines,
-  "case-converter": T.CaseConverter,
-  "xml-viewer": X.XmlViewer,
-  "qr-code-generator": C.QrGenerator,
-  "secure-qr-code": C.SecureQr,
-  "barcode-generator": C.BarcodeGenerator,
-  "unit-converter": K.UnitConverter,
-  "cbm-calculator": K.CbmCalculator,
-  "currency-converter": K.CurrencyConverter,
+  "json-formatter": json("JsonFormatter"),
+  "json-minifier": json("JsonFormatter", { minify: true }),
+  "json-validator": json("JsonValidator"),
+  "json-compare": json("JsonCompare"),
+  "json-sort-keys": json("JsonSortKeys"),
+  "json-escape": json("JsonEscape"),
+  "json-to-csv": json("JsonToCsv"),
+  "csv-to-json": json("CsvToJson"),
+  "json-to-xml": json("JsonToXml"),
+  "json-viewer": json("JsonViewer"),
+  "xml-formatter": xml("XmlFormatter"),
+  "xml-minifier": xml("XmlFormatter", { minify: true }),
+  "xml-validator": xml("XmlValidator"),
+  "xml-to-json": xml("XmlToJson"),
+  "xml-compare": xml("XmlCompare"),
+  "xml-escape": xml("XmlEscape"),
+  "xpath-query": xml("XPathQuery"),
+  "xsd-validator": xml("XsdValidator"),
+  "base64-encoder": dev("Base64Tool"),
+  "url-encoder": dev("UrlTool"),
+  "html-escape": dev("HtmlEscapeTool"),
+  "uuid-generator": dev("UuidTool"),
+  "hash-generator": dev("HashTool"),
+  "timestamp-converter": dev("TimestampTool"),
+  "image-dimensions": dev("ImageDimensions"),
+  "text-compare": text("TextCompare"),
+  "word-counter": text("WordCounter"),
+  "line-sorter": text("LineSorter"),
+  "remove-duplicate-lines": text("DuplicateLines"),
+  "case-converter": text("CaseConverter"),
+  "xml-viewer": xml("XmlViewer"),
+  "qr-code-generator": codes("QrGenerator"),
+  "secure-qr-code": codes("SecureQr"),
+  "barcode-generator": codes("BarcodeGenerator"),
+  "unit-converter": calc("UnitConverter"),
+  "cbm-calculator": calc("CbmCalculator"),
+  "currency-converter": calc("CurrencyConverter"),
 };

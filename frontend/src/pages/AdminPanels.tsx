@@ -47,11 +47,11 @@ export function SecurityTab() {
             <tr key={r.id} className={cn("border-t border-white/5", r.expired && "opacity-50")}>
               <td className="p-2 font-mono text-xs">{r.target ?? `hash ${r.ip_hash?.slice(0, 16)}…`}{r.ip_hash === data.your_ip_hash && <Badge className="ml-2">you</Badge>}</td>
               <td>{r.action === "block" ? <Badge className="text-rose-200"><Ban className="mr-1 h-3 w-3" />block</Badge> : <Badge className="text-lime-200"><Check className="mr-1 h-3 w-3" />allow</Badge>}</td>
-              <td className="text-zinc-400">{r.reason}</td><td className="text-xs text-zinc-500">{r.expired ? "expired" : when(r.expires_at)}</td>
+              <td className="text-zinc-400">{r.reason}</td><td className="text-xs text-mute">{r.expired ? "expired" : when(r.expires_at)}</td>
               <td><Button size="sm" variant="ghost" aria-label="Delete rule" onClick={() => run(api(`/api/v1/admin/ip-rules/${r.id}`, { method: "DELETE" }), "Rule removed.", reload)}><Trash2 className="h-4 w-4" /></Button></td>
             </tr>))}
-            {data?.rules.length === 0 && <tr><td colSpan={5} className="p-3 text-zinc-500">No rules.</td></tr>}</tbody></table></div>
-        <p className="text-xs text-zinc-500">Your own connection's IP hash: <code className="font-mono">{data?.your_ip_hash}</code></p>
+            {data?.rules.length === 0 && <tr><td colSpan={5} className="p-3 text-mute">No rules.</td></tr>}</tbody></table></div>
+        <p className="text-xs text-mute">Your own connection's IP hash: <code className="font-mono">{data?.your_ip_hash}</code></p>
       </CardContent></Card>
       <Card><CardHeader><CardTitle>Admin area allow list</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
         <p className="text-zinc-400">When on, the admin area only works from connections that match an <strong>allow</strong> rule above. Add an allow rule for your own connection first. If you ever lock yourself out, run <code className="font-mono">docker compose exec api python -m app.cli unlock-admin</code> on the server.</p>
@@ -95,7 +95,7 @@ export function RolesTab({ superAdmin }: { superAdmin: boolean }) {
             <div className="grid gap-1.5 sm:grid-cols-2">{perms.data?.map((p) => (
               <label key={p.code} className="flex items-start gap-2 text-sm">
                 <input type="checkbox" className="mt-1" disabled={!superAdmin} checked={cur.includes(p.code)} onChange={() => toggle(r, p.code)} />
-                <span><code className="font-mono text-xs text-zinc-200">{p.code}</code><span className="block text-xs text-zinc-500">{p.description}</span></span>
+                <span><code className="font-mono text-xs text-zinc-200">{p.code}</code><span className="block text-xs text-mute">{p.description}</span></span>
               </label>))}</div>
           </CardContent></Card>
         );
@@ -143,11 +143,11 @@ function SmtpPanel({ superAdmin }: { superAdmin: boolean }) {
           <div><Label htmlFor="smtp-sec">Security</Label><Select id="smtp-sec" value={f.security} onChange={(e) => setF({ ...f, security: e.target.value })}><option value="starttls">STARTTLS (587)</option><option value="ssl">SSL/TLS (465)</option><option value="none">None</option></Select></div>
         </div>
         <div><Label htmlFor="smtp-user">Username</Label><Input id="smtp-user" autoComplete="off" value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} /></div>
-        <div><Label htmlFor="smtp-pw">Password {data?.password_set && <span className="text-xs text-zinc-500">(saved; leave empty to keep)</span>}</Label><Input id="smtp-pw" type="password" autoComplete="new-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>
+        <div><Label htmlFor="smtp-pw">Password {data?.password_set && <span className="text-xs text-mute">(saved; leave empty to keep)</span>}</Label><Input id="smtp-pw" type="password" autoComplete="new-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>
         <div className="sm:col-span-2"><Label htmlFor="smtp-from">From</Label><Input id="smtp-from" placeholder="KnowledgeCrate <no-reply@knowledgecrate.in>" value={f.mail_from} onChange={(e) => setF({ ...f, mail_from: e.target.value })} /></div>
       </fieldset>
-      {!superAdmin && <p className="text-xs text-zinc-500">Only a super admin can change the SMTP server.</p>}
-      <p className="text-xs text-zinc-500">The password is stored encrypted and is never shown again. Set up SPF, DKIM and DMARC for the sending domain so messages aren't marked as spam.</p>
+      {!superAdmin && <p className="text-xs text-mute">Only a super admin can change the SMTP server.</p>}
+      <p className="text-xs text-mute">The password is stored encrypted and is never shown again. Set up SPF, DKIM and DMARC for the sending domain so messages aren't marked as spam.</p>
       <div className="flex flex-wrap gap-2">
         {superAdmin && <Button onClick={save}>Save</Button>}
         <Button variant="secondary" onClick={() => api<{ detail: string }>("/api/v1/admin/email/test", { method: "POST" }).then((r) => run(Promise.resolve(), r.detail)).catch((e) => run(Promise.reject(e), ""))}><Mail className="h-4 w-4" />Send test email to me</Button>
@@ -168,7 +168,7 @@ function TemplatesPanel() {
     <Card><CardContent className="space-y-3 pt-5 text-sm">
       {(err || msg) && <Alert kind={msg?.k ?? "error"}>{msg?.t ?? err}</Alert>}
       <Select aria-label="Template" value={key} onChange={(e) => setKey(e.target.value)}>{data?.map((x) => <option key={x.key} value={x.key}>{x.label}{x.customised ? " (customised)" : ""}</option>)}</Select>
-      {t && <p className="text-xs text-zinc-500">Placeholders: {t.variables.length ? t.variables.map((v) => <code key={v} className="mr-2 font-mono text-zinc-300">${v}</code>) : "none"}. Plain text only.</p>}
+      {t && <p className="text-xs text-mute">Placeholders: {t.variables.length ? t.variables.map((v) => <code key={v} className="mr-2 font-mono text-zinc-300">${v}</code>) : "none"}. Plain text only.</p>}
       <div><Label htmlFor="tpl-subject">Subject</Label><Input id="tpl-subject" value={f.subject} onChange={(e) => setF({ ...f, subject: e.target.value })} /></div>
       <div><Label htmlFor="tpl-body">Body</Label><Textarea id="tpl-body" className="min-h-[220px]" value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} /></div>
       {preview && <div className="rounded-xl border border-white/10 bg-black/30 p-3"><p className="font-semibold">{preview.subject}</p><pre className="mt-2 whitespace-pre-wrap font-sans text-zinc-300">{preview.body}</pre>{preview.problems.length > 0 && <Alert>{preview.problems.join(" ")}</Alert>}</div>}
@@ -188,7 +188,7 @@ function NotificationsPanel() {
   useEffect(() => setF(data), [data]);
   if (!f) return err ? <Alert>{err}</Alert> : <p className="text-zinc-400">Loading…</p>;
   const num = (k: keyof Notif, label: string, help: string) => (
-    <div><Label htmlFor={`n-${k}`}>{label}</Label><Input id={`n-${k}`} type="number" min={0} value={Number(f[k])} onChange={(e) => setF({ ...f, [k]: Number(e.target.value) })} /><p className="mt-1 text-xs text-zinc-500">{help}</p></div>
+    <div><Label htmlFor={`n-${k}`}>{label}</Label><Input id={`n-${k}`} type="number" min={0} value={Number(f[k])} onChange={(e) => setF({ ...f, [k]: Number(e.target.value) })} /><p className="mt-1 text-xs text-mute">{help}</p></div>
   );
   return (
     <Card><CardContent className="space-y-4 pt-5 text-sm">
@@ -205,7 +205,7 @@ function NotificationsPanel() {
         {num("queue_length_above", "Queue longer than", "Jobs waiting. 0 = off.")}
         {num("cooldown_minutes", "Cooldown (minutes)", "At most one email per problem in this period.")}
       </div>
-      <p className="text-xs text-zinc-500">Threshold checks run every 5 minutes. Emails contain counts and references only, never user emails, file names or request details.</p>
+      <p className="text-xs text-mute">Threshold checks run every 5 minutes. Emails contain counts and references only, never user emails, file names or request details.</p>
       <div className="flex flex-wrap gap-2">
         <Button onClick={() => run(api("/api/v1/admin/settings/notifications", { method: "PUT", json: f }), "Notification rules saved.", reload)}>Save</Button>
         <Button variant="secondary" onClick={() => run(api("/api/v1/admin/notifications/test", { method: "POST" }), "Test notification sent.")}>Send test notification</Button>
@@ -251,7 +251,7 @@ export function SystemTab({ canManage }: { canManage: boolean }) {
               <p className="mt-1 text-xs text-zinc-400">{x.message ?? `processed ${x.processed ?? "?"} tasks · concurrency ${x.concurrency ?? "?"} · up ${x.uptime_s ? Math.round(x.uptime_s / 60) : "?"} min`}</p>
               {x.active?.map((a, i) => <p key={i} className="text-xs text-zinc-300">Running: {a.task} {a.job_id && <code className="font-mono">{a.job_id.slice(0, 8)}</code>}</p>)}
             </div>))}
-          {w.durations_24h.length > 0 && <table className="w-full text-xs"><thead className="text-left text-zinc-500"><tr><th>Tool</th><th>Jobs</th><th>Average</th><th>95th percentile</th></tr></thead>
+          {w.durations_24h.length > 0 && <table className="w-full text-xs"><thead className="text-left text-mute"><tr><th>Tool</th><th>Jobs</th><th>Average</th><th>95th percentile</th></tr></thead>
             <tbody>{w.durations_24h.map((d) => <tr key={d.tool} className="border-t border-white/5"><td className="py-1">{d.tool}</td><td>{d.count}</td><td>{d.avg_s}s</td><td>{d.p95_s}s</td></tr>)}</tbody></table>}
         </>)}
       </CardContent></Card>
@@ -267,7 +267,7 @@ export function SystemTab({ canManage }: { canManage: boolean }) {
             <p className="mt-1 text-xs text-zinc-400">{t.schedule} · last run {when(t.last_run_at)}{t.duration_s != null ? ` (${t.duration_s}s)` : ""} · last success {when(t.last_ok_at)}</p>
             {t.detail && <pre className="mt-2 whitespace-pre-wrap break-all font-mono text-xs text-zinc-300">{t.detail}</pre>}
           </div>))}
-        <p className="text-xs text-zinc-500">Backups are written to /home/backups/knowledgecrate on this server and kept for 14 days. Copy them to another machine as well: a backup on the same disk does not survive losing the disk.</p>
+        <p className="text-xs text-mute">Backups are written to /home/backups/knowledgecrate on this server and kept for 14 days. Copy them to another machine as well: a backup on the same disk does not survive losing the disk.</p>
       </CardContent></Card>
 
       <Card><CardHeader><CardTitle>Caches</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
@@ -278,7 +278,7 @@ export function SystemTab({ canManage }: { canManage: boolean }) {
             <div key={k} className="flex items-center justify-between gap-2 border-t border-white/5 pt-2"><span>{g.description}: <strong>{g.keys}</strong></span>
               {canManage && <Button size="sm" variant="secondary" onClick={() => run(api("/api/v1/admin/system/cache/clear", { method: "POST", json: { target: k } }), "Cleared.", cache.reload)}>Clear</Button>}</div>))}
           {canManage && <div className="flex items-center justify-between gap-2 border-t border-white/5 pt-2"><span>Settings and IP-rule caches in every process</span><Button size="sm" variant="secondary" onClick={() => run(api("/api/v1/admin/system/cache/clear", { method: "POST", json: { target: "settings" } }), "Caches refreshed.")}>Refresh</Button></div>}
-          <p className="text-xs text-zinc-500">The job queue itself is never touched here. Static files are served directly and cached by browsers and Cloudflare; purge Cloudflare's cache from its dashboard after a deploy if needed.</p>
+          <p className="text-xs text-mute">The job queue itself is never touched here. Static files are served directly and cached by browsers and Cloudflare; purge Cloudflare's cache from its dashboard after a deploy if needed.</p>
         </>)}
       </CardContent></Card>
 
@@ -300,13 +300,13 @@ export function SystemTab({ canManage }: { canManage: boolean }) {
         <div className="max-h-[28rem] overflow-auto rounded-xl border border-white/10 bg-black/40 p-2 font-mono text-xs">
           {logs.data?.lines.map((l, i) => (
             <div key={i} className="whitespace-pre-wrap border-b border-white/5 py-1">
-              <span className="text-zinc-500">{new Date(l.ts * 1000).toLocaleString()} </span>
+              <span className="text-mute">{new Date(l.ts * 1000).toLocaleString()} </span>
               <span className={cn(l.level === "ERROR" || l.level === "CRITICAL" ? "text-rose-300" : l.level === "WARNING" ? "text-amber-300" : "text-zinc-400")}>{l.level} </span>
               <span className="text-cyan-300">{l.logger} </span><span className="text-zinc-200">{l.msg}</span>
             </div>))}
-          {logs.data?.lines.length === 0 && <p className="p-2 text-zinc-500">No matching lines.</p>}
+          {logs.data?.lines.length === 0 && <p className="p-2 text-mute">No matching lines.</p>}
         </div>
-        <p className="text-xs text-zinc-500">The last {logs.data?.kept ?? 2000} lines from the API and worker. Email addresses, tokens and IP addresses are removed before lines are stored. Full container logs: <code>docker compose logs</code>.</p>
+        <p className="text-xs text-mute">The last {logs.data?.kept ?? 2000} lines from the API and worker. Email addresses, tokens and IP addresses are removed before lines are stored. Full container logs: <code>docker compose logs</code>.</p>
       </CardContent></Card>
 
       {dbs.data && <Card><CardHeader><CardTitle>Database</CardTitle></CardHeader><CardContent className="text-sm">
@@ -330,8 +330,8 @@ export function SeoTab() {
       {(err || msg) && <Alert kind={msg?.k ?? "error"}>{msg?.t ?? err}</Alert>}
       <Card><CardContent className="grid gap-3 pt-5 text-sm">
         <div><Label htmlFor="seo-path">Page path</Label><Input id="seo-path" placeholder="/pdf/merge-pdf" value={f.path} onChange={(e) => setF({ ...f, path: e.target.value })} /></div>
-        <div><Label htmlFor="seo-title">Title <span className="text-xs text-zinc-500">({f.title.length}/60 recommended)</span></Label><Input id="seo-title" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></div>
-        <div><Label htmlFor="seo-desc">Description <span className="text-xs text-zinc-500">({f.description.length}/160 recommended)</span></Label><Textarea id="seo-desc" className="min-h-[80px] font-sans" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></div>
+        <div><Label htmlFor="seo-title">Title <span className="text-xs text-mute">({f.title.length}/60 recommended)</span></Label><Input id="seo-title" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></div>
+        <div><Label htmlFor="seo-desc">Description <span className="text-xs text-mute">({f.description.length}/160 recommended)</span></Label><Textarea id="seo-desc" className="min-h-[80px] font-sans" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></div>
         <Switch id="seo-noindex" label="Hide from search engines (noindex)" checked={f.noindex} onChange={(v) => setF({ ...f, noindex: v })} />
         <Button disabled={!f.path || !f.title || !f.description} onClick={() => run(api("/api/v1/admin/seo", { method: "PUT", json: f }), "Saved.", () => { setF({ path: "", title: "", description: "", noindex: false }); reload(); })}>Save override</Button>
       </CardContent></Card>
@@ -341,7 +341,7 @@ export function SeoTab() {
           <div className="flex gap-1"><Button size="sm" variant="secondary" onClick={() => setF(s)}>Edit</Button>
             <Button size="sm" variant="ghost" aria-label={`Delete override for ${s.path}`} onClick={() => run(api(`/api/v1/admin/seo?path=${encodeURIComponent(s.path)}`, { method: "DELETE" }), "Override removed.", reload)}><Trash2 className="h-4 w-4" /></Button></div>
         </CardContent></Card>))}
-        {data?.length === 0 && <p className="text-sm text-zinc-500">No overrides: every page uses its built-in title and description.</p>}
+        {data?.length === 0 && <p className="text-sm text-mute">No overrides: every page uses its built-in title and description.</p>}
       </div>
     </div>
   );
@@ -382,11 +382,11 @@ function UsageCards() {
                 <div className="rounded-t bg-neon-cyan/70" style={{ height: `${((x.jobs - x.api) / max) * 100}%` }} />
                 <div className="bg-fuchsia-400/70" style={{ height: `${(x.api / max) * 100}%` }} />
               </div>))}
-          </div>) : <p className="text-zinc-500">No jobs in this period.</p>}
-        <p className="text-xs text-zinc-500"><span className="mr-1 inline-block h-2 w-3 rounded bg-neon-cyan/70" />website <span className="ml-3 mr-1 inline-block h-2 w-3 rounded bg-fuchsia-400/70" />API. Hover a bar for the day's figures.</p>
+          </div>) : <p className="text-mute">No jobs in this period.</p>}
+        <p className="text-xs text-mute"><span className="mr-1 inline-block h-2 w-3 rounded bg-neon-cyan/70" />website <span className="ml-3 mr-1 inline-block h-2 w-3 rounded bg-fuchsia-400/70" />API. Hover a bar for the day's figures.</p>
         {d.tools.length > 0 && (
           <div className="overflow-x-auto"><table className="w-full text-left">
-            <thead className="text-zinc-500"><tr><th className="py-1">Tool</th><th>Jobs</th><th>API</th><th>Failed</th></tr></thead>
+            <thead className="text-mute"><tr><th className="py-1">Tool</th><th>Jobs</th><th>API</th><th>Failed</th></tr></thead>
             <tbody>{d.tools.map((t) => (
               <tr key={t.tool} className="border-t border-white/5"><td className="py-1">{t.tool}</td><td>{t.jobs}</td><td>{t.api}</td>
                 <td className={t.failure_rate > 0.2 ? "text-rose-300" : ""}>{t.failed}{t.failed ? ` (${Math.round(t.failure_rate * 100)}%)` : ""}</td></tr>))}
@@ -400,7 +400,7 @@ function UsageCards() {
           {" "}Scanning uploads: <strong>{m.enabled ? "on" : "off"}</strong></p>
         {m.version && <p className="font-mono text-xs text-zinc-400">{m.version}</p>}
         <p>Last {days} days: {m.scanned} files scanned, <strong className={m.blocked ? "text-rose-300" : ""}>{m.blocked} blocked</strong>, {m.errors} could not be scanned.</p>
-        <p className="text-xs text-zinc-500">On/off and what happens when the scanner is down: Settings → malware. Signatures update automatically several times a day.</p>
+        <p className="text-xs text-mute">On/off and what happens when the scanner is down: Settings → malware. Signatures update automatically several times a day.</p>
       </CardContent></Card>)}
   </>);
 }

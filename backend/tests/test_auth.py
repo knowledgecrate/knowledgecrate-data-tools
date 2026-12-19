@@ -1,15 +1,18 @@
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
+
+import pytest
 from sqlalchemy import select
 
-from app.models import ConsentRecord, User, UserStatus
+from app.models import AuditLog, ConsentRecord, User, UserStatus
 from tests.conftest import Client, otp_from
 
 PW = "Correct-Horse-9"
 
 
 def register(client, outbox, email="asha@example.com"):
-    r = client.post("/api/v1/auth/register", json={"email": email, "password": PW, "accept_terms": True})
+    r = client.post("/api/v1/auth/register", json={"email": email, "password": PW, "accept_terms": True, "birth_date": "1990-05-17"})
     assert r.status_code == 202
     return otp_from(outbox)
 
@@ -33,13 +36,13 @@ def test_register_verify_login_logout(client, outbox, db):
 
 def test_registration_does_not_enumerate(client, outbox):
     register(client, outbox)
-    r = client.post("/api/v1/auth/register", json={"email": "asha@example.com", "password": PW, "accept_terms": True})
+    r = client.post("/api/v1/auth/register", json={"email": "asha@example.com", "password": PW, "accept_terms": True, "birth_date": "1990-05-17"})
     assert r.status_code == 202 and r.json() == {"message": "If the address can be used, we have sent an email with next steps."}
 
 
 def test_weak_password_and_terms(client, outbox):
-    assert client.post("/api/v1/auth/register", json={"email": "b@example.com", "password": "short", "accept_terms": True}).status_code == 400
-    assert client.post("/api/v1/auth/register", json={"email": "b@example.com", "password": PW, "accept_terms": False}).status_code == 400
+    assert client.post("/api/v1/auth/register", json={"email": "b@example.com", "password": "short", "accept_terms": True, "birth_date": "1990-05-17"}).status_code == 400
+    assert client.post("/api/v1/auth/register", json={"email": "b@example.com", "password": PW, "accept_terms": False, "birth_date": "1990-05-17"}).status_code == 400
 
 
 def test_otp_attempt_limit(client, outbox):
@@ -106,3 +109,28 @@ def test_consent_record_and_privacy_request(client, db):
 def test_login_rate_limited(client):
     codes = [client.post("/api/v1/auth/login", json={"email": "x@example.com", "password": "bad"}).status_code for _ in range(12)]
     assert codes[-1] == 429
+
+
+def _birthday(years: int, days: int = 0) -> str:
+    """The date of birth of someone who turns `years` in `days` days."""
+    d = datetime.now(timezone.utc).date() + timedelta(days=days)
+    if (d.month, d.day) == (2, 29):  # no such day 18 years earlier
+        d = d.replace(day=28) if days == 0 else d + timedelta(days=1)
+    return d.replace(year=d.year - years).isoformat()
+
+
+@pytest.mark.parametrize("born,status", [
+    (_birthday(18), 202), (_birthday(18, 1), 403), (_birthday(10), 403),
+    ((datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat(), 400), ("1850-01-01", 400), (None, 422), ("", 422)])
+def test_accounts_are_for_adults_only(client, outbox, db, born, status):
+    body = {"email": "teen@example.com", "password": PW, "accept_terms": True, "birth_date": born}
+    assert client.post("/api/v1/auth/register", json=body).status_code == status
+    assert (db.execute(select(User)).first() is not None) == (status == 202)
+    assert bool(outbox) == (status == 202)
+
+
+def test_date_of_birth_is_not_kept(client, outbox, db):
+    register(client, outbox)
+    assert not any("birth" in c.name for c in User.__table__.columns)
+    log = db.execute(select(AuditLog).where(AuditLog.action == "user.register")).scalar_one()
+    assert log.details == {"age_checked": True}

@@ -230,6 +230,8 @@ def put_setting(key: str, body: dict, request: Request, bg: BackgroundTasks,
         raise HTTPException(400, f"Theme must be one of: {', '.join(settings_store.THEMES)}.")
     if key == "notifications":
         _check_notifications(body)
+    if key == "privacy":
+        _check_privacy(body)
     if key == "security" and body.get("admin_ip_allowlist"):
         from app.security import client_ip, ip_hash
         from app.services import iprules
@@ -266,6 +268,20 @@ def put_setting(key: str, body: dict, request: Request, bg: BackgroundTasks,
         bg.add_task(notify_in_new_session, "security", f"Admin IP allow list {state}",
                     f"The admin area IP allow list was {state}.")
     return val
+
+
+def _check_privacy(body: dict) -> None:
+    from app.services import email
+
+    for k, most in (("legal_name", 200), ("postal_address", 500), ("grievance_officer_name", 200), ("grievance_email", 320), ("policy_version", 40)):
+        if k in body:
+            if not isinstance(body[k], str) or len(body[k]) > most:
+                raise HTTPException(400, f"{k} must be text of at most {most} characters.")
+            body[k] = body[k].strip()
+    if "grievance_email" in body and not email.valid_address(body["grievance_email"]):
+        raise HTTPException(400, "Enter a valid grievance email address.")
+    if body.get("policy_version") == "":
+        raise HTTPException(400, "policy_version can't be empty.")
 
 
 def _check_notifications(body: dict) -> None:

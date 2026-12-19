@@ -144,7 +144,7 @@ export function JobTool({ tool }: { tool: ToolInfo }) {
           ) : !me.verified ? (
             <Alert kind="info">Please verify your email address to use this tool.</Alert>
           ) : (
-            <p className="text-xs text-zinc-500">Only public pages work: pages behind a login, on a private network or built entirely with JavaScript can't be captured. Scripts are not run.</p>
+            <p className="text-xs text-mute">Only public pages work: pages behind a login, on a private network or built entirely with JavaScript can't be captured. Scripts are not run.</p>
           )}
         </div>
       ) : (
@@ -190,7 +190,7 @@ export function OptionField({ o, value, onChange }: { o: Option; value: unknown;
           min={o.min} max={o.type === "int" ? o.max : undefined} maxLength={o.type !== "int" ? o.max ?? 500 : undefined} value={String(value ?? "")}
           onChange={(e) => onChange(o.type === "int" ? (e.target.value === "" ? "" : Number(e.target.value)) : e.target.value)} />
       )}
-      {o.help && <p className="mt-1 text-xs text-zinc-500">{o.help}</p>}
+      {o.help && <p className="mt-1 text-xs text-mute">{o.help}</p>}
     </div>
   );
 }

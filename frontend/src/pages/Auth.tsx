@@ -83,12 +83,12 @@ export function Login() {
 
 export function Register() {
   const nav = useNavigate();
-  const [f, setF] = useState({ email: "", password: "", display_name: "", accept: false });
+  const [f, setF] = useState({ email: "", password: "", display_name: "", born: "", accept: false });
   const s = useSubmit();
   const submit = (e: FormEvent) => {
     e.preventDefault();
     s.run(async () => {
-      await api("/api/v1/auth/register", { method: "POST", json: { email: f.email, password: f.password, display_name: f.display_name || null, accept_terms: f.accept } });
+      await api("/api/v1/auth/register", { method: "POST", json: { email: f.email, password: f.password, display_name: f.display_name || null, accept_terms: f.accept, birth_date: f.born } });
       track("registration_completed");
       nav(`/verify?email=${encodeURIComponent(f.email)}`);
     });
@@ -99,13 +99,15 @@ export function Register() {
         <div><Label htmlFor="name">Name (optional)</Label><Input id="name" autoComplete="name" value={f.display_name} onChange={(e) => setF({ ...f, display_name: e.target.value })} /></div>
         <div><Label htmlFor="email">Email</Label><Input id="email" type="email" autoComplete="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
         <div><Label htmlFor="pw">Password</Label><Input id="pw" type="password" autoComplete="new-password" required minLength={10} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} />
-          <p className="mt-1 text-xs text-zinc-500">At least 10 characters with upper and lower case letters and a number.</p></div>
+          <p className="mt-1 text-xs text-mute">At least 10 characters with upper and lower case letters and a number.</p></div>
+        <div><Label htmlFor="born">Date of birth</Label><Input id="born" type="date" autoComplete="bday" required aria-describedby="born-note" min="1900-01-01" max={new Date().toISOString().slice(0, 10)} value={f.born} onChange={(e) => setF({ ...f, born: e.target.value })} />
+          <p id="born-note" className="mt-1 text-xs text-mute">Accounts are for people aged 18 or over. We only check your age with this date and don't save it.</p></div>
         <label className="flex gap-2 text-sm text-zinc-300">
           <input type="checkbox" required checked={f.accept} onChange={(e) => setF({ ...f, accept: e.target.checked })} className="mt-1" />
-          <span>I agree to the <Link to="/terms" className="text-neon-cyan underline">Terms</Link> and have read the <Link to="/privacy" className="text-neon-cyan underline">Privacy Policy</Link>. I'm at least 18, or have consent from a parent or guardian.</span>
+          <span>I agree to the <Link to="/terms" className="text-neon-cyan underline">Terms</Link> and have read the <Link to="/privacy" className="text-neon-cyan underline">Privacy Policy</Link>.</span>
         </label>
         {s.err && <Alert>{s.err}</Alert>}
-        <Button className="w-full" disabled={s.busy || !f.accept}>Create account</Button>
+        <Button className="w-full" disabled={s.busy || !f.accept || !f.born}>Create account</Button>
       </form>
     </Shell>
   );

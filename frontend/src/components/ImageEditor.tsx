@@ -46,7 +46,7 @@ export function ImageEditor({ files, mode, opts, setOpts, disabled }: Props) {
         <div className="flex justify-center rounded-2xl border border-white/10 bg-[repeating-conic-gradient(#27272a_0_25%,#18181b_0_50%)] bg-[length:20px_20px] p-3">
           <CropArea size={size} opts={opts} setOpts={setOpts} disabled={disabled}>{img}</CropArea>
         </div>
-        {size && <p className="text-xs text-zinc-500">Image: {size.w} × {size.h} px · Crop: {String(opts.width)} × {String(opts.height)} px</p>}
+        {size && <p className="text-xs text-mute">Image: {size.w} × {size.h} px · Crop: {String(opts.width)} × {String(opts.height)} px</p>}
       </div>
     );
   }
@@ -73,7 +73,7 @@ export function ImageEditor({ files, mode, opts, setOpts, disabled }: Props) {
       <img src={url} alt="Preview of your image" onLoad={onLoad} onError={() => setBroken(true)} className="h-24 w-auto max-w-[10rem] rounded object-contain" />
       {size && (
         <div className="text-sm">
-          <p className="text-zinc-400">Original: <span className="text-zinc-100">{size.w} × {size.h} px</span>{files.length > 1 && <span className="text-zinc-500"> (first of {files.length})</span>}</p>
+          <p className="text-zinc-400">Original: <span className="text-zinc-100">{size.w} × {size.h} px</span>{files.length > 1 && <span className="text-mute"> (first of {files.length})</span>}</p>
           {out && <p className="text-zinc-400">Result: <span className="text-lime-200">{out.w} × {out.h} px</span></p>}
         </div>
       )}

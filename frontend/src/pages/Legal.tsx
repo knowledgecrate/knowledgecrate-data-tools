@@ -16,7 +16,7 @@ function LegalShell({ slug, title, children }: { slug: "privacy" | "cookies" | "
   return (
     <article className="prose-kc mx-auto max-w-3xl px-4 pt-14">
       <h1 className="font-display text-4xl font-bold">{cms?.title ?? title}</h1>
-      <p className="mt-2 text-sm text-zinc-500">Version {cms?.version ?? site?.privacy.policy_version ?? "2026-12-10"}{cms ? ` · updated ${new Date(cms.updated_at).toLocaleDateString()}` : ""}</p>
+      <p className="mt-2 text-sm text-mute">Version {cms?.version ?? site?.privacy.policy_version ?? "2026-12-19"}{cms ? ` · updated ${new Date(cms.updated_at).toLocaleDateString()}` : ""}</p>
       <div className="mt-8">{cms ? <Markdown source={cms.body_markdown} /> : children}</div>
     </article>
   );
@@ -28,17 +28,30 @@ function Contact() {
   return <><a href={`mailto:${email}`}>{email}</a>{site?.privacy.grievance_officer_name ? ` (Grievance Officer: ${site.privacy.grievance_officer_name})` : ""}</>;
 }
 
+/** Who runs the site (Admin → Settings → privacy). Shows only what has been filled in. */
+function Operator() {
+  const { site } = useApp();
+  const name = site?.privacy.legal_name, address = site?.privacy.postal_address?.split(/\s*\n\s*/).filter(Boolean).join(", ");
+  return (
+    <ul>
+      {name && <li><strong>Operator:</strong> {name}</li>}
+      {address && <li><strong>Postal address:</strong> {address}</li>}
+      <li><strong>Privacy questions and grievances:</strong> <Contact />, or the <Link to="/privacy-request?kind=grievance">grievance form</Link></li>
+    </ul>
+  );
+}
+
 export function PrivacyBody() {
   const { site } = useApp();
   const ret = site?.limits.retention_minutes ?? 60;
   return (
     <>
-      <p>This policy explains what personal data KnowledgeCrate (“we”, the operator of knowledgecrate.in) processes, why, for how long, and the rights you have. We act as the <strong>data fiduciary</strong> under India's Digital Personal Data Protection Act, 2023 (DPDPA) and as the <strong>controller</strong> under the EU/UK GDPR.</p>
+      <p>This policy explains what personal data KnowledgeCrate (“we”, {site?.privacy.legal_name ? <>operated by <strong>{site.privacy.legal_name}</strong></> : "the operator of knowledgecrate.in"}) processes, why, for how long, and the rights you have. We act as the <strong>data fiduciary</strong> under India's Digital Personal Data Protection Act, 2023 (DPDPA) and as the <strong>controller</strong> under the EU/UK GDPR.</p>
       <h2>1. What we collect</h2>
       <ul>
         <li><strong>Files you upload</strong> to server-side tools, and the results. Used only to perform the operation you asked for. Inputs are deleted as soon as processing ends; results are deleted {ret} minutes after processing (or immediately when you click “Delete my files now”). We do not read, index, sell or use your files to train anything.</li>
         <li><strong>Job records</strong>: tool used, status, file name, size, checksum and timestamps. Kept 30 days for guests and up to 180 days in your account history, then deleted.</li>
-        <li><strong>Account data</strong> (only if you register): email, optional name, a salted Argon2id password hash, verification status and sign-in times.</li>
+        <li><strong>Account data</strong> (only if you register): email, optional name, a salted Argon2id password hash, verification status and sign-in times. We ask for your date of birth at sign-up only to check that you are 18 or over; it is not stored.</li>
         <li><strong>Security & quota data</strong>: a keyed, one-way hash of your IP address (not the raw IP), browser user-agent for your session list, and daily usage counters. Our web server's short-lived logs record IP addresses (never URL query strings) for security and are rotated automatically.</li>
         <li><strong>Consent records</strong>: a random identifier, your cookie choices, the time and the policy version. No IP address or email.</li>
         <li><strong>Analytics (only if you opt in)</strong>: pages viewed and coarse events such as “tool opened” or “processing completed”, with device and approximate location derived by the analytics tool. Never file names, file contents, email addresses or passwords.</li>
@@ -73,11 +86,13 @@ export function PrivacyBody() {
       <h2>5. Security</h2>
       <p>We use encryption in transit (HTTPS), isolated non-root processing workers without internet access, strict resource and time limits, hashed credentials and tokens, CSRF protection, rate limiting, audit logging and automatic deletion. See our <Link to="/security">Security page</Link>. No system is perfectly secure; we will notify affected users and authorities of personal data breaches as required by law (including the DPDPA and GDPR Art. 33/34).</p>
       <h2>6. Children</h2>
-      <p>Accounts are for people aged 18 or over, or minors with verifiable consent from a parent or lawful guardian. We do not knowingly track, behaviourally monitor or target advertising at children.</p>
+      <p>Accounts are only for people aged 18 or over, and sign-up checks this by date of birth. If you believe someone under 18 has an account, please tell us and we will delete it. We do not knowingly track, behaviourally monitor or target advertising at children.</p>
       <h2>7. Health and other regulated data</h2>
       <p>KnowledgeCrate is not a HIPAA covered entity or business associate and does not sign Business Associate Agreements. Please do not upload protected health information (PHI) or other data you are legally required to keep in a certified environment.</p>
       <h2>8. Changes</h2>
       <p>When we change this policy materially we update the version above and ask for your cookie choices again.</p>
+      <h2>9. Contact</h2>
+      <Operator />
     </>
   );
 }
@@ -118,22 +133,24 @@ export function TermsBody() {
     <>
       <h2>1. The service</h2>
       <p>KnowledgeCrate provides online file utilities “as is”. We work hard to keep results accurate but don't guarantee that every conversion will be perfect. Keep your own copies of important files.</p>
-      <h2>2. Your content</h2>
+      <h2>2. Accounts</h2>
+      <p>You must be at least 18 years old to create an account. The free tools also work without one.</p>
+      <h2>3. Your content</h2>
       <p>You keep all rights to your files. You give us only the permission needed to process them for you. You must have the right to upload and process the files you submit.</p>
-      <h2>3. Acceptable use</h2>
+      <h2>4. Acceptable use</h2>
       <ul>
         <li>No unlawful, infringing or malicious content, and no attempts to bypass limits, probe, overload or attack the service.</li>
         <li>Don't use tools to remove protection from documents you're not authorised to unlock.</li>
         <li>Don't upload protected health information or other regulated data that requires a certified environment.</li>
       </ul>
-      <h2>4. Limits</h2>
+      <h2>5. Limits</h2>
       <p>Daily job quotas, file size limits and retention periods apply and may change. We may suspend accounts that abuse the service.</p>
-      <h2>5. Liability</h2>
+      <h2>6. Liability</h2>
       <p>To the extent permitted by law, we are not liable for indirect or consequential losses arising from use of the service. Nothing in these terms limits rights you have under applicable consumer-protection law.</p>
-      <h2>6. Governing law</h2>
+      <h2>7. Governing law</h2>
       <p>These terms are governed by the laws of India, without prejudice to mandatory protections of your country of residence.</p>
-      <h2>7. Contact</h2>
-      <p><Contact /></p>
+      <h2>8. Contact</h2>
+      <Operator />
     </>
   );
 }

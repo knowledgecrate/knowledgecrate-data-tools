@@ -53,7 +53,7 @@ export default function Account() {
         {me.verified && <WebhooksCard />}
         <Card className="lg:col-span-2"><CardHeader><CardTitle>Recent jobs</CardTitle></CardHeader><CardContent>
           {jobs.length === 0 ? <p className="text-sm text-zinc-400">No jobs yet.</p> : (
-            <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="text-left text-zinc-500"><tr><th className="py-2">Tool</th><th>Status</th><th>Created</th><th>Result</th></tr></thead>
+            <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="text-left text-mute"><tr><th className="py-2">Tool</th><th>Status</th><th>Created</th><th>Result</th></tr></thead>
               <tbody>{jobs.map((j) => (
                 <tr key={j.id} className="border-t border-white/5">
                   <td className="py-2">{j.tool_name}</td><td>{j.state.toLowerCase()}</td><td>{new Date(j.created_at).toLocaleString()}</td>
@@ -66,7 +66,7 @@ export default function Account() {
         <Card><CardHeader><CardTitle>Active sessions</CardTitle></CardHeader><CardContent className="space-y-2">
           {sessions.map((s) => (
             <div key={s.id} className="flex items-center justify-between gap-2 rounded-xl border border-white/10 p-3 text-sm">
-              <div className="min-w-0"><p className="truncate">{s.user_agent || "Unknown device"}</p><p className="text-xs text-zinc-500">Last active {new Date(s.last_seen_at).toLocaleString()}{s.current && " · this device"}</p></div>
+              <div className="min-w-0"><p className="truncate">{s.user_agent || "Unknown device"}</p><p className="text-xs text-mute">Last active {new Date(s.last_seen_at).toLocaleString()}{s.current && " · this device"}</p></div>
               {!s.current && <Button size="sm" variant="secondary" onClick={() => wrap(() => api(`/api/v1/auth/sessions/${s.id}`, { method: "DELETE" }), "Session revoked.")}>Revoke</Button>}
             </div>))}
         </CardContent></Card>
@@ -87,7 +87,7 @@ export default function Account() {
         <Card className="border-rose-500/30"><CardHeader><CardTitle className="text-rose-200">Delete account</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
           <p className="text-zinc-400">Permanently deletes your account, sessions, job history and files, and ends any paid plan. This cannot be undone.</p>
           <div><Label htmlFor="dpw">Password</Label><Input id="dpw" type="password" autoComplete="current-password" value={del.password} onChange={(e) => setDel({ ...del, password: e.target.value })} /></div>
-          <p className="text-xs text-zinc-500">No password (magic-link account)? <button className="text-neon-cyan underline" onClick={() => wrap(() => api("/api/v1/auth/delete-code", { method: "POST" }), "We emailed you a confirmation code.")}>Email me a code</button></p>
+          <p className="text-xs text-mute">No password (magic-link account)? <button className="text-neon-cyan underline" onClick={() => wrap(() => api("/api/v1/auth/delete-code", { method: "POST" }), "We emailed you a confirmation code.")}>Email me a code</button></p>
           <div><Label htmlFor="dcode">Or emailed code</Label><Input id="dcode" inputMode="numeric" maxLength={6} value={del.code} onChange={(e) => setDel({ ...del, code: e.target.value.replace(/\D/g, "") })} /></div>
           <div><Label htmlFor="dconf">Type DELETE to confirm</Label><Input id="dconf" value={del.confirm} onChange={(e) => setDel({ ...del, confirm: e.target.value })} /></div>
           <Button variant="destructive" disabled={del.confirm !== "DELETE" || (!del.password && del.code.length !== 6)}

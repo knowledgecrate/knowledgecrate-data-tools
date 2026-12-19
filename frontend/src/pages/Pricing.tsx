@@ -68,7 +68,7 @@ export default function Pricing() {
           <Clock className="mt-0.5 h-5 w-5 shrink-0 text-neon-cyan" aria-hidden="true" /><p className="whitespace-pre-line">{data.instructions}</p>
         </div>
       )}
-      <p className="mt-6 text-center text-xs text-zinc-500">Plans are prepaid and do not renew automatically. Prices in Indian rupees. See the <Link to="/terms" className="underline">Terms</Link>.</p>
+      <p className="mt-6 text-center text-xs text-mute">Plans are prepaid and do not renew automatically. Prices in Indian rupees. See the <Link to="/terms" className="underline">Terms</Link>.</p>
     </div>
   );
 }

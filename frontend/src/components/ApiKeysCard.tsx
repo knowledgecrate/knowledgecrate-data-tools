@@ -51,7 +51,7 @@ export function ApiKeysCard() {
         )}
         {data.keys.length > 0 && (
           <div className="overflow-x-auto"><table className="w-full">
-            <thead className="text-left text-zinc-500"><tr><th className="py-1">Name</th><th>Key</th><th>Created</th><th>Last used</th><th>Jobs today</th><th /></tr></thead>
+            <thead className="text-left text-mute"><tr><th className="py-1">Name</th><th>Key</th><th>Created</th><th>Last used</th><th>Jobs today</th><th /></tr></thead>
             <tbody>{data.keys.map((k) => (
               <tr key={k.id} className="border-t border-white/5">
                 <td className="py-2">{k.name}</td><td className="font-mono text-xs">{k.prefix}…</td>
