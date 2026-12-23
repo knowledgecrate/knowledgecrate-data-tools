@@ -29,7 +29,9 @@ KnowledgeCrate is a self-hosted website for everyday file work: merge and compre
 | Feature | What you get |
 |---|---|
 | 🧰 **80 tools in one place** | PDF, image, Office, JSON, XML, archive, QR code, text and developer tools |
-| 🔗 **Workflows** | Chain tools into one run, such as watermark → page numbers → password |
+| 🔗 **Workflows** | Chain tools into one run, such as watermark → page numbers → password, with a free account; paid plans can save them to reuse |
+| 🔀 **Workflow checks** | End a workflow with one check (contains words, larger than a size, more than a number of pages) that sends each file down an "If yes" or "If no" branch with its own steps |
+| 📬 **Email automation** | Connect your mailbox and add rules: matching emails have their attachments, or the email itself, run through a saved workflow, and the results are emailed back to you |
 | 🔒 **Private by design** | Many tools run entirely in the browser; uploaded files are deleted automatically, after 60 minutes by default |
 | 🛡️ **Isolated processing** | Uploads are scanned for malware, then processed in a container without internet access |
 | ⚙️ **API and webhooks** | Run jobs and workflows with an API key and get signed notifications when they finish |
@@ -69,6 +71,7 @@ flowchart LR
     B(["🌐 Browser"]) --> N["nginx<br/>web app"]
     N --> A["FastAPI<br/>API"]
     A --> C["ClamAV<br/>malware scan"]
+    M(["📬 Your mailbox<br/>IMAP, read-only"]) -.->|new emails| A
     A --> P[("PostgreSQL")]
     A --> R[("Redis<br/>queue")]
     R --> W["Celery worker<br/>no internet access"]
@@ -80,13 +83,34 @@ flowchart LR
     classDef api fill:#6d28d9,stroke:#a78bfa,color:#ffffff
     classDef data fill:#065f46,stroke:#34d399,color:#ffffff
     classDef work fill:#9d174d,stroke:#f472b6,color:#ffffff
-    class B,N web
+    class B,N,M web
     class A,C api
     class P,R,F data
     class W work
 ```
 
-Browser tools never send your file anywhere. For the others, the API checks and scans the upload, the worker processes it, and the result waits for download until it is deleted. [Read more about the architecture](docs/ARCHITECTURE.md).
+Browser tools never send your file anywhere. For the others, the API checks and scans the upload, the worker processes it, and the result waits for download until it is deleted. The worker has no internet access, so anything that reaches outside (webhooks, emails, reading a connected mailbox) is done by the API. [Read more about the architecture](docs/ARCHITECTURE.md).
+
+### Email automation in brief
+
+```mermaid
+flowchart LR
+    E(["📨 New email"]) --> H{"Rule matches<br/>sender / subject?"}
+    H -- no --> X["Only its headers<br/>were read"]
+    H -- yes --> D["Download it<br/>(size-limited)"]
+    D --> S["Attachments or<br/>the email as text"]
+    S --> W["Your saved<br/>workflow"]
+    W --> R(["📎 Results emailed<br/>to you"])
+
+    classDef in fill:#0e7490,stroke:#22d3ee,color:#ffffff
+    classDef step fill:#6d28d9,stroke:#a78bfa,color:#ffffff
+    classDef out fill:#065f46,stroke:#34d399,color:#ffffff
+    class E,H in
+    class X,D,S,W step
+    class R out
+```
+
+The mailbox is opened read-only (nothing is marked, moved or deleted), only mail that arrives after connecting is looked at, and the app password is stored encrypted. Details are in the [API reference](docs/API_REFERENCE.md#email-automation).
 
 ### Built with
 
