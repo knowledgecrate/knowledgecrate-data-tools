@@ -50,6 +50,9 @@ DEFAULT_TEMPLATES = {
     "api_key_created": ("A new KnowledgeCrate API key was created",
                         "Hello,\n\nA new API key \"$name\" ($prefix…) was created for your KnowledgeCrate account.\n\n"
                         "If this wasn't you, revoke it now on your account page ($site_url/account) and change your password.\n\n— KnowledgeCrate"),
+    "workflow_finished": ("Your workflow \"$name\" has finished",
+                          "Hello,\n\nYour workflow \"$name\" has finished.\n\n$summary\n\n"
+                          "Download the results within $minutes minutes, on the page where you ran it or under Recent jobs on your account page: $site_url/account\n\n— KnowledgeCrate"),
     "test_email": ("KnowledgeCrate test email",
                    "This is a test email from $site_url. If you can read it, outgoing email works.\n\n— KnowledgeCrate"),
 }
@@ -68,6 +71,7 @@ TEMPLATE_VARS = {
     "plan_expired": ("plan", "ends_on", "site_url"),
     "plan_request_received": ("plan", "period", "site_url"),
     "api_key_created": ("name", "prefix", "site_url"),
+    "workflow_finished": ("name", "summary", "minutes", "site_url"),
 }
 TEMPLATE_LABELS = {
     "verify_email": "Email verification code", "magic_link": "Magic sign-in link", "password_reset": "Password reset link",
@@ -75,6 +79,7 @@ TEMPLATE_LABELS = {
     "admin_notification": "Admin notification", "test_email": "Test email",
     "plan_activated": "Plan confirmed", "plan_expiring": "Plan ends in 7 days", "plan_expired": "Plan ended",
     "plan_request_received": "Plan request received", "api_key_created": "API key created",
+    "workflow_finished": "Workflow finished (email me)",
 }
 _PLACEHOLDER = re.compile(r"\$(?:\{(\w+)\}|(\w+))")
 
@@ -173,7 +178,8 @@ def valid_address(addr: str) -> bool:
 SAMPLE_VARS = {"code": "123456", "link": "(sample link: this is a test email, the link is not valid)",
                "reason": "test", "title": "Test notification", "body": "This is a sample admin notification.",
                "plan": "Pro", "period": "1 month", "starts_on": "16 Dec 2026", "ends_on": "15 Jan 2027",
-               "name": "Sample key", "prefix": "kc_AbCdEfGh"}
+               "name": "Sample key", "prefix": "kc_AbCdEfGh", "minutes": "60",
+               "summary": "1 of 2 files matched the check (contains one of your words) and 1 did not."}
 
 
 def email_check(to: str, sender=None) -> int:

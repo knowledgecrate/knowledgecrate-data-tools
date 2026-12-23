@@ -59,8 +59,11 @@ export type Job = {
   progress?: string | null;
 };
 export type WorkflowStep = { tool: string; options: Record<string, unknown> };
-export type WorkflowLimits = { enabled: boolean; max_steps: number; batch_files: number; saved: number };
-export type SavedWorkflow = { id: string; name: string; steps: WorkflowStep[]; created_at: string; updated_at: string; last_run_at: string | null };
+export type WorkflowLimits = { enabled: boolean; max_steps: number; batch_files: number; saved: number; conditions?: boolean };
+export type WorkflowCheck = { type: "words"; words: string; match: "any" | "all" } | { type: "size"; mb: number } | { type: "pages"; pages: number };
+export type WorkflowArm = { steps: WorkflowStep[]; email: boolean; keep: boolean };
+export type WorkflowBranch = { check: WorkflowCheck; yes: WorkflowArm; no: WorkflowArm };
+export type SavedWorkflow = { id: string; name: string; steps: WorkflowStep[]; branch?: WorkflowBranch | null; created_at: string; updated_at: string; last_run_at: string | null };
 export type Me = {
   id: string;
   email: string;

@@ -71,7 +71,7 @@ def test_every_job_tool_declares_how_it_works_in_a_workflow():
 def test_step_checks(client, db):  # client: starts the app, which syncs the tools table
     ent = plans.entitlements(db, None)
     lim = wf.limits(db, ent)
-    assert lim == {"enabled": True, "max_steps": 3, "batch_files": 1, "saved": 0}
+    assert lim == {"enabled": True, "max_steps": 3, "batch_files": 1, "saved": 0, "conditions": False}
     ok = wf.validate_steps(db, [{"tool": "compress-pdf", "options": {}}, STAMP, NUMBERS], 3)
     assert [t.slug for t, _ in ok] == ["compress-pdf", "watermark-pdf", "page-numbers-pdf"]
     bad = [
@@ -240,7 +240,7 @@ def test_saved_workflows(client, db):
         assert other.delete(f"/api/v1/me/workflows/{wid}").status_code == 404
     assert client.delete(f"/api/v1/me/workflows/{wid}").status_code == 204
     assert client.get("/api/v1/me/workflows").json()["workflows"] == []
-    # signed-out visitors can run workflows but not keep them
+    # signed out, there is nothing to list
     client.post("/api/v1/auth/logout")
     assert client.get("/api/v1/me/workflows").status_code == 401
 

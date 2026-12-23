@@ -1,6 +1,6 @@
 // Workflows: chains of job tools. The server checks everything again (services/workflows.py);
 // this mirrors its rules so the builder only offers steps that can work.
-import type { Catalogue, Option, ToolInfo, WorkflowStep } from "./types";
+import type { Catalogue, Option, ToolInfo, WorkflowCheck, WorkflowStep } from "./types";
 
 export type Starter = { id: string; name: string; description: string; steps: WorkflowStep[] };
 
@@ -56,4 +56,42 @@ export function stepOptions(t: ToolInfo, given: Record<string, unknown> = {}): R
 /** Options a workflow step shows: not the visual-editor ones, and for the watermark only text. */
 export function stepFields(t: ToolInfo): Option[] {
   return t.options.filter((o) => !o.hidden && !(t.slug === "watermark-pdf" && o.name === "kind"));
+}
+
+// ------------------------------------------------------------------ the check and its two branches
+/** What each kind of check can look at (mirrors CHECK_TAKES in services/workflows.py). */
+const PDF = "application/pdf";
+export const CHECK_TAKES: Record<WorkflowCheck["type"], string[] | "any"> = { words: [PDF, "text/plain"], size: "any", pages: [PDF] };
+export const CHECK_EXTS: Record<WorkflowCheck["type"], string[]> = {
+  words: [".pdf", ".txt"], pages: [".pdf"],
+  size: [".pdf", ".txt", ".docx", ".xlsx", ".pptx", ".csv", ".json", ".xml", ".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif", ".avif", ".ico"],
+};
+export const CHECK_LABELS: Record<WorkflowCheck["type"], string> = {
+  words: "Contains words", size: "File size is larger than", pages: "Has more pages than",
+};
+export const defaultCheck = (type: WorkflowCheck["type"]): WorkflowCheck =>
+  type === "words" ? { type, words: "", match: "any" } : type === "size" ? { type, mb: 5 } : { type, pages: 10 };
+
+/** Can the check look at what `prev` produces (or at the uploads, with no step before it)? */
+export function checkCanFollow(prev: ToolInfo | undefined, type: WorkflowCheck["type"]): boolean {
+  const takes = CHECK_TAKES[type];
+  return !prev || takes === "any" || !!prev.workflow?.makes.some((m) => takes.includes(m));
+}
+
+/** Can a branch's first step take what reaches the check? Files pass the check unchanged. */
+export function canFollowCheck(prev: ToolInfo | undefined, type: WorkflowCheck["type"], next: ToolInfo): boolean {
+  if (!next.workflow) return false;
+  if (prev) return canFollow(prev, next);
+  const takes = CHECK_TAKES[type];
+  return takes === "any" || next.workflow.takes.some((m) => takes.includes(m));
+}
+
+/** Words of a "contains" check, as the server splits them. */
+export const checkWords = (text: string) => text.replace(/\n/g, ",").split(",").map((w) => w.split(/\s+/).filter(Boolean).join(" ")).filter(Boolean);
+
+/** File extensions a run accepts with no step before the check: the check's, narrowed by each branch's first step. */
+export function checkAccept(type: WorkflowCheck["type"], firsts: (ToolInfo | undefined)[]): string[] {
+  let exts = CHECK_EXTS[type];
+  for (const t of firsts) if (t) exts = exts.filter((e) => (t.workflow?.extensions ?? t.extensions).includes(e));
+  return exts;
 }

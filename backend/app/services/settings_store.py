@@ -109,7 +109,8 @@ def defaults() -> dict[str, dict]:
         # Workflows (chains of tools). "free_*" applies to visitors and free accounts, "paid_*" to any paid plan.
         # batch files: how many files a run that starts with a one-file-at-a-time step may take.
         "workflows": {"enabled": True, "free_max_steps": 3, "paid_max_steps": 10, "free_batch_files": 1,
-                      "paid_batch_files": 20, "free_saved": 0, "paid_saved": 50},
+                      "paid_batch_files": 20, "free_saved": 0, "paid_saved": 50,
+                      "free_conditions": False, "paid_conditions": True},
         # Internal (not in the admin UI): ECB euro reference rates for the currency converter (services/fx.py).
         "fx_rates": {"date": "", "rates": {}, "fetched_at": ""},
         # Paid plans. Off until the owner turns the pricing page on; there is no online checkout yet:

@@ -23,6 +23,7 @@ from app.models import (
     PasswordResetToken,
     UserSession,
     WebhookDelivery,
+    WorkflowNotice,
 )
 from app.services import quota, storage
 from app.services.jobs import transition
@@ -38,14 +39,21 @@ log = logging.getLogger("kc.worker")
 MAX_ATTEMPTS = 3
 
 
+def _scrub_steps(steps: list) -> list:
+    out = []
+    for st in steps:
+        t = TOOLS_BY_SLUG.get(st.get("tool"))
+        secret = {o.name for o in t.options if o.type == "password"} if t else set()
+        out.append({**st, "options": {k: v for k, v in st.get("options", {}).items() if k not in secret}})
+    return out
+
+
 def _scrub_secrets(job: Job) -> None:
     if job.tool_slug == WORKFLOW_SLUG:
-        steps = []
-        for st in job.options.get("steps", []):
-            t = TOOLS_BY_SLUG.get(st.get("tool"))
-            secret = {o.name for o in t.options if o.type == "password"} if t else set()
-            steps.append({**st, "options": {k: v for k, v in st.get("options", {}).items() if k not in secret}})
-        job.options = {**job.options, "steps": steps}
+        opts = {**job.options, "steps": _scrub_steps(job.options.get("steps", []))}
+        if b := job.options.get("branch"):
+            opts["branch"] = {**b, **{k: {**b[k], "steps": _scrub_steps(b[k].get("steps", []))} for k in ("yes", "no") if k in b}}
+        job.options = opts
         return
     tool = TOOLS_BY_SLUG.get(job.tool_slug)
     if tool:
@@ -112,7 +120,7 @@ def process_job(job_id: str) -> None:
         if slug == WORKFLOW_SLUG:
             from app.worker import workflow
 
-            outputs = workflow.run(options["steps"], inputs, work, lambda s: _set_progress(jid, s))
+            outputs = workflow.run(options["steps"], inputs, work, lambda s: _set_progress(jid, s), options.get("branch"))
         elif not tool or tool.processor not in PROCESSORS:
             raise RuntimeError("processor missing")
         else:
@@ -152,6 +160,9 @@ def process_job(job_id: str) -> None:
                                mime_type=o.mime, size_bytes=dest.stat().st_size))
             note = getattr(outputs, "note", None)
             job.result_note = note[:500] if note else None
+            if (notice := getattr(outputs, "notice", None)) and job.user_id:
+                db.add(WorkflowNotice(user_id=job.user_id, job_id=job.id,
+                                      payload={**notice, "name": str(job.options.get("name") or "Workflow")[:80]}))
             transition(db, job, JobState.COMPLETED, f"{time.monotonic() - started:.1f}s")
             quota.commit(db, job.id)
         _scrub_secrets(job)
@@ -267,6 +278,7 @@ def cleanup() -> dict:
             delete(PasswordResetToken).where(PasswordResetToken.expires_at < now - timedelta(days=1)),
             delete(UserSession).where(UserSession.expires_at < now - timedelta(days=30)),
             delete(WebhookDelivery).where(WebhookDelivery.created_at < now - timedelta(days=7)),
+            delete(WorkflowNotice).where(WorkflowNotice.created_at < now - timedelta(days=7)),
         ):
             stats["purged_rows"] += db.execute(stmt).rowcount or 0
         db.commit()

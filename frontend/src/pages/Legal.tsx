@@ -62,7 +62,7 @@ export function PrivacyBody() {
         <li>Providing the tools and your account: performance of a contract (GDPR Art. 6(1)(b)); for DPDPA, your consent given when you use the service and a legitimate use for the specified purpose you requested.</li>
         <li>Security, abuse prevention, rate limits and quotas: legitimate interests (GDPR Art. 6(1)(f)) and DPDPA s.7 legitimate uses.</li>
         <li>Analytics: your consent only (GDPR Art. 6(1)(a); DPDPA s.6). You can withdraw at any time in <button className="text-neon-cyan underline" onClick={openConsentSettings}>Cookie settings</button>, as easily as you gave it.</li>
-        <li>Account emails (verification codes, sign-in links, password resets): performance of a contract. We do not send marketing without separate opt-in consent.</li>
+        <li>Account emails (verification codes, sign-in links, password resets, and the workflow emails you ask for, which say only how many files went each way): performance of a contract. We do not send marketing without separate opt-in consent.</li>
       </ul>
       <h2>3. Who we share it with</h2>
       <p>We do <strong>not sell or share</strong> personal information for cross-context behavioural advertising. Processing happens on our own server. We use these service providers (processors) only as needed:</p>

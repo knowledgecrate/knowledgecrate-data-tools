@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import catalogueJson from "../catalogue.json";
 import type { Catalogue, ToolInfo } from "@/lib/types";
-import { canFollow, firstBreak, needsBatch, STARTERS, stepFields, stepOptions, stepTools, unitsFor } from "@/lib/workflows";
+import { canFollow, canFollowCheck, checkAccept, checkCanFollow, checkWords, firstBreak, needsBatch, STARTERS, stepFields, stepOptions, stepTools, unitsFor } from "@/lib/workflows";
 
 const cat = catalogueJson as Catalogue;
 const by = new Map(cat.tools.map((t) => [t.slug, t]));
@@ -59,5 +59,29 @@ describe("starter workflows", () => {
       }
     });
     expect(firstBreak(tools)).toBe(-1);
+  });
+});
+
+describe("workflow checks", () => {
+  it("only looks at what it can read", () => {
+    expect(checkCanFollow(undefined, "pages")).toBe(true);
+    expect(checkCanFollow(T("watermark-pdf"), "words")).toBe(true);
+    expect(checkCanFollow(T("pdf-to-text"), "words")).toBe(true);
+    expect(checkCanFollow(T("pdf-to-text"), "pages")).toBe(false);
+    expect(checkCanFollow(T("resize-image"), "size")).toBe(true);
+  });
+  it("offers branch steps that take what reaches the check", () => {
+    expect(canFollowCheck(T("watermark-pdf"), "pages", T("split-pdf"))).toBe(true);
+    expect(canFollowCheck(T("watermark-pdf"), "pages", T("resize-image"))).toBe(false);
+    expect(canFollowCheck(undefined, "words", T("compress-pdf"))).toBe(true);
+    expect(canFollowCheck(undefined, "pages", T("resize-image"))).toBe(false);
+    expect(canFollowCheck(undefined, "size", T("resize-image"))).toBe(true);
+  });
+  it("splits words like the server and narrows the uploads", () => {
+    expect(checkWords(" Invoice ,\nOVERDUE   notice,, ")).toEqual(["Invoice", "OVERDUE notice"]);
+    expect(checkAccept("words", [])).toEqual([".pdf", ".txt"]);
+    expect(checkAccept("words", [T("compress-pdf")])).toEqual([".pdf"]);
+    expect(checkAccept("size", [T("resize-image")])).toContain(".png");
+    expect(checkAccept("size", [T("resize-image")])).not.toContain(".pdf");
   });
 });

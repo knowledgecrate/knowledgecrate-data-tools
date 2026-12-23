@@ -123,6 +123,7 @@ class Workflow(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
     name: Mapped[str] = mapped_column(String(80), nullable=False)
     steps: Mapped[list] = mapped_column(JSONB, nullable=False)  # [{"tool": slug, "options": {...}}]
+    branch: Mapped[dict | None] = mapped_column(JSONB)  # optional check with "yes"/"no" branches (services/workflows.py)
     created_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(TS, default=utcnow, onupdate=utcnow, nullable=False)
     last_run_at: Mapped[datetime | None] = mapped_column(TS)
@@ -142,6 +143,22 @@ class WebhookEndpoint(Base):
     disabled_reason: Mapped[str | None] = mapped_column(String(200))
     consecutive_failures: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
     last_success_at: Mapped[datetime | None] = mapped_column(TS)
+
+
+class WorkflowNotice(Base):
+    """An "email me" step of a finished workflow, sent to the account's own address by the API (the
+    worker has no internet). Holds no file names or content. Kept 7 days."""
+
+    __tablename__ = "workflow_notices"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    job_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    status: Mapped[str] = mapped_column(String(12), default="pending", nullable=False)  # pending | sent | failed | skipped
+    attempts: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    next_attempt_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
+    sent_at: Mapped[datetime | None] = mapped_column(TS)
 
 
 class WebhookDelivery(Base):

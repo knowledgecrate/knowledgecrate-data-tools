@@ -405,7 +405,7 @@ def export_my_data(ident: Identity = Depends(require_user), db: Session = Depend
                      for k in db.execute(select(ApiKey).where(ApiKey.user_id == u.id)).scalars()],
         "webhooks": [{"url": e.url, "created_at": e.created_at.isoformat(), "enabled": e.disabled_at is None}
                      for e in db.execute(select(WebhookEndpoint).where(WebhookEndpoint.user_id == u.id)).scalars()],
-        "workflows": [{"name": w.name, "steps": w.steps, "created_at": w.created_at.isoformat()}
+        "workflows": [{"name": w.name, "steps": w.steps, "branch": w.branch, "created_at": w.created_at.isoformat()}
                       for w in db.execute(select(Workflow).where(Workflow.user_id == u.id)).scalars()],
         "note": "Uploaded files are deleted automatically after the retention period and are not included.",
     }

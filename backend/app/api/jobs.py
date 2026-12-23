@@ -43,8 +43,14 @@ def job_view(job: Job) -> dict:
     ]
     if job.tool_slug == "workflow":  # services.workflows.SLUG: name and steps, never step options (may hold passwords)
         name = str(job.options.get("name") or "Workflow")
-        opts = {"steps": [{"tool": st.get("tool"), "tool_name": getattr(TOOLS_BY_SLUG.get(st.get("tool")), "name", st.get("tool"))}
-                          for st in job.options.get("steps", [])]}
+        names = lambda steps: [{"tool": st.get("tool"), "tool_name": getattr(TOOLS_BY_SLUG.get(st.get("tool")), "name", st.get("tool"))}  # noqa: E731
+                               for st in steps]
+        opts = {"steps": names(job.options.get("steps", []))}
+        if b := job.options.get("branch"):  # the check's kind only: its words may be private
+            from app.services.workflows import describe_check
+
+            opts["branch"] = {"check": describe_check(b["check"]),
+                              **{k: {"steps": names(b[k]["steps"]), "email": b[k]["email"], "keep": b[k]["keep"]} for k in ("yes", "no")}}
     else:
         name = tool.name if tool else job.tool_slug
         opts = {k: v for k, v in (redact(tool, job.options) if tool else {}).items() if not k.startswith("_")}

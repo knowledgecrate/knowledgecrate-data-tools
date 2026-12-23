@@ -71,13 +71,16 @@ WEBHOOK_EVERY_S = 5
 
 
 async def _webhook_loop() -> None:
-    """Send due webhook deliveries (services/webhooks.py). Each API process runs one; rows are locked."""
+    """Send due webhook deliveries (services/webhooks.py) and workflow "email me" notes
+    (services/workflow_notices.py). Each API process runs one; rows are locked."""
     from app.services import webhooks as wh
+    from app.services import workflow_notices
 
     while True:
         await asyncio.sleep(WEBHOOK_EVERY_S)
         try:
             await run_in_threadpool(wh.deliver_due, get_sessionmaker())
+            await run_in_threadpool(workflow_notices.send_due, get_sessionmaker())
         except Exception:  # noqa: BLE001
             log.exception("webhook delivery loop failed")
 
