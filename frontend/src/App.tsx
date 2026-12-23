@@ -1,29 +1,46 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Suspense, useEffect, useRef, type ComponentType } from "react";
+import { BrowserRouter, matchRoutes, Route, Routes, useLocation } from "react-router-dom";
 import { AppProvider } from "@/lib/app-context";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { trackPageview } from "@/lib/analytics";
 import NotFound from "@/pages/NotFound";
+import { page, type Page } from "@/lib/page";
 
 // Each page is its own download; scripts/prerender.mjs preloads the one a page needs.
-const Home = lazy(() => import("@/pages/Home"));
-const Category = lazy(() => import("@/pages/Category"));
-const ToolPage = lazy(() => import("@/pages/ToolPage"));
-const AllTools = lazy(() => import("@/pages/AllTools"));
-const Account = lazy(() => import("@/pages/Account"));
-const Admin = lazy(() => import("@/pages/Admin"));
-const PrivacyRequest = lazy(() => import("@/pages/PrivacyRequest"));
-const Pricing = lazy(() => import("@/pages/Pricing"));
-const SecureQrOpen = lazy(() => import("@/pages/SecureQrOpen"));
-const Developers = lazy(() => import("@/pages/Developers"));
-const Workflows = lazy(() => import("@/pages/Workflows"));
-const Auth = { Login: lazy(() => import("@/pages/Auth").then((m) => ({ default: m.Login }))), Register: lazy(() => import("@/pages/Auth").then((m) => ({ default: m.Register }))),
-  Verify: lazy(() => import("@/pages/Auth").then((m) => ({ default: m.Verify }))), Magic: lazy(() => import("@/pages/Auth").then((m) => ({ default: m.Magic }))),
-  Forgot: lazy(() => import("@/pages/Auth").then((m) => ({ default: m.Forgot }))), Reset: lazy(() => import("@/pages/Auth").then((m) => ({ default: m.Reset }))) };
-const Legal = { Privacy: lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Privacy }))), Cookies: lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Cookies }))),
-  Terms: lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Terms }))), Security: lazy(() => import("@/pages/Legal").then((m) => ({ default: m.Security }))) };
+const def = <M extends { default: ComponentType }>(m: M) => m.default;
+const auth = () => import("@/pages/Auth"), legal = () => import("@/pages/Legal");
+export const ROUTES: { path: string; page: Page }[] = [
+  { path: "/", page: page(() => import("@/pages/Home"), def) },
+  { path: "/tools", page: page(() => import("@/pages/AllTools"), def) },
+  { path: "/login", page: page(auth, (m) => m.Login) },
+  { path: "/register", page: page(auth, (m) => m.Register) },
+  { path: "/verify", page: page(auth, (m) => m.Verify) },
+  { path: "/auth/magic", page: page(auth, (m) => m.Magic) },
+  { path: "/auth/reset", page: page(auth, (m) => m.Reset) },
+  { path: "/forgot-password", page: page(auth, (m) => m.Forgot) },
+  { path: "/account", page: page(() => import("@/pages/Account"), def) },
+  { path: "/admin", page: page(() => import("@/pages/Admin"), def) },
+  { path: "/privacy", page: page(legal, (m) => m.Privacy) },
+  { path: "/cookies", page: page(legal, (m) => m.Cookies) },
+  { path: "/terms", page: page(legal, (m) => m.Terms) },
+  { path: "/security", page: page(legal, (m) => m.Security) },
+  { path: "/privacy-request", page: page(() => import("@/pages/PrivacyRequest"), def) },
+  { path: "/pricing", page: page(() => import("@/pages/Pricing"), def) },
+  { path: "/q", page: page(() => import("@/pages/SecureQrOpen"), def) },
+  { path: "/developers", page: page(() => import("@/pages/Developers"), def) },
+  { path: "/workflows", page: page(() => import("@/pages/Workflows"), def) },
+  { path: "/:category", page: page(() => import("@/pages/Category"), def) },
+  { path: "/:category/:slug", page: page(() => import("@/pages/ToolPage"), def) },
+];
+
+/** Loads the page for this address (if it is one of ours) so the first render doesn't suspend. */
+export function preloadRoute(pathname: string): Promise<unknown> {
+  const hit = matchRoutes(ROUTES.map((r) => ({ path: r.path })), pathname)?.[0];
+  const r = hit && ROUTES.find((x) => x.path === hit.route.path);
+  return r ? r.page.preload() : Promise.resolve();
+}
 
 function RouteEffects() {
   const loc = useLocation();
@@ -47,27 +64,7 @@ export default function App() {
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             <Suspense fallback={<div className="min-h-screen py-32 text-center text-mute">Loading…</div>}>
               <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/tools" element={<AllTools />} />
-                <Route path="/login" element={<Auth.Login />} />
-                <Route path="/register" element={<Auth.Register />} />
-                <Route path="/verify" element={<Auth.Verify />} />
-                <Route path="/auth/magic" element={<Auth.Magic />} />
-                <Route path="/auth/reset" element={<Auth.Reset />} />
-                <Route path="/forgot-password" element={<Auth.Forgot />} />
-                <Route path="/account" element={<Account />} />
-                <Route path="/admin" element={<Admin />} />
-                <Route path="/privacy" element={<Legal.Privacy />} />
-                <Route path="/cookies" element={<Legal.Cookies />} />
-                <Route path="/terms" element={<Legal.Terms />} />
-                <Route path="/security" element={<Legal.Security />} />
-                <Route path="/privacy-request" element={<PrivacyRequest />} />
-                <Route path="/pricing" element={<Pricing />} />
-                <Route path="/q" element={<SecureQrOpen />} />
-                <Route path="/developers" element={<Developers />} />
-                <Route path="/workflows" element={<Workflows />} />
-                <Route path="/:category" element={<Category />} />
-                <Route path="/:category/:slug" element={<ToolPage />} />
+                {ROUTES.map(({ path, page: P }) => <Route key={path} path={path} element={<P />} />)}
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

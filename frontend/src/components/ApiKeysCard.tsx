@@ -50,8 +50,8 @@ export function ApiKeysCard() {
           </div>
         )}
         {data.keys.length > 0 && (
-          <div className="overflow-x-auto"><table className="w-full">
-            <thead className="text-left text-mute"><tr><th className="py-1">Name</th><th>Key</th><th>Created</th><th>Last used</th><th>Jobs today</th><th /></tr></thead>
+          <div tabIndex={0} role="group" aria-label="API keys table" className="overflow-x-auto"><table className="w-full">
+            <thead className="text-left text-mute"><tr><th className="py-1">Name</th><th>Key</th><th>Created</th><th>Last used</th><th>Jobs today</th><th className="relative"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{data.keys.map((k) => (
               <tr key={k.id} className="border-t border-white/5">
                 <td className="py-2">{k.name}</td><td className="font-mono text-xs">{k.prefix}…</td>

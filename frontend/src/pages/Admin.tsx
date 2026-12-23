@@ -63,7 +63,7 @@ export default function Admin() {
           ))}
         </nav>
       </aside>
-      <main className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1">
         {active === "overview" && <Overview />}
         {active === "jobs" && <Jobs />}
         {active === "users" && <UsersTab superAdmin={me.is_super_admin} canSecurity={can("security.manage")} canManage={can("users.manage")} />}
@@ -78,7 +78,7 @@ export default function Admin() {
         {active === "system" && <SystemTab canManage={can("system.manage")} />}
         {active === "privacy" && <PrivacyTab />}
         {active === "audit" && <Audit />}
-      </main>
+      </div>
     </div>
   );
 }
@@ -92,11 +92,12 @@ function Stat({ label, value, warn }: { label: string; value: string | number; w
 function Overview() {
   const { data, err, reload } = useLoad<OverviewT>("/api/v1/admin/overview");
   useEffect(() => { const t = setInterval(reload, 15000); return () => clearInterval(t); }, [reload]);
-  if (err) return <Alert>{err}</Alert>;
-  if (!data) return <p className="text-zinc-400">Loading…</p>;
+  const title = <h1 className="font-display text-2xl font-bold">Dashboard</h1>;
+  if (err) return <div className="space-y-6">{title}<Alert>{err}</Alert></div>;
+  if (!data) return <div className="space-y-6">{title}<p className="text-zinc-400">Loading…</p></div>;
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold">Dashboard</h1>
+      {title}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Jobs (24h)" value={data.jobs_24h} />
         <Stat label="Failed (24h)" value={data.failed_24h} warn={data.failed_24h > 0} />
@@ -130,8 +131,8 @@ function Jobs() {
           <option value="">All states</option>{["QUEUED", "PROCESSING", "COMPLETED", "FAILED", "CANCELLED", "EXPIRED"].map((s) => <option key={s}>{s}</option>)}
         </Select></div>
       {err && <Alert>{err}</Alert>}
-      <div className="overflow-x-auto rounded-2xl border border-white/10"><table className="w-full text-sm">
-        <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Created</th><th>Tool</th><th>State</th><th>Owner</th><th>Error</th><th /></tr></thead>
+      <div tabIndex={0} role="group" aria-label="Jobs table" className="overflow-x-auto rounded-2xl border border-white/10"><table className="w-full text-sm">
+        <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Created</th><th>Tool</th><th>State</th><th>Owner</th><th>Error</th><th className="relative"><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{data?.map((j) => (
           <tr key={j.id} className="border-t border-white/5">
             <td className="p-2 whitespace-nowrap">{new Date(j.created_at).toLocaleString()}</td><td>{j.tool}</td><td><Badge>{j.state}</Badge></td>
@@ -158,8 +159,8 @@ function UsersTab({ superAdmin, canSecurity, canManage }: { superAdmin: boolean;
       <h1 className="font-display text-2xl font-bold">Users</h1>
       <Input aria-label="Search by email" placeholder="Search email…" value={q} onChange={(e) => setQ(e.target.value)} className="max-w-sm" />
       {(err || msg) && <Alert kind={msg?.k ?? "error"}>{msg?.t ?? err}</Alert>}
-      <div className="overflow-x-auto rounded-2xl border border-white/10"><table className="w-full text-sm">
-        <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Email</th><th>Status</th><th>Two-factor</th><th>Roles</th><th>Last login</th><th /></tr></thead>
+      <div tabIndex={0} role="group" aria-label="Users table" className="overflow-x-auto rounded-2xl border border-white/10"><table className="w-full text-sm">
+        <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Email</th><th>Status</th><th>Two-factor</th><th>Roles</th><th>Last login</th><th className="relative"><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{data?.map((u) => (<Fragment key={u.id}>
           <tr className="border-t border-white/5 align-top">
             <td className="p-2">{u.email}{u.is_super_admin && <Badge className="ml-2 text-fuchsia-200">super admin</Badge>}<div className="font-mono text-[10px] text-mute">{u.id}</div></td>
@@ -167,7 +168,7 @@ function UsersTab({ superAdmin, canSecurity, canManage }: { superAdmin: boolean;
             <td className="py-2">{u.mfa_enabled ? <Badge className="text-lime-200">on</Badge> : <Badge className={u.roles.length || u.is_super_admin ? "text-amber-200" : "text-mute"}>off</Badge>}</td>
             <td className="py-2">{superAdmin && !u.is_super_admin ? (
               <div className="flex flex-wrap gap-x-3 gap-y-1">{roles.data?.map((r) => (
-                <label key={r.name} className="flex items-center gap-1 text-xs"><input type="checkbox" checked={u.roles.includes(r.name)}
+                <label key={r.name} className="flex items-center gap-1 text-xs"><input type="checkbox" className="h-5 w-5" checked={u.roles.includes(r.name)}
                   onChange={(e) => patch(u.id, { roles: e.target.checked ? [...u.roles, r.name] : u.roles.filter((x) => x !== r.name) }, "Roles updated. The user must sign in again.")} />{r.name}</label>))}</div>
             ) : u.roles.join(", ") || <span className="text-mute">—</span>}</td>
             <td className="py-2 text-xs text-mute">{u.last_login_at ? new Date(u.last_login_at).toLocaleString() : "never"}</td>
@@ -224,8 +225,8 @@ function Tools() {
               <tr key={t.slug} className="border-t border-white/5">
                 <td className="py-1.5">{t.name}</td><td className="text-xs text-mute">{t.mode}</td>
                 <td><Input aria-label={`Order of ${t.name}`} type="number" className="h-8 w-20" defaultValue={t.sort_order} onBlur={(e) => Number(e.target.value) !== t.sort_order && patch(t.slug, { sort_order: Number(e.target.value) })} /></td>
-                <td><input type="checkbox" aria-label={`${t.name} popular`} checked={!!t.popular} onChange={(e) => patch(t.slug, { popular: e.target.checked })} /></td>
-                <td><input type="checkbox" aria-label={`${t.name} visible`} checked={t.visible !== false} onChange={(e) => patch(t.slug, { visible: e.target.checked })} /></td>
+                <td><input type="checkbox" className="h-5 w-5" aria-label={`${t.name} popular`} checked={!!t.popular} onChange={(e) => patch(t.slug, { popular: e.target.checked })} /></td>
+                <td><input type="checkbox" className="h-5 w-5" aria-label={`${t.name} visible`} checked={t.visible !== false} onChange={(e) => patch(t.slug, { visible: e.target.checked })} /></td>
               </tr>))}</tbody></table></CardContent></Card>
       ))}
     </div>
@@ -335,7 +336,7 @@ function Audit() {
     <div className="space-y-4">
       <h1 className="font-display text-2xl font-bold">Audit log</h1>
       {err && <Alert>{err}</Alert>}
-      <div className="overflow-x-auto rounded-2xl border border-white/10"><table className="w-full text-sm">
+      <div tabIndex={0} role="group" aria-label="Audit log table" className="overflow-x-auto rounded-2xl border border-white/10"><table className="w-full text-sm">
         <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">When</th><th>Action</th><th>Actor</th><th>Details</th></tr></thead>
         <tbody>{data?.map((a) => (
           <tr key={a.id} className="border-t border-white/5 align-top"><td className="p-2 whitespace-nowrap">{new Date(a.at).toLocaleString()}</td><td>{a.action}</td><td className="font-mono text-xs">{a.actor?.slice(0, 8) ?? "—"}</td><td className="font-mono text-xs text-zinc-400">{JSON.stringify(a.details)}</td></tr>))}</tbody>

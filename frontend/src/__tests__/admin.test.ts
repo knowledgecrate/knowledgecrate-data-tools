@@ -20,7 +20,7 @@ describe("SEO overrides", () => {
 
 describe("page titles", () => {
   it("knows every route of the app (nginx answers 404 for a route without an entry)", () => {
-    const routes = [...appSource.matchAll(/<Route path="(\/[^":]*)"/g)].map((m) => m[1]);
+    const routes = [...appSource.matchAll(/\{ path: "(\/[^":]*)"/g)].map((m) => m[1]);
     expect(routes.length).toBeGreaterThan(15);
     for (const r of routes) expect(Object.keys(pages), r).toContain(r);
   });

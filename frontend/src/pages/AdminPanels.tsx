@@ -41,8 +41,8 @@ export function SecurityTab() {
           </Select>
           <Button disabled={!f.target} onClick={add}>Add</Button>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-sm">
-          <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Target</th><th>Action</th><th>Reason</th><th>Expires</th><th /></tr></thead>
+        <div tabIndex={0} role="group" aria-label="Access rules table" className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-sm">
+          <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Target</th><th>Action</th><th>Reason</th><th>Expires</th><th className="relative"><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{data?.rules.map((r) => (
             <tr key={r.id} className={cn("border-t border-white/5", r.expired && "opacity-50")}>
               <td className="p-2 font-mono text-xs">{r.target ?? `hash ${r.ip_hash?.slice(0, 16)}…`}{r.ip_hash === data.your_ip_hash && <Badge className="ml-2">you</Badge>}</td>
@@ -51,7 +51,7 @@ export function SecurityTab() {
               <td><Button size="sm" variant="ghost" aria-label="Delete rule" onClick={() => run(api(`/api/v1/admin/ip-rules/${r.id}`, { method: "DELETE" }), "Rule removed.", reload)}><Trash2 className="h-4 w-4" /></Button></td>
             </tr>))}
             {data?.rules.length === 0 && <tr><td colSpan={5} className="p-3 text-mute">No rules.</td></tr>}</tbody></table></div>
-        <p className="text-xs text-mute">Your own connection's IP hash: <code className="font-mono">{data?.your_ip_hash}</code></p>
+        <p className="text-xs text-mute">Your own connection's IP hash: <code className="break-all font-mono">{data?.your_ip_hash}</code></p>
       </CardContent></Card>
       <Card><CardHeader><CardTitle>Admin area allow list</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
         <p className="text-zinc-400">When on, the admin area only works from connections that match an <strong>allow</strong> rule above. Add an allow rule for your own connection first. If you ever lock yourself out, run <code className="font-mono">docker compose exec api python -m app.cli unlock-admin</code> on the server.</p>
@@ -94,7 +94,7 @@ export function RolesTab({ superAdmin }: { superAdmin: boolean }) {
             {r.description && <p className="mb-3 text-sm text-zinc-400">{r.description}</p>}
             <div className="grid gap-1.5 sm:grid-cols-2">{perms.data?.map((p) => (
               <label key={p.code} className="flex items-start gap-2 text-sm">
-                <input type="checkbox" className="mt-1" disabled={!superAdmin} checked={cur.includes(p.code)} onChange={() => toggle(r, p.code)} />
+                <input type="checkbox" className="mt-1 h-5 w-5" disabled={!superAdmin} checked={cur.includes(p.code)} onChange={() => toggle(r, p.code)} />
                 <span><code className="font-mono text-xs text-zinc-200">{p.code}</code><span className="block text-xs text-mute">{p.description}</span></span>
               </label>))}</div>
           </CardContent></Card>
@@ -385,7 +385,7 @@ function UsageCards() {
           </div>) : <p className="text-mute">No jobs in this period.</p>}
         <p className="text-xs text-mute"><span className="mr-1 inline-block h-2 w-3 rounded bg-neon-cyan/70" />website <span className="ml-3 mr-1 inline-block h-2 w-3 rounded bg-fuchsia-400/70" />API. Hover a bar for the day's figures.</p>
         {d.tools.length > 0 && (
-          <div className="overflow-x-auto"><table className="w-full text-left">
+          <div tabIndex={0} role="group" aria-label="Jobs per tool table" className="overflow-x-auto"><table className="w-full text-left">
             <thead className="text-mute"><tr><th className="py-1">Tool</th><th>Jobs</th><th>API</th><th>Failed</th></tr></thead>
             <tbody>{d.tools.map((t) => (
               <tr key={t.tool} className="border-t border-white/5"><td className="py-1">{t.tool}</td><td>{t.jobs}</td><td>{t.api}</td>

@@ -47,13 +47,13 @@ export default function Account() {
       </div>
       {msg && <div className="mt-6"><Alert kind={msg.k}>{msg.t}</Alert></div>}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {me.verified && <PlanCard />}
         {me.verified && <ApiKeysCard />}
         {me.verified && <WebhooksCard />}
         <Card className="lg:col-span-2"><CardHeader><CardTitle>Recent jobs</CardTitle></CardHeader><CardContent>
           {jobs.length === 0 ? <p className="text-sm text-zinc-400">No jobs yet.</p> : (
-            <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="text-left text-mute"><tr><th className="py-2">Tool</th><th>Status</th><th>Created</th><th>Result</th></tr></thead>
+            <div tabIndex={0} role="group" aria-label="Recent jobs table" className="overflow-x-auto"><table className="w-full text-sm"><thead className="text-left text-mute"><tr><th className="py-2">Tool</th><th>Status</th><th>Created</th><th>Result</th></tr></thead>
               <tbody>{jobs.map((j) => (
                 <tr key={j.id} className="border-t border-white/5">
                   <td className="py-2">{j.tool_name}</td><td>{j.state.toLowerCase()}</td><td>{new Date(j.created_at).toLocaleString()}</td>

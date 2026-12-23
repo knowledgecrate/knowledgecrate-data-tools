@@ -89,7 +89,7 @@ export function WebhooksCard() {
         {data.deliveries.length > 0 && (
           <details className="rounded-xl border border-white/10 p-3">
             <summary className="cursor-pointer text-zinc-300">Recent deliveries ({data.deliveries.length})</summary>
-            <div className="mt-2 overflow-x-auto"><table className="w-full text-xs">
+            <div tabIndex={0} role="group" aria-label="Recent deliveries table" className="mt-2 overflow-x-auto"><table className="w-full text-xs">
               <thead className="text-left text-mute"><tr><th className="py-1">When</th><th>Event</th><th>Result</th><th>Tries</th></tr></thead>
               <tbody>{data.deliveries.map((d) => (
                 <tr key={d.id} className="border-t border-white/5">

@@ -58,8 +58,8 @@ export function PlansTab() {
           <Button variant="secondary" type="submit"><Search className="h-4 w-4" />Search</Button>
           {search && <Button variant="ghost" type="button" onClick={() => { setQ(""); setSearch(""); }}><X className="h-4 w-4" /></Button>}
         </form>
-        <div className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-sm">
-          <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Account</th><th>Plan</th><th>From</th><th>Until</th><th>State</th><th>Received</th><th>Reference</th><th /></tr></thead>
+        <div tabIndex={0} role="group" aria-label="Plan grants table" className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-sm">
+          <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Account</th><th>Plan</th><th>From</th><th>Until</th><th>State</th><th>Received</th><th>Reference</th><th className="relative"><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{grants.data?.map((g) => (
             <tr key={g.id} className="border-t border-white/5">
               <td className="p-2">{g.email}</td><td>{g.plan_name}</td><td>{day(g.starts_at)}</td><td>{day(g.ends_at)}</td>

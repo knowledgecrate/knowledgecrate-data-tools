@@ -21,10 +21,12 @@ const manifest = read(path.join(dist, ".vite/manifest.json"));
 const entry = Object.keys(manifest).find((k) => manifest[k].isEntry);
 // A file that another page also uses is listed as "_Name-hash.js" instead of by its path.
 const shared = (k) => { const hits = Object.keys(manifest).filter((x) => x.startsWith("_") && manifest[x].name === path.basename(k, ".tsx")); return hits.length === 1 ? hits[0] : k; };
+// Files the entry itself imports are already preloaded by Vite's own tags in index.html.
+const inEntry = new Set(manifest[entry].imports ?? []);
 const chunks = (key, seen = new Set()) => {
   const k = manifest[key] ? key : shared(key);
   if (!manifest[k]) throw new Error(`${k} is not a page file of its own`);
-  if (k !== entry && !seen.has(k)) { seen.add(k); (manifest[k].imports ?? []).forEach((i) => i !== entry && chunks(i, seen)); }
+  if (k !== entry && !inEntry.has(k) && !seen.has(k)) { seen.add(k); (manifest[k].imports ?? []).forEach((i) => i !== entry && chunks(i, seen)); }
   return seen;
 };
 const font = (re) => { const f = fs.readdirSync(path.join(dist, "assets")).filter((x) => re.test(x)); if (f.length !== 1) throw new Error(`font ${re}: ${f.length} files`); return f[0]; };
