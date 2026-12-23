@@ -190,7 +190,22 @@ SETTING_PERMS = {"limits": "settings.manage", "branding": "content.manage", "reg
                  "privacy": "settings.manage", "analytics": "analytics.manage", "notifications": "email.manage",
                  "security": "security.manage", "plans": "plans.manage",
                  "api": "settings.manage", "malware": "security.manage",
-                 "workflows": "settings.manage"}
+                 "workflows": "settings.manage", "mail": "settings.manage"}
+
+
+MAIL_INT_LIMITS = {"check_minutes": (1, 1440), "max_rules": (0, 100), "max_message_mb": (1, 50), "max_per_check": (1, 100),
+                   "attach_max_mb": (0, 20)}
+
+
+def _check_mail(body: dict) -> None:
+    for k, v in body.items():
+        if k in ("enabled", "free", "paid"):
+            if not isinstance(v, bool):
+                raise HTTPException(400, f"{k} must be true or false.")
+        elif k in MAIL_INT_LIMITS:
+            lo, hi = MAIL_INT_LIMITS[k]
+            if not isinstance(v, int) or isinstance(v, bool) or not lo <= v <= hi:
+                raise HTTPException(400, f"{k} must be a whole number from {lo} to {hi}.")
 
 
 @router.get("/settings/{key}")
@@ -255,6 +270,8 @@ def put_setting(key: str, body: dict, request: Request, bg: BackgroundTasks,
             raise HTTPException(400, "max_upload_mb cannot exceed 200 on this server.")
         if body.get("ocr_max_pages", 1) > 500 or body.get("ocr_max_pages", 1) < 1:
             raise HTTPException(400, "ocr_max_pages must be between 1 and 500.")
+    if key == "mail":
+        _check_mail(body)
     try:
         val = settings_store.put(db, key, body, ident.user_id)
     except ValueError as e:

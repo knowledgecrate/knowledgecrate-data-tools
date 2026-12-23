@@ -111,6 +111,10 @@ def defaults() -> dict[str, dict]:
         "workflows": {"enabled": True, "free_max_steps": 3, "paid_max_steps": 10, "free_batch_files": 1,
                       "paid_batch_files": 20, "free_saved": 0, "paid_saved": 50,
                       "free_conditions": False, "paid_conditions": True},
+        # Email automation (services/mail_automation.py): a paid account connects one mailbox (IMAP, read-only)
+        # and rules run a saved workflow on matching emails. Sizes in MB; check_minutes: how often each mailbox is read.
+        "mail": {"enabled": True, "free": False, "paid": True, "check_minutes": 5, "max_rules": 10,
+                 "max_message_mb": 20, "max_per_check": 10, "attach_max_mb": 10},
         # Internal (not in the admin UI): ECB euro reference rates for the currency converter (services/fx.py).
         "fx_rates": {"date": "", "rates": {}, "fetched_at": ""},
         # Paid plans. Off until the owner turns the pricing page on; there is no online checkout yet:

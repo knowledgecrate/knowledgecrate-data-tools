@@ -386,7 +386,7 @@ def revoke_session(session_id: uuid.UUID, ident: Identity = Depends(require_user
 @router.get("/export")
 def export_my_data(ident: Identity = Depends(require_user), db: Session = Depends(get_db)):
     """Right of access / data portability (GDPR Art. 15 & 20, DPDPA s.11)."""
-    from app.models import ApiKey, PlanGrant, PlanRequest, WebhookEndpoint, Workflow
+    from app.models import ApiKey, MailConnection, MailRule, MailRun, PlanGrant, PlanRequest, WebhookEndpoint, Workflow
     from app.services import plans
     u = ident.user
     jobs = db.execute(select(Job).where(Job.user_id == u.id)).scalars().all()
@@ -407,6 +407,17 @@ def export_my_data(ident: Identity = Depends(require_user), db: Session = Depend
                      for e in db.execute(select(WebhookEndpoint).where(WebhookEndpoint.user_id == u.id)).scalars()],
         "workflows": [{"name": w.name, "steps": w.steps, "branch": w.branch, "created_at": w.created_at.isoformat()}
                       for w in db.execute(select(Workflow).where(Workflow.user_id == u.id)).scalars()],
+        "mail_automation": {
+            "mailbox": [{"host": c.host, "username": c.username, "folder": c.folder, "created_at": c.created_at.isoformat(),
+                         "enabled": c.disabled_at is None, "note": "The app password is stored encrypted and not exported."}
+                        for c in db.execute(select(MailConnection).where(MailConnection.user_id == u.id)).scalars()],
+            "rules": [{"name": r.name, "from_contains": r.from_contains, "subject_contains": r.subject_contains, "source": r.source,
+                       "enabled": r.enabled, "send_results": r.send_results, "created_at": r.created_at.isoformat()}
+                      for r in db.execute(select(MailRule).where(MailRule.user_id == u.id)).scalars()],
+            "activity_last_7_days": [{"rule": r.rule_name, "sender": r.sender, "subject": r.subject, "status": r.status,
+                                      "at": r.created_at.isoformat()}
+                                     for r in db.execute(select(MailRun).where(MailRun.user_id == u.id)).scalars()],
+        },
         "note": "Uploaded files are deleted automatically after the retention period and are not included.",
     }
 

@@ -53,6 +53,13 @@ DEFAULT_TEMPLATES = {
     "workflow_finished": ("Your workflow \"$name\" has finished",
                           "Hello,\n\nYour workflow \"$name\" has finished.\n\n$summary\n\n"
                           "Download the results within $minutes minutes, on the page where you ran it or under Recent jobs on your account page: $site_url/account\n\n— KnowledgeCrate"),
+    "mail_rule_finished": ("Mail rule \"$rule\": $outcome",
+                           "Hello,\n\nYour mail rule \"$rule\" acted on an email from $sender, \"$subject\" ($received).\n\n$summary\n\n"
+                           "Results stay on your account page for $minutes minutes, under Recent jobs: $site_url/account\n\n"
+                           "Change or switch off your mail rules: $site_url/account#mail\n\n— KnowledgeCrate"),
+    "mail_stopped": ("We stopped checking your mailbox",
+                     "Hello,\n\nKnowledgeCrate has stopped checking $mailbox for your mail rules.\n\nReason: $reason\n\n"
+                     "Fix the details and switch it on again on your account page: $site_url/account#mail\n\n— KnowledgeCrate"),
     "test_email": ("KnowledgeCrate test email",
                    "This is a test email from $site_url. If you can read it, outgoing email works.\n\n— KnowledgeCrate"),
 }
@@ -72,6 +79,8 @@ TEMPLATE_VARS = {
     "plan_request_received": ("plan", "period", "site_url"),
     "api_key_created": ("name", "prefix", "site_url"),
     "workflow_finished": ("name", "summary", "minutes", "site_url"),
+    "mail_rule_finished": ("rule", "outcome", "sender", "subject", "received", "summary", "minutes", "site_url"),
+    "mail_stopped": ("mailbox", "reason", "site_url"),
 }
 TEMPLATE_LABELS = {
     "verify_email": "Email verification code", "magic_link": "Magic sign-in link", "password_reset": "Password reset link",
@@ -80,6 +89,7 @@ TEMPLATE_LABELS = {
     "plan_activated": "Plan confirmed", "plan_expiring": "Plan ends in 7 days", "plan_expired": "Plan ended",
     "plan_request_received": "Plan request received", "api_key_created": "API key created",
     "workflow_finished": "Workflow finished (email me)",
+    "mail_rule_finished": "Mail rule result", "mail_stopped": "Mailbox checks stopped",
 }
 _PLACEHOLDER = re.compile(r"\$(?:\{(\w+)\}|(\w+))")
 
@@ -133,13 +143,17 @@ def smtp_config(db: Session | None = None) -> dict | None:
     return None
 
 
-def deliver(cfg: dict, to: str, subject: str, body: str) -> None:
-    """Send one message; raises smtplib.SMTPException / OSError on failure."""
+def deliver(cfg: dict, to: str, subject: str, body: str, attachments: list[tuple[str, bytes, str]] | None = None) -> None:
+    """Send one message; raises smtplib.SMTPException / OSError on failure.
+    attachments: (file name, content, MIME type) — only ever the recipient's own result files."""
     msg = EmailMessage()
     msg["From"] = cfg["mail_from"]
     msg["To"] = to
-    msg["Subject"] = subject
+    msg["Subject"] = " ".join(subject.split())
     msg.set_content(body)
+    for name, data, mime in attachments or ():
+        main, _, sub = (mime or "application/octet-stream").partition("/")
+        msg.add_attachment(data, maintype=main, subtype=sub or "octet-stream", filename=name)
     ctx = ssl.create_default_context()
     if cfg["security"] == "ssl":
         smtp = smtplib.SMTP_SSL(cfg["host"], cfg["port"], timeout=15, context=ctx)
@@ -153,7 +167,7 @@ def deliver(cfg: dict, to: str, subject: str, body: str) -> None:
         smtp.send_message(msg)
 
 
-def send(to: str, subject: str, body: str) -> bool:
+def send(to: str, subject: str, body: str, attachments: list[tuple[str, bytes, str]] | None = None) -> bool:
     s = get_settings()
     cfg = smtp_config()
     if cfg is None:
@@ -163,7 +177,10 @@ def send(to: str, subject: str, body: str) -> bool:
             log.error("SMTP not configured; an email was not sent (subject=%r)", subject)
         return False
     try:
-        deliver(cfg, to, subject, body)
+        if attachments:
+            deliver(cfg, to, subject, body, attachments)
+        else:
+            deliver(cfg, to, subject, body)
         return True
     except (smtplib.SMTPException, OSError) as e:
         log.error("SMTP send failed: %s", type(e).__name__)
@@ -179,7 +196,10 @@ SAMPLE_VARS = {"code": "123456", "link": "(sample link: this is a test email, th
                "reason": "test", "title": "Test notification", "body": "This is a sample admin notification.",
                "plan": "Pro", "period": "1 month", "starts_on": "16 Dec 2026", "ends_on": "15 Jan 2027",
                "name": "Sample key", "prefix": "kc_AbCdEfGh", "minutes": "60",
-               "summary": "1 of 2 files matched the check (contains one of your words) and 1 did not."}
+               "summary": "1 of 2 files matched the check (contains one of your words) and 1 did not.",
+               "rule": "Invoices to PDF", "outcome": "results ready", "sender": "billing@example.com",
+               "subject": "Your invoice", "received": "23 Dec 2026, 10:15 IST", "mailbox": "you@example.com",
+               "reason": "the mail server refused the user name or app password."}
 
 
 def email_check(to: str, sender=None) -> int:

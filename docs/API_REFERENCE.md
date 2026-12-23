@@ -89,6 +89,24 @@ For jobs created with an API key (`jobs.api_key_id` set), including workflow run
 | PATCH | /account/webhooks/{id} | `{enabled}`; switching on resets the failure count |
 | DELETE | /account/webhooks/{id} | 204, deliveries deleted with it. Audited |
 
+## Email automation
+A paid account connects **one mailbox** and adds **rules**; each rule runs one of the user's saved workflows on matching emails. Managed only from a browser session (`/account/mail…`; API keys get 403). Allowed per setting `mail.free` (default false) / `mail.paid` (default true), and only with saved workflows. Code: `services/mail_automation.py`, `api/mail.py`; tables `mail_connections`, `mail_rules`, `mail_runs` (migration 0011).
+
+- **Mailbox:** IMAP over TLS on port 993 only, certificate checked for the host name. The host must resolve only to public addresses (same guard as Web page to PDF) and the connection is pinned to the checked address. The details are tested by logging in before they are saved. The app password is stored AES-GCM encrypted (purpose `mail-password`) and never returned. The folder is opened read-only (`EXAMINE`; only `BODY.PEEK` fetches), so nothing is marked, moved or deleted.
+- **Reading:** the API (the worker has no internet) checks due mailboxes every 30 s, one process at a time (Redis lock `kc:mail:lock`); each mailbox every `mail.check_minutes`. Only UIDs above `last_uid` are looked at; connecting, switching back on, a changed `UIDVALIDITY` or having no active rules sets it to the newest message, so older mail is never processed. Per new email only From/Subject/Date are fetched; the whole message only when a rule matches and it is at most `mail.max_message_mb`. Up to `mail.max_per_check` emails per check.
+- **Rules:** sender words and subject words (comma-separated, any one matches, case ignored; both empty = every email); source `attachments` (those the workflow's first step takes) or `email` (the email as a `.txt`, or `.html` when the first step takes only HTML). Workflows with a password step are refused. Every matching rule runs, through the normal upload path (type checks, malware scan, daily website job limit).
+- **Results:** a run is `queued` until its job finishes, then `done`/`failed`; `skipped` when no attachment fits. With `send_results` the account's own address gets the `mail_rule_finished` email with the results attached when they total at most `mail.attach_max_mb`; failures are always emailed. Three refused logins in a row (or 100 failed checks) switch the mailbox off and send `mail_stopped`. Activity rows are kept 7 days.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | /account/mail | `{allowed, connection{host,username,folder,enabled,disabled_reason,last_checked_at,last_ok_at,last_error,...}, rules[...,problem], runs[last 30], workflows[{id,name,problems{attachments,email}}], limits}` |
+| PUT | /account/mail/connection | `{host, username, password, folder}`; logs in to check first, then saves. Password may be left out to keep the saved one if host and user name are unchanged. 10 an hour. Audited |
+| PATCH | /account/mail/connection | `{enabled}`; switching on resets failures and starts from the newest email |
+| POST | /account/mail/connection/check | Check within a minute |
+| DELETE | /account/mail/connection | 204; the app password is deleted. Audited |
+| POST | /account/mail/rules | `{name, from_contains, subject_contains, source, workflow_id, send_results, enabled}` → 201. 409 at `mail.max_rules` |
+| PUT / DELETE | /account/mail/rules/{id} | Change or delete a rule |
+
 ## Admin system: usage
 | Method | Path | Notes |
 |---|---|---|

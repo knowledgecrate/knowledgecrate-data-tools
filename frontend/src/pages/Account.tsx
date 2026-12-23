@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { Database, Download, KeyRound, LayoutDashboard, LogOut, ShieldCheck, Trash2 } from "lucide-react";
+import { Database, Download, KeyRound, LayoutDashboard, LogOut, Mail, ShieldCheck, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { api } from "@/lib/api";
 import { useApp } from "@/lib/app-context";
@@ -14,16 +14,18 @@ import { TwoFactorCard } from "@/components/TwoFactor";
 import { PlanCard } from "@/components/PlanCard";
 import { ApiKeysCard } from "@/components/ApiKeysCard";
 import { WebhooksCard } from "@/components/WebhooksCard";
+import { MailAutomationCard } from "@/components/MailAutomationCard";
 
-type TabId = "overview" | "api" | "security" | "data";
+type TabId = "overview" | "mail" | "api" | "security" | "data";
 const TABS: { id: TabId; label: string; icon: typeof KeyRound; verified?: boolean }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "mail", label: "Email automation", icon: Mail, verified: true },
   { id: "api", label: "API & webhooks", icon: KeyRound, verified: true },
   { id: "security", label: "Security", icon: ShieldCheck },
   { id: "data", label: "Your data", icon: Database },
 ];
 /** Address fragments that open a tab: the tab ids, and older links to a card on the long page. */
-const HASH_TAB: Record<string, TabId> = { overview: "overview", api: "api", webhooks: "api", security: "security", data: "data" };
+const HASH_TAB: Record<string, TabId> = { overview: "overview", mail: "mail", api: "api", webhooks: "api", security: "security", data: "data" };
 
 type Sess = { id: string; user_agent: string; created_at: string; last_seen_at: string; current: boolean };
 
@@ -97,6 +99,11 @@ export default function Account() {
                   <td>{j.outputs.map((o) => <a key={o.id} className="mr-2 text-neon-cyan hover:underline" href={`/api/v1/jobs/${j.id}/files/${o.id}`}>{o.name}</a>)}</td>
                 </tr>))}</tbody></table></div>)}
         </CardContent></Card>
+          </div>
+        )}
+        {tab === "mail" && (
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <MailAutomationCard />
           </div>
         )}
         {tab === "api" && (

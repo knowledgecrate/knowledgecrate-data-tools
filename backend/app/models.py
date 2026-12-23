@@ -161,6 +161,73 @@ class WorkflowNotice(Base):
     sent_at: Mapped[datetime | None] = mapped_column(TS)
 
 
+class MailConnection(Base):
+    """Email automation: the one mailbox an account lets us read (IMAP over TLS, opened read-only).
+    The app password is stored encrypted (it must be readable to log in). Only messages with a UID
+    above `last_uid` are looked at; the first check sets it to the newest message, so mail that was
+    already there is never processed."""
+
+    __tablename__ = "mail_connections"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False)
+    host: Mapped[str] = mapped_column(String(253), nullable=False)
+    port: Mapped[int] = mapped_column(Integer, default=993, nullable=False)
+    username: Mapped[str] = mapped_column(String(254), nullable=False)
+    password_enc: Mapped[str] = mapped_column(String(1000), nullable=False)
+    folder: Mapped[str] = mapped_column(String(200), default="INBOX", nullable=False)
+    uidvalidity: Mapped[int | None] = mapped_column(BigInteger)
+    last_uid: Mapped[int | None] = mapped_column(BigInteger)
+    created_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
+    next_check_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
+    last_checked_at: Mapped[datetime | None] = mapped_column(TS)
+    last_ok_at: Mapped[datetime | None] = mapped_column(TS)
+    last_error: Mapped[str | None] = mapped_column(String(300))
+    failures: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    auth_failures: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    disabled_at: Mapped[datetime | None] = mapped_column(TS)
+    disabled_reason: Mapped[str | None] = mapped_column(String(200))
+
+
+class MailRule(Base):
+    """Email automation: which emails to act on (sender / subject words) and the saved workflow to run
+    on their attachments or on the email itself. Every rule that matches runs."""
+
+    __tablename__ = "mail_rules"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    from_contains: Mapped[str] = mapped_column(String(500), default="", nullable=False)
+    subject_contains: Mapped[str] = mapped_column(String(500), default="", nullable=False)
+    source: Mapped[str] = mapped_column(String(12), default="attachments", nullable=False)  # attachments | email
+    workflow_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("workflows.id", ondelete="SET NULL"))
+    send_results: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
+    last_matched_at: Mapped[datetime | None] = mapped_column(TS)
+
+
+class MailRun(Base):
+    """Email automation activity: one matched email and what happened to it. Shown only to the account
+    owner, emailed to their own address, kept 7 days."""
+
+    __tablename__ = "mail_runs"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    rule_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("mail_rules.id", ondelete="SET NULL"))
+    rule_name: Mapped[str] = mapped_column(String(80), nullable=False)
+    sender: Mapped[str] = mapped_column(String(254), default="", nullable=False)
+    subject: Mapped[str] = mapped_column(String(200), default="", nullable=False)
+    received_at: Mapped[datetime | None] = mapped_column(TS)
+    files: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    job_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    status: Mapped[str] = mapped_column(String(12), default="queued", nullable=False)  # queued | done | failed
+    detail: Mapped[str | None] = mapped_column(String(300))
+    notice: Mapped[str] = mapped_column(String(12), default="none", nullable=False)  # none | pending | sent | failed
+    notice_attempts: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    next_notice_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
+
+
 class WebhookDelivery(Base):
     """One event for one endpoint, retried with backoff. Kept 7 days."""
 

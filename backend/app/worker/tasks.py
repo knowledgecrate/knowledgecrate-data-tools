@@ -19,6 +19,7 @@ from app.models import (
     JobFile,
     JobState,
     MagicLink,
+    MailRun,
     OTPCode,
     PasswordResetToken,
     UserSession,
@@ -279,6 +280,7 @@ def cleanup() -> dict:
             delete(UserSession).where(UserSession.expires_at < now - timedelta(days=30)),
             delete(WebhookDelivery).where(WebhookDelivery.created_at < now - timedelta(days=7)),
             delete(WorkflowNotice).where(WorkflowNotice.created_at < now - timedelta(days=7)),
+            delete(MailRun).where(MailRun.created_at < now - timedelta(days=7)),
         ):
             stats["purged_rows"] += db.execute(stmt).rowcount or 0
         db.commit()

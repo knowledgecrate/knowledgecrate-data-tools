@@ -42,7 +42,7 @@ def member(ident: Identity = Depends(get_identity)) -> Identity:
     return require_verified(ident)
 
 
-async def _start(db: Session, ident: Identity, response: Response, raw, branch_raw, name: str, files: list[UploadFile],
+async def start_run(db: Session, ident: Identity, response: Response, raw, branch_raw, name: str, files: list[UploadFile],
                  saved: Workflow | None = None) -> dict:
     ent, lim = _limits(db, ident)
     try:
@@ -85,7 +85,7 @@ async def run_workflow(
     except json.JSONDecodeError:
         raise HTTPException(400, "Invalid steps.") from None
     saved = _own(db, ident, workflow_id, missing_ok=True) if workflow_id else None
-    return await _start(db, ident, response, raw, branch_raw, name, files, saved)
+    return await start_run(db, ident, response, raw, branch_raw, name, files, saved)
 
 
 @router.post("/workflows/{wid}/run", status_code=201, dependencies=RUN_LIMITS)
@@ -118,7 +118,7 @@ async def run_saved(
         for o in (t.options if t else ()):
             if o.type == "password" and str(i) in pw:
                 opts[o.name] = pw[str(i)]
-    return await _start(db, ident, response, raw, branch, w.name, files, w)
+    return await start_run(db, ident, response, raw, branch, w.name, files, w)
 
 
 # ---------------------------------------------------------------- saved workflows

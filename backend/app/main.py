@@ -9,7 +9,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api import admin, admin_content, admin_security, admin_system, apikeys, auth, jobs, mfa, plans, public, webhooks, workflows
+from app.api import admin, admin_content, admin_security, admin_system, apikeys, auth, jobs, mail, mfa, plans, public, webhooks, workflows
 from app.config import get_settings
 from app.db import get_sessionmaker
 from app.deps import check_csrf
@@ -85,11 +85,27 @@ async def _webhook_loop() -> None:
             log.exception("webhook delivery loop failed")
 
 
+MAIL_EVERY_S = 30
+
+
+async def _mail_loop() -> None:
+    """Email automation (services/mail_automation.py): read due mailboxes and send result emails.
+    A Redis lock lets one API process at a time do it."""
+    from app.services import mail_automation
+
+    while True:
+        await asyncio.sleep(MAIL_EVERY_S)
+        try:
+            await run_in_threadpool(mail_automation.tick, get_sessionmaker())
+        except Exception:  # noqa: BLE001
+            log.exception("mail automation loop failed")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     with get_sessionmaker()() as db:
         sync_registry(db)
-    tasks = [asyncio.create_task(_notifier_loop()), asyncio.create_task(_webhook_loop())]
+    tasks = [asyncio.create_task(_notifier_loop()), asyncio.create_task(_webhook_loop()), asyncio.create_task(_mail_loop())]
     yield
     for t in tasks:
         t.cancel()
@@ -104,7 +120,7 @@ def create_app() -> FastAPI:
     csrf = [Depends(check_csrf)]
     for r in (public.router, jobs.router, auth.router, mfa.router, admin.router, admin_security.router,
               admin_system.router, admin_content.router, plans.router, plans.admin_router, apikeys.router, workflows.router,
-              webhooks.router):
+              webhooks.router, mail.router):
         app.include_router(r, dependencies=csrf)
     logbuffer.install("api")
     # uvicorn's access log would otherwise record ?t=<retrieval token> from download URLs

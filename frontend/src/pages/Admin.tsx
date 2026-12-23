@@ -233,7 +233,7 @@ function Tools() {
   );
 }
 
-const SETTING_KEYS = ["limits", "registration", "privacy", "analytics", "branding", "api", "malware", "workflows"] as const;
+const SETTING_KEYS = ["limits", "registration", "privacy", "analytics", "branding", "api", "malware", "workflows", "mail"] as const;
 function SettingsTab({ superAdmin }: { superAdmin: boolean }) {
   const [key, setKey] = useState<(typeof SETTING_KEYS)[number]>("limits");
   const { data, err, reload } = useLoad<Record<string, unknown>>(`/api/v1/admin/settings/${key}`);
@@ -276,6 +276,7 @@ function SettingsTab({ superAdmin }: { superAdmin: boolean }) {
         {key === "analytics" && <p className="text-xs text-mute">GA4 loads only when enabled here <em>and</em> the visitor opts in. Custom script: super admin only, https URL only (no inline code), host must also be listed in the server's CSP_EXTRA_SCRIPT_SRC.</p>}
         {key === "workflows" && <p className="text-xs text-mute">Chains of tools at /workflows. "free_" limits apply to visitors and free accounts, "paid_" to paid plans. Batch files: how many files one run may take when it handles each file separately (each file counts as one job). Saved: how many workflows an account can keep (0 = can't save). Conditions: whether a workflow may end in a check with two branches.</p>}
         {key === "malware" && <p className="text-xs text-mute">Every upload is scanned with ClamAV before processing; infected files are refused and deleted. "block when unavailable": refuse uploads while the scanner is down (safer) instead of accepting them unscanned.</p>}
+        {key === "mail" && <p className="text-xs text-mute">Email automation (Account → Email automation): an account connects one mailbox and rules run a saved workflow on new emails. "free" / "paid": who may use it (it also needs saved workflows). Check minutes: how often each mailbox is read. Max message MB: larger emails aren't downloaded. Attach max MB: results up to this size are attached to the result email. Max per check: new emails looked at per mailbox per check.</p>}
         {key === "api" && <p className="text-xs text-mute">Turns the jobs API (personal API keys) on or off for everyone. Daily API limits: "api daily jobs" under limits (Free) and each plan in Plans; 0 means no API access. Webhooks (signed messages to the user's server when an API job finishes): "webhooks free" / "webhooks paid".</p>}
         {key === "privacy" && <p className="text-xs text-mute">"Legal name" (the person or company that runs the site), "postal address" and the grievance contact are public: they appear on the Privacy and Terms pages once filled in. Changing policy_version re-prompts every visitor for cookie consent.</p>}
         {msg && <Alert kind={msg.k}>{msg.t}</Alert>}
