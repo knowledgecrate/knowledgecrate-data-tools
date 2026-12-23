@@ -35,6 +35,13 @@ def _limits(db: Session, ident: Identity) -> tuple[dict, dict]:
 RUN_LIMITS = [Depends(rate_limit("jobs", 20, 3600, api=(60, 60)))]
 
 
+def member(ident: Identity = Depends(get_identity)) -> Identity:
+    """Workflows are for signed-in accounts with a verified email (free or paid); single tools stay open to everyone."""
+    if not ident.user:
+        raise HTTPException(401, "Workflows need a free account. Sign up or log in first.")
+    return require_verified(ident)
+
+
 async def _start(db: Session, ident: Identity, response: Response, raw, name: str, files: list[UploadFile],
                  saved: Workflow | None = None) -> dict:
     ent, lim = _limits(db, ident)
@@ -66,7 +73,7 @@ async def run_workflow(
     name: str = Form(""),
     workflow_id: str = Form(""),
     files: list[UploadFile] = File(...),
-    ident: Identity = Depends(get_identity),
+    ident: Identity = Depends(member),
     db: Session = Depends(get_db),
 ):
     """Run steps given in the request (the website builder, or an API client)."""
@@ -74,7 +81,7 @@ async def run_workflow(
         raw = json.loads(steps)
     except json.JSONDecodeError:
         raise HTTPException(400, "Invalid steps.") from None
-    saved = _own(db, ident, workflow_id, missing_ok=True) if workflow_id and ident.user else None
+    saved = _own(db, ident, workflow_id, missing_ok=True) if workflow_id else None
     return await _start(db, ident, response, raw, name, files, saved)
 
 

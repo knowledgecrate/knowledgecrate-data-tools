@@ -6,6 +6,13 @@ import { setSeo } from "@/lib/seo";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { Alert, Input, Label } from "@/components/ui/input";
+import { safeNext } from "@/lib/next";
+
+function useNext(): string {
+  const [params] = useSearchParams();
+  return safeNext(params.get("next"));
+}
+const withNext = (path: string, next: string) => next === "/account" ? path : `${path}${path.includes("?") ? "&" : "?"}next=${encodeURIComponent(next)}`;
 
 function Shell({ title, children, sub }: { title: string; sub?: ReactNode; children: ReactNode }) {
   useEffect(() => setSeo(title, `${title} to KnowledgeCrate`, location.pathname, true), [title]);
@@ -55,11 +62,12 @@ function MfaStep({ onDone }: { onDone: () => Promise<void> }) {
 export function Login() {
   const { refreshMe, site } = useApp();
   const nav = useNavigate();
+  const next = useNext();
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [mfa, setMfa] = useState(false);
   const s = useSubmit();
-  const done = async () => { await refreshMe(); nav("/account"); };
+  const done = async () => { await refreshMe(); nav(next); };
   const submit = (e: FormEvent) => { e.preventDefault(); s.run(async () => {
     const r = await api<{ mfa_required?: boolean }>("/api/v1/auth/login", { method: "POST", json: { email, password: pw } });
     if (r?.mfa_required) { setPw(""); setMfa(true); return; }
@@ -68,7 +76,7 @@ export function Login() {
   if (mfa) return <Shell title="Two-factor check"><MfaStep onDone={done} /></Shell>;
   const magic = () => s.run(async () => { const r = await api<{ message: string }>("/api/v1/auth/magic-link", { method: "POST", json: { email } }); s.setMsg(r.message); });
   return (
-    <Shell title="Welcome back" sub={<>New here? <Link to="/register" className="text-neon-cyan hover:underline">Create a free account</Link></>}>
+    <Shell title="Welcome back" sub={<>New here? <Link to={withNext("/register", next)} className="text-neon-cyan hover:underline">Create a free account</Link></>}>
       <form onSubmit={submit} className="space-y-4">
         <div><Label htmlFor="email">Email</Label><Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
         <div><Label htmlFor="pw">Password</Label><Input id="pw" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} /></div>
@@ -83,6 +91,7 @@ export function Login() {
 
 export function Register() {
   const nav = useNavigate();
+  const next = useNext();
   const [f, setF] = useState({ email: "", password: "", display_name: "", born: "", accept: false });
   const s = useSubmit();
   const submit = (e: FormEvent) => {
@@ -90,7 +99,7 @@ export function Register() {
     s.run(async () => {
       await api("/api/v1/auth/register", { method: "POST", json: { email: f.email, password: f.password, display_name: f.display_name || null, accept_terms: f.accept, birth_date: f.born } });
       track("registration_completed");
-      nav(`/verify?email=${encodeURIComponent(f.email)}`);
+      nav(withNext(`/verify?email=${encodeURIComponent(f.email)}`, next));
     });
   };
   return (
@@ -115,12 +124,13 @@ export function Register() {
 
 export function Verify() {
   const [params] = useSearchParams();
+  const next = useNext();
   const { refreshMe } = useApp();
   const nav = useNavigate();
   const [email, setEmail] = useState(params.get("email") ?? "");
   const [code, setCode] = useState("");
   const s = useSubmit();
-  const submit = (e: FormEvent) => { e.preventDefault(); s.run(async () => { await api("/api/v1/auth/verify-email", { method: "POST", json: { email, code } }); track("email_verified"); await refreshMe(); nav("/account"); }); };
+  const submit = (e: FormEvent) => { e.preventDefault(); s.run(async () => { await api("/api/v1/auth/verify-email", { method: "POST", json: { email, code } }); track("email_verified"); await refreshMe(); nav(next); }); };
   const resend = () => s.run(async () => { const r = await api<{ message: string }>("/api/v1/auth/resend-code", { method: "POST", json: { email } }); s.setMsg(r.message); });
   return (
     <Shell title="Check your inbox" sub="We emailed you a 6-digit code. It expires in 10 minutes.">

@@ -33,6 +33,12 @@ def run(client, steps, files, name="", **extra):
     return client.post("/api/v1/workflows/run", data={"steps": json.dumps(steps), "name": name, **extra}, files=files)
 
 
+def member(client, db, email="member@example.com"):
+    """Workflows need a signed-in account with a verified email."""
+    make_user(db, email)
+    login(client, email)
+
+
 def pdfs(n, pages=2):
     return [("files", (f"doc{i}.pdf", make_pdf(pages), PDF)) for i in range(n)]
 
@@ -92,7 +98,24 @@ def test_step_checks(client, db):  # client: starts the app, which syncs the too
         wf.validate_steps(db, [{"tool": "compress-pdf", "options": {}}], 3)
 
 
+def test_workflows_need_a_verified_account(client, db):
+    from app.models import User, UserStatus
+    steps = [{"tool": "compress-pdf", "options": {}}]
+    r = run(client, steps, pdfs(1))
+    assert r.status_code == 401 and "free account" in r.json()["detail"]
+    make_user(db, "new@example.com")
+    login(client, "new@example.com")
+    u = db.execute(select(User).where(User.email == "new@example.com")).scalar_one()
+    u.status = UserStatus.PENDING
+    db.commit()
+    assert run(client, steps, pdfs(1)).status_code in (401, 403)
+    u.status = UserStatus.ACTIVE
+    db.commit()
+    assert run(client, steps, pdfs(1)).status_code == 201
+
+
 def test_pdf_chain_with_password_and_progress(client, db):
+    member(client, db)
     steps = [STAMP, NUMBERS, {"tool": "protect-pdf", "options": {"password": "s3cret-pass"}}]
     r = run(client, steps, pdfs(1, 3), name="  Send to  client ")
     j0 = r.json()["job"]
@@ -113,6 +136,7 @@ def test_pdf_chain_with_password_and_progress(client, db):
 
 
 def test_split_is_unpacked_for_the_next_step_and_failures_name_the_step(client, db):
+    member(client, db)
     j = finish(client, run(client, [{"tool": "split-pdf", "options": {"mode": "each"}}, NUMBERS], pdfs(1, 3)))
     assert j["state"] == "COMPLETED", j["error"]
     assert j["outputs"][0]["name"] == "workflow-results.zip" and "3 files" in j["note"]
@@ -126,12 +150,13 @@ def test_split_is_unpacked_for_the_next_step_and_failures_name_the_step(client, 
 
 
 def test_combine_steps_count_once_each_steps_once_per_file(client, db):
+    member(client, db)
     # images → one PDF → numbers: first step combines, so 3 images count as 1 job
     imgs = [("files", (f"i{k}.png", make_png(), "image/png")) for k in range(3)]
     j = finish(client, run(client, [{"tool": "images-to-pdf", "options": {"page_size": "a4"}}, NUMBERS], imgs))
     assert j["state"] == "COMPLETED", j["error"]
     assert len(fitz.open(stream=download(client, j))) == 3
-    used = db.execute(select(QuotaUsage.accepted_jobs).where(QuotaUsage.subject_type == "ip")).scalar_one()
+    used = db.execute(select(QuotaUsage.accepted_jobs).where(QuotaUsage.subject_type == "user")).scalar_one()
     assert used == 1
     # free: a one-file-at-a-time chain takes one file per run
     r = run(client, [STAMP], pdfs(2))
@@ -221,6 +246,7 @@ def test_saved_workflows(client, db):
 
 
 def test_workflows_can_be_switched_off(client, db):
+    member(client, db)
     settings_store.put(db, "workflows", {"enabled": False})
     db.commit()
     r = run(client, [STAMP], pdfs(1))

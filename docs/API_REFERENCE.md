@@ -62,7 +62,7 @@ Quota: a run counts **one job per file** when its first step is an "each" tool, 
 
 | Method | Path | Notes |
 |---|---|---|
-| POST | /workflows/run | Multipart: `steps` (JSON), `name`, optional `workflow_id` (own saved workflow: records `last_run_at`), `files`. 201 `{job, retrieval_token}`; then the usual `/jobs/{id}` endpoints. The job's `options` show only `{steps[{tool, tool_name}]}`; `progress` ("Step 2 of 3: …") while processing. Passwords are scrubbed from the job once it finishes |
+| POST | /workflows/run | Signed-in account with a verified email, or an API key (401 for visitors without an account, 403 unverified). Multipart: `steps` (JSON), `name`, optional `workflow_id` (own saved workflow: records `last_run_at`), `files`. 201 `{job, retrieval_token}`; then the usual `/jobs/{id}` endpoints. The job's `options` show only `{steps[{tool, tool_name}]}`; `progress` ("Step 2 of 3: …") while processing. Passwords are scrubbed from the job once it finishes |
 | POST | /workflows/{id}/run | Verified (session or API key). Run a saved workflow: multipart `files`, optional `passwords` (JSON `{"<step number>": "<password>"}` for password options, e.g. Protect PDF). 404 for someone else's workflow |
 | GET | /me/workflows | Verified. `{workflows[{id,name,steps,created_at,updated_at,last_run_at}], limits}` |
 | POST | /me/workflows | Verified. `{name, steps}` → 201. 403 when the plan allows no (more) saved workflows. Password options are never stored |

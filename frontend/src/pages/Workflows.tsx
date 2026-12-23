@@ -23,7 +23,7 @@ const toSteps = (steps: WorkflowStep[], bySlug: Map<string, ToolInfo>): Step[] =
   steps.filter((s) => bySlug.has(s.tool)).map((s) => ({ id: nextId++, tool: s.tool, options: stepOptions(bySlug.get(s.tool)!, s.options) }));
 
 export default function Workflows() {
-  const { catalogue, me, site } = useApp();
+  const { catalogue, me, meReady, site } = useApp();
   useEffect(() => setPageSeo("/workflows"), []);
   const tools = useMemo(() => stepTools(catalogue), [catalogue]);
   const bySlug = useMemo(() => new Map(tools.map((t) => [t.slug, t])), [tools]);
@@ -143,7 +143,8 @@ export default function Workflows() {
   }
 
   const starters = STARTERS.filter((s) => s.steps.every((st) => bySlug.has(st.tool)));
-  const canSave = !!me?.verified && lim.saved > 0;
+  const member = !!me?.verified;
+  const canSave = member && lim.saved > 0;
   const last = chain[chain.length - 1];
 
   return (
@@ -152,14 +153,50 @@ export default function Workflows() {
         <h1 className="flex items-center gap-3 font-display text-4xl font-bold"><WorkflowIcon className="h-9 w-9 text-neon-cyan" />Workflows</h1>
         <p className="mt-3 max-w-3xl text-zinc-300">Chain several tools into one run: for example watermark, number the pages and add a password, then download
           the finished file once. Your files stay on KnowledgeCrate's server between steps and are deleted automatically, like with every tool.</p>
-        <p className="mt-2 text-sm text-zinc-400">
+        {member && <p className="mt-2 text-sm text-zinc-400">
           Your plan: up to {lim.max_steps} steps{lim.batch_files > 1 ? `, ${lim.batch_files} files per run` : ", one file per run (several when the first step combines them, like merge)"}.
           {" "}A run counts one job per file when its first step handles files one at a time, otherwise one job.
           {quota && <> You have {quota.remaining} of {quota.limit} jobs left today.</>}
-        </p>
+        </p>}
       </div>
 
-      {job && token ? (
+      {!member ? (
+        <>
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-semibold">What you can build</h2>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {starters.map((s) => (
+                <li key={s.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <p className="font-semibold">{s.name}</p>
+                  <p className="mt-1 text-sm text-zinc-400">{s.description}</p>
+                  <p className="mt-2 text-xs text-mute">{s.steps.map((st) => bySlug.get(st.tool)?.name).join(" → ")}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+          {meReady && (
+            <Card><CardContent className="space-y-4 pt-5">
+              {me ? (
+                <>
+                  <h2 className="font-display text-xl font-semibold">Verify your email to use workflows</h2>
+                  <p className="text-zinc-300">We sent a code to {me.email} when you signed up. Enter it to finish setting up your account, then come back here.</p>
+                  <Link to={`/verify?email=${encodeURIComponent(me.email)}&next=/workflows`}><Button>Enter my code</Button></Link>
+                </>
+              ) : (
+                <>
+                  <h2 className="font-display text-xl font-semibold">Create a free account to use workflows</h2>
+                  <p className="text-zinc-300">Workflows are for registered users. An account is free and takes a minute: you get the builder, the starting points above and a higher daily limit.
+                    The single tools still work without an account.</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Link to="/register?next=/workflows"><Button>Sign up free</Button></Link>
+                    <Link to="/login?next=/workflows"><Button variant="secondary">Log in</Button></Link>
+                  </div>
+                </>
+              )}
+            </CardContent></Card>
+          )}
+        </>
+      ) : job && token ? (
         <Card><CardContent className="pt-5">
           <JobResult job={job} token={token} trackAs="workflow" againLabel="Run again" onAgain={() => { clear(); setError(null); loadQuota(); }}
             onCancel={cancel} onDelete={deleteNow} />
@@ -302,7 +339,6 @@ export default function Workflows() {
                   </Button>
                   {canSave && <Button size="lg" variant="secondary" onClick={save} disabled={busy || !steps.length}><Save className="h-5 w-5" />{savedId ? "Save changes" : "Save"}</Button>}
                 </div>
-                {!me && <p className="text-xs text-mute"><Link to="/register" className="underline">A free account</Link> raises your daily limit.</p>}
               </CardContent>
             </Card>
           </div>
