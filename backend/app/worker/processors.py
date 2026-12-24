@@ -1290,8 +1290,307 @@ def zip_extract(ins: list[In], o: dict, work: Path) -> list[Out]:
     return outs
 
 
+# ------------------------------------------------------------------ Stamp
+STAMPS = {"approved": ("APPROVED", "green"), "paid": ("PAID", "green"), "received": ("RECEIVED", "blue"),
+          "draft": ("DRAFT", "grey"), "confidential": ("CONFIDENTIAL", "red"), "copy": ("COPY", "blue"),
+          "original": ("ORIGINAL", "blue"), "rejected": ("REJECTED", "red"), "void": ("VOID", "red"),
+          "urgent": ("URGENT", "red"), "custom": ("", "red")}
+_STAMP_SPOTS = ("top-right", "top-left", "top-center", "center", "bottom-left", "bottom-center", "bottom-right")
+
+
+def _today_ist() -> str:
+    from datetime import datetime, timedelta, timezone
+
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%d %b %Y")
+
+
+def _stamp_doc(text: str, date: str, colour: str, opacity: float):
+    """A one-page PDF with a rubber-stamp: the text in a double rounded frame, an optional date below."""
+    import html as h
+
+    import fitz
+
+    def measure(t: str, size: int):
+        tmp = fitz.open()
+        pg = tmp.new_page(width=4000, height=size * 3)
+        pg.insert_htmlbox(pg.rect, f"<p>{h.escape(t)}</p>", css=_font_css(size, colour, "text-align:left"), archive=fitz.Archive(_NOTO))
+        bb = fitz.Rect()
+        for item in pg.get_bboxlog():
+            bb |= fitz.Rect(item[1])
+        return bb & pg.rect
+
+    big = measure(text, 100)
+    if big.is_empty or big.width < 1:
+        raise ToolError("The stamp text could not be drawn.")
+    small = measure(date, 42) if date else fitz.Rect()
+    pad, gap = 34, 10
+    w = max(big.width, small.width) + 2 * pad
+    hgt = big.height + (small.height + gap if date else 0) + 2 * pad
+    doc = fitz.open()
+    page = doc.new_page(width=w, height=hgt)
+    rgb = tuple(int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    page.draw_rect(fitz.Rect(4, 4, w - 4, hgt - 4), color=rgb, width=7, radius=0.12, stroke_opacity=opacity)
+    page.draw_rect(fitz.Rect(16, 16, w - 16, hgt - 16), color=rgb, width=2.5, radius=0.1, stroke_opacity=opacity)
+    y = pad - big.y0
+    page.insert_htmlbox(fitz.Rect(0, y, w, y + big.y1 + 2), f"<p>{h.escape(text)}</p>",
+                        css=_font_css(100, colour, "text-align:center"), archive=fitz.Archive(_NOTO), opacity=opacity)
+    if date:
+        y2 = pad + big.height + gap - small.y0
+        page.insert_htmlbox(fitz.Rect(0, y2, w, y2 + small.y1 + 2), f"<p>{h.escape(date)}</p>",
+                            css=_font_css(42, colour, "text-align:center"), archive=fitz.Archive(_NOTO), opacity=opacity)
+    _subset_fonts(doc)
+    return doc
+
+
+def pdf_stamp(ins: list[In], o: dict, work: Path) -> list[Out]:
+    import fitz
+
+    f = ins[0]
+    kind = o.get("stamp") or "approved"
+    if kind not in STAMPS:
+        raise ToolError("Choose a stamp.")
+    text, auto = STAMPS[kind]
+    if kind == "custom":
+        text = " ".join(str(o.get("text") or "").split())[:40]
+        if not text:
+            raise ToolError("Type the text for your stamp.")
+    colour = _COLOURS.get(auto if (o.get("colour") or "auto") == "auto" else o.get("colour"))
+    if not colour:
+        raise ToolError("Invalid colour.")
+    when = o.get("date") or "none"
+    date = {"none": "", "today": _today_ist()}.get(when)
+    if when == "custom":
+        date = " ".join(str(o.get("date_text") or "").split())[:40]
+    if date is None:
+        raise ToolError("Invalid date option.")
+    spot = o.get("position") or "top-right"
+    frac = {"small": 0.22, "medium": 0.32, "large": 0.48}.get(o.get("size") or "medium")
+    if spot not in _STAMP_SPOTS or not frac:
+        raise ToolError("Invalid option.")
+    opacity = max(20, min(100, int(o.get("opacity") or 85))) / 100
+    deg = 10 if o.get("tilt", True) else 0  # turned a little anticlockwise, like a hand-pressed stamp
+    stamp = _stamp_doc(text, date, colour, opacity)
+    sw, sh = stamp[0].rect.width, stamp[0].rect.height
+    bw, bh = _rotated_box(sw, sh, deg)
+    doc = fitz.open(f.path)
+    if doc.needs_pass:
+        raise ToolError("This PDF is password-protected. Unlock it first.")
+    n = len(doc)
+    which = o.get("which") or "first"
+    targets = {"first": [0], "last": [n - 1], "all": list(range(n))}.get(which)
+    if which == "custom":
+        if not o.get("pages"):
+            raise ToolError("Enter the pages to stamp.")
+        targets = _pages(o["pages"], n)
+    if targets is None:
+        raise ToolError("Invalid page choice.")
+    for pno in sorted(set(targets)):
+        page = doc[pno]
+        if page.rotation:
+            page.remove_rotation()
+        W, H = page.rect.width, page.rect.height
+        s = min(frac * W / bw, 0.3 * H / bh)
+        rw, rh = bw * s, bh * s
+        m = 0.05 * min(W, H)
+        v, _, hz = spot.partition("-") if spot != "center" else ("center", "", "center")
+        cx = {"left": m + rw / 2, "right": W - m - rw / 2}.get(hz, W / 2)
+        cy = {"top": m + rh / 2, "bottom": H - m - rh / 2}.get(v, H / 2)
+        # show_pdf_page turns the content inside the rectangle; size it so the turned stamp fits
+        page.show_pdf_page(fitz.Rect(cx - rw / 2, cy - rh / 2, cx + rw / 2, cy + rh / 2), stamp, 0, rotate=deg)
+    dest = work / "stamped.pdf"
+    doc.save(dest, garbage=3, deflate=True)
+    pages = len(set(targets))
+    return Result([Out(dest, f"{stem(f.name)}-stamped.pdf", PDF_MIME)], f"Stamped {pages} page{'s' if pages != 1 else ''}.")
+
+
+# ------------------------------------------------------------------ Redact
+_EMAIL = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+_PHONE = r"(?<![\w+])\+?\(?\d[\d\s()-]{7,18}\d(?![\w])"
+_PAN = r"\b[A-Z]{5}[0-9]{4}[A-Z]\b"
+_AADHAAR = r"\b[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}\b"
+_CARD = r"\b(?:\d[ -]?){13,19}\b"
+_VERHOEFF_D = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 0, 6, 7, 8, 9, 5], [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+               [3, 4, 0, 1, 2, 8, 9, 5, 6, 7], [4, 0, 1, 2, 3, 9, 5, 6, 7, 8], [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+               [6, 5, 9, 8, 7, 1, 0, 4, 3, 2], [7, 6, 5, 9, 8, 2, 1, 0, 4, 3], [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+               [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]]
+_VERHOEFF_P = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 5, 7, 6, 2, 8, 3, 0, 9, 4], [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+               [8, 9, 1, 6, 0, 4, 3, 5, 2, 7], [9, 4, 5, 3, 1, 2, 6, 8, 7, 0], [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+               [2, 7, 9, 3, 8, 0, 6, 4, 1, 5], [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]]
+
+
+def verhoeff_ok(digits: str) -> bool:
+    c = 0
+    for i, ch in enumerate(reversed(digits)):
+        c = _VERHOEFF_D[c][_VERHOEFF_P[i % 8][int(ch)]]
+    return c == 0
+
+
+def luhn_ok(digits: str) -> bool:
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        d = int(ch) * (2 if i % 2 else 1)
+        total += d - 9 if d > 9 else d
+    return total % 10 == 0
+
+
+def _phone_like(m: str) -> bool:
+    """10-digit mobile (6-9…), 0 + 10 digits (landline with its code), or + and 10-13 digits."""
+    d = "".join(c for c in m if c.isdigit())
+    if m.lstrip().startswith("+"):
+        return 10 <= len(d) <= 13
+    return (len(d) == 10 and d[0] in "6789") or (len(d) == 11 and d[0] == "0")
+
+
+def redaction_terms(text: str, o: dict) -> set[str]:
+    """The exact strings on a page to black out: the user's words (any case) and the chosen patterns."""
+    import re
+
+    found: set[str] = set()
+    for w in (x.strip() for x in str(o.get("words") or "").replace("\n", ",").split(",")):
+        if len(w) >= 2:
+            found |= {m.group(0) for m in re.finditer(re.escape(w), text, re.I)}
+    if o.get("emails"):
+        found |= set(re.findall(_EMAIL, text))
+    if o.get("phones"):
+        found |= {m.strip() for m in re.findall(_PHONE, text) if _phone_like(m)}
+    if o.get("ids"):
+        found |= set(re.findall(_PAN, text))
+        found |= {m for m in re.findall(_AADHAAR, text) if verhoeff_ok(re.sub(r"\D", "", m))}
+        found |= {m.strip() for m in re.findall(_CARD, text) if 13 <= len(re.sub(r"\D", "", m)) <= 19 and luhn_ok(re.sub(r"\D", "", m))}
+    return {t for t in found if t.strip()}
+
+
+def _areas(raw: str, n: int) -> dict[int, list[tuple[float, float, float, float]]]:
+    """Boxes drawn on the previews: [{"page": 1, "x": .., "y": .., "w": .., "h": ..}], as fractions of the page."""
+    import json
+
+    if not raw:
+        return {}
+    try:
+        items = json.loads(raw)
+        if not isinstance(items, list) or len(items) > 500:
+            raise ValueError
+        out: dict[int, list] = {}
+        for a in items:
+            p = int(a["page"])
+            x, y, w, h = (float(a[k]) for k in ("x", "y", "w", "h"))
+            if not 1 <= p <= n or not (0 <= x <= 1 and 0 <= y <= 1 and 0 < w <= 1 and 0 < h <= 1):
+                raise ValueError
+            out.setdefault(p - 1, []).append((x, y, min(1, x + w), min(1, y + h)))
+        return out
+    except (ValueError, KeyError, TypeError):
+        raise ToolError("The boxes drawn on the pages could not be read. Draw them again.") from None
+
+
+def pdf_redact(ins: list[In], o: dict, work: Path) -> list[Out]:
+    import fitz
+
+    f = ins[0]
+    doc = fitz.open(f.path)
+    if doc.needs_pass:
+        raise ToolError("This PDF is password-protected. Unlock it first.")
+    boxes = _areas(o.get("areas") or "", len(doc))
+    wants_text = bool(str(o.get("words") or "").strip() or o.get("emails") or o.get("phones") or o.get("ids"))
+    if not boxes and not wants_text:
+        raise ToolError("Draw boxes on the pages, or enter words or choose what to find.")
+    count, pages_hit, no_text = 0, set(), []
+    for pno, page in enumerate(doc):
+        rects = []
+        if page.rotation:
+            page.remove_rotation()  # same look; boxes (drawn on what you see) and found words then share coordinates
+        W, H = page.rect.width, page.rect.height
+        for x0, y0, x1, y1 in boxes.get(pno, []):
+            rects.append(fitz.Rect(x0 * W, y0 * H, x1 * W, y1 * H))
+        if wants_text:
+            text = page.get_text()
+            if not text.strip():
+                no_text.append(pno + 1)
+            for term in redaction_terms(text, o):
+                rects += page.search_for(term)
+        for r in rects:
+            page.add_redact_annot(r, fill=(0, 0, 0))
+        if rects:
+            # removes the text, vector drawings and image pixels under each box, not just covers them
+            page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_PIXELS, graphics=fitz.PDF_REDACT_LINE_ART_REMOVE_IF_TOUCHED)
+            count += len(rects)
+            pages_hit.add(pno)
+    if not count:
+        hint = " Some pages are scans without text: run OCR PDF first, or draw boxes." if no_text else ""
+        raise ToolError("Nothing matched, so nothing was redacted." + hint)
+    doc.set_metadata({})
+    doc.del_xml_metadata()
+    for name in doc.embfile_names():
+        doc.embfile_del(name)
+    dest = work / "redacted.pdf"
+    doc.save(dest, garbage=4, deflate=True, clean=True)
+    note = f"Blacked out {count} place{'s' if count != 1 else ''} on {len(pages_hit)} page{'s' if len(pages_hit) != 1 else ''}. Document details (author, title) and attachments were removed."
+    if no_text and wants_text:
+        note += f" {len(no_text)} page{'s have' if len(no_text) != 1 else ' has'} no text (scans): words there can only be removed with boxes, or after OCR PDF."
+    return Result([Out(dest, f"{stem(f.name)}-redacted.pdf", PDF_MIME)], note)
+
+
+# ------------------------------------------------------------------ Background removal
+BG_MODEL = "/opt/models/isnet-general-use.onnx"
+
+
+def _cutout_mask(im):
+    """Foreground mask (L, image size) from the IS-Net general model (CPU, 1024 × 1024 input)."""
+    import numpy as np
+    import onnxruntime as ort
+    from PIL import Image
+
+    so = ort.SessionOptions()
+    so.intra_op_num_threads, so.inter_op_num_threads = 2, 1
+    try:
+        sess = ort.InferenceSession(BG_MODEL, so, providers=["CPUExecutionProvider"])
+    except Exception:  # noqa: BLE001
+        raise ToolError("Background removal isn't available on this server right now.") from None
+    x = np.asarray(im.convert("RGB").resize((1024, 1024), Image.BILINEAR), dtype=np.float32) / 255.0 - 0.5
+    out = sess.run(None, {sess.get_inputs()[0].name: x.transpose(2, 0, 1)[None]})[0][0][0]
+    lo, hi = float(out.min()), float(out.max())
+    m = (out - lo) / (hi - lo + 1e-8)
+    return Image.fromarray((m * 255).astype(np.uint8)).resize(im.size, Image.BILINEAR)
+
+
+def image_remove_bg(ins: list[In], o: dict, work: Path) -> list[Out]:
+    from PIL import Image
+
+    bg = o.get("background") or "transparent"
+    fill = {"transparent": None, "white": "#ffffff"}.get(bg, "")
+    if bg == "colour":
+        fill = str(o.get("colour") or "").strip()
+        if not (len(fill) == 7 and fill[0] == "#" and all(c in "0123456789abcdefABCDEF" for c in fill[1:])):
+            raise ToolError("Enter the background colour as #RRGGBB, for example #1e90ff.")
+    elif fill == "":
+        raise ToolError("Invalid background option.")
+
+    def fn(im, f, d):
+        if im.width * im.height > 40_000_000:
+            raise ToolError("Images up to 40 megapixels can have their background removed.")
+        rgba = im.convert("RGBA")
+        mask = _cutout_mask(rgba)
+        if rgba.getchannel("A").getextrema() != (255, 255):  # keep areas that were already transparent
+            from PIL import ImageChops
+
+            mask = ImageChops.multiply(mask, rgba.getchannel("A"))
+        rgba.putalpha(mask)
+        if o.get("crop"):
+            box = mask.point(lambda a: 255 if a > 24 else 0).getbbox()
+            if box:
+                rgba = rgba.crop(box)
+        if fill:
+            out = Image.new("RGBA", rgba.size, fill)
+            out.alpha_composite(rgba)
+            return _img_save(out.convert("RGB"), "png", d)
+        return _img_save(rgba, "png", d)
+
+    outs = _per_image(ins, work, fn, "-no-bg")
+    return outs
+
+
 PROCESSORS = {
-    "pdf_watermark": pdf_watermark, "pdf_page_numbers": pdf_page_numbers, "pdf_to_text": pdf_to_text,
+    "pdf_watermark": pdf_watermark, "pdf_stamp": pdf_stamp, "pdf_redact": pdf_redact, "image_remove_bg": image_remove_bg,
+    "pdf_page_numbers": pdf_page_numbers, "pdf_to_text": pdf_to_text,
     "pdf_merge": pdf_merge, "pdf_split": pdf_split, "pdf_select": pdf_select, "pdf_reorder": pdf_reorder,
     "pdf_insert": pdf_insert, "pdf_rotate": pdf_rotate, "pdf_protect": pdf_protect, "pdf_unlock": pdf_unlock,
     "pdf_compress": pdf_compress, "pdf_to_images": pdf_to_images, "images_to_pdf": images_to_pdf,

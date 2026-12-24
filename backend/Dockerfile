@@ -27,6 +27,13 @@ RUN apt-get update \
       libreoffice-core libreoffice-writer libreoffice-calc libreoffice-impress \
       fonts-dejavu-core fonts-liberation2 fonts-noto-core fonts-droid-fallback fonts-nanum \
  && rm -rf /var/lib/apt/lists/*
+COPY requirements-worker.lock ./
+RUN pip install --no-deps -r requirements-worker.lock
+# Background removal model: IS-Net "general use" (DIS, Apache-2.0), ONNX export published by the rembg project.
+# Fetched at build time with a pinned checksum; the running worker has no internet access.
+ADD --checksum=sha256:60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a \
+    https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx /opt/models/isnet-general-use.onnx
+RUN chmod 0444 /opt/models/isnet-general-use.onnx
 USER 10001:10001
 CMD ["celery", "-A", "app.worker.celery_app:celery", "worker", "-B", "--prefetch-multiplier=1", "-Q", "jobs_priority,jobs", "--loglevel=INFO", "-s", "/var/lib/knowledgecrate/storage/tmp/celerybeat-schedule"]
 

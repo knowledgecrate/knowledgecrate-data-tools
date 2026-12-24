@@ -36,7 +36,7 @@ const PAGE_FILE = { "/": "Home", "/tools": "AllTools", "/workflows": "Workflows"
   "/privacy": "Legal", "/cookies": "Legal", "/terms": "Legal", "/security": "Legal", "/privacy-request": "PrivacyRequest",
   "/login": "Auth", "/register": "Auth", "/verify": "Auth", "/auth/magic": "Auth", "/auth/reset": "Auth", "/forgot-password": "Auth",
   "/account": "Account", "/admin": "Admin", "/q": "SecureQrOpen" };
-const GROUP = Object.fromEntries([...fs.readFileSync("src/tools/client/index.tsx", "utf8").matchAll(/"([a-z0-9-]+)": (json|xml|dev|text|codes|calc)\(/g)].map((m) => [m[1], m[2]]));
+const GROUP = Object.fromEntries([...fs.readFileSync("src/tools/client/index.tsx", "utf8").matchAll(/"([a-z0-9-]+)": (json|xml|dev|text|codes|calc|draw)\(/g)].map((m) => [m[1], m[2]]));
 const toolFiles = (t) => {
   if (t.mode !== "job" && !GROUP[t.slug]) throw new Error(`${t.slug}: no group in src/tools/client/index.tsx`);
   return ["src/pages/ToolPage.tsx", t.mode === "job" ? "src/tools/JobTool.tsx" : `src/tools/client/${GROUP[t.slug]}.tsx`];

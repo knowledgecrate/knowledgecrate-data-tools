@@ -975,6 +975,467 @@
    "popular": false
   },
   {
+   "slug": "sign-pdf",
+   "category": "pdf",
+   "path": "/pdf/sign-pdf",
+   "name": "Sign PDF",
+   "short": "Draw, type or upload your signature and place it on any PDF page, with the date if you like. Works in your browser.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Choose the PDF. It opens in your browser and is not uploaded.",
+    "Draw your signature, type your name in a handwriting style, or upload a photo of it, then drag it into place and resize it from the corner.",
+    "Add the date or a line of text if needed, use \"Copy to every page\" for initials, and download the signed PDF."
+   ],
+   "faqs": [
+    {
+     "q": "Is this a digital signature?",
+     "a": "No. It puts a picture of your signature on the page, like signing a printout and scanning it. A digital certificate signature (with a DSC or Aadhaar eSign) is a different thing that this tool does not make."
+    },
+    {
+     "q": "Is my PDF uploaded?",
+     "a": "No. The PDF opens in your browser and the signed copy is made there, so neither the file nor your signature reaches our server."
+    },
+    {
+     "q": "Can I sign every page?",
+     "a": "Yes. Place your signature or initials once, then use \"Copy to every page\"."
+    },
+    {
+     "q": "Why does it say existing signatures stop being valid?",
+     "a": "A PDF that was already signed with a digital certificate is sealed. Adding anything to it, even a picture, changes the file, so PDF readers then show the earlier certificate signature as broken."
+    },
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "stamp-pdf",
+    "redact-pdf",
+    "protect-pdf"
+   ],
+   "keywords": [
+    "sign pdf online",
+    "add signature to pdf",
+    "e-sign pdf free",
+    "put signature on pdf"
+   ],
+   "input": "files",
+   "popular": true
+  },
+  {
+   "slug": "stamp-pdf",
+   "category": "pdf",
+   "path": "/pdf/stamp-pdf",
+   "name": "Stamp PDF",
+   "short": "Put a rubber stamp such as APPROVED, PAID or RECEIVED, with an optional date, on PDF pages.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "stamp",
+     "type": "select",
+     "label": "Stamp",
+     "default": "approved",
+     "choices": [
+      {
+       "value": "approved",
+       "label": "APPROVED"
+      },
+      {
+       "value": "paid",
+       "label": "PAID"
+      },
+      {
+       "value": "received",
+       "label": "RECEIVED"
+      },
+      {
+       "value": "draft",
+       "label": "DRAFT"
+      },
+      {
+       "value": "confidential",
+       "label": "CONFIDENTIAL"
+      },
+      {
+       "value": "copy",
+       "label": "COPY"
+      },
+      {
+       "value": "original",
+       "label": "ORIGINAL"
+      },
+      {
+       "value": "rejected",
+       "label": "REJECTED"
+      },
+      {
+       "value": "void",
+       "label": "VOID"
+      },
+      {
+       "value": "urgent",
+       "label": "URGENT"
+      },
+      {
+       "value": "custom",
+       "label": "Your own text"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "text",
+     "type": "text",
+     "label": "Stamp text",
+     "max": 40,
+     "required": false,
+     "help": "Up to 40 characters, any language.",
+     "show_if": {
+      "option": "stamp",
+      "value": "custom"
+     }
+    },
+    {
+     "name": "date",
+     "type": "select",
+     "label": "Date on the stamp",
+     "default": "today",
+     "choices": [
+      {
+       "value": "today",
+       "label": "Today's date"
+      },
+      {
+       "value": "custom",
+       "label": "A date I type"
+      },
+      {
+       "value": "none",
+       "label": "No date"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "date_text",
+     "type": "text",
+     "label": "Date",
+     "max": 40,
+     "required": false,
+     "help": "As you want it printed, e.g. 23 Dec 2026.",
+     "show_if": {
+      "option": "date",
+      "value": "custom"
+     }
+    },
+    {
+     "name": "colour",
+     "type": "select",
+     "label": "Colour",
+     "default": "auto",
+     "choices": [
+      {
+       "value": "auto",
+       "label": "Usual colour for this stamp"
+      },
+      {
+       "value": "red",
+       "label": "Red"
+      },
+      {
+       "value": "blue",
+       "label": "Blue"
+      },
+      {
+       "value": "green",
+       "label": "Green"
+      },
+      {
+       "value": "black",
+       "label": "Black"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "position",
+     "type": "select",
+     "label": "Position",
+     "default": "top-right",
+     "choices": [
+      {
+       "value": "top-right",
+       "label": "Top right"
+      },
+      {
+       "value": "top-left",
+       "label": "Top left"
+      },
+      {
+       "value": "top-center",
+       "label": "Top centre"
+      },
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "bottom-left",
+       "label": "Bottom left"
+      },
+      {
+       "value": "bottom-center",
+       "label": "Bottom centre"
+      },
+      {
+       "value": "bottom-right",
+       "label": "Bottom right"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "size",
+     "type": "select",
+     "label": "Size",
+     "default": "medium",
+     "choices": [
+      {
+       "value": "small",
+       "label": "Small"
+      },
+      {
+       "value": "medium",
+       "label": "Medium"
+      },
+      {
+       "value": "large",
+       "label": "Large"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "tilt",
+     "type": "bool",
+     "label": "Tilt it slightly, like a hand-pressed stamp",
+     "default": true,
+     "required": false
+    },
+    {
+     "name": "opacity",
+     "type": "int",
+     "label": "Strength (%)",
+     "default": 85,
+     "min": 20,
+     "max": 100,
+     "required": false,
+     "help": "Lower lets the page show through."
+    },
+    {
+     "name": "which",
+     "type": "select",
+     "label": "Pages",
+     "default": "first",
+     "choices": [
+      {
+       "value": "first",
+       "label": "First page"
+      },
+      {
+       "value": "last",
+       "label": "Last page"
+      },
+      {
+       "value": "all",
+       "label": "Every page"
+      },
+      {
+       "value": "custom",
+       "label": "Pages I choose"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "pages",
+     "type": "pages",
+     "label": "Pages to stamp",
+     "max": 5000,
+     "required": false,
+     "help": "Page numbers and ranges, e.g. 1-3,5,8-10. Pages start at 1.",
+     "show_if": {
+      "option": "which",
+      "value": "custom"
+     }
+    }
+   ],
+   "steps": [
+    "Add the PDF to stamp.",
+    "Pick a stamp such as PAID or RECEIVED, or type your own words, and choose today's date, a date you type or none.",
+    "Set the corner, size and pages (the first page by default), then download the stamped PDF."
+   ],
+   "faqs": [
+    {
+     "q": "How is a stamp different from a watermark?",
+     "a": "A watermark is a faint mark across the page that discourages copying. A stamp is a bold, framed mark in a corner that records a status, such as PAID or RECEIVED, usually with a date."
+    },
+    {
+     "q": "Which date is used for \"Today's date\"?",
+     "a": "The date in India (IST) when the file is processed. Choose \"A date I type\" to print any other date or wording."
+    },
+    {
+     "q": "Can I stamp many PDFs at once?",
+     "a": "Yes: make it a step in a workflow, or a mail rule that stamps every invoice that arrives by email."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "watermark-pdf",
+    "sign-pdf",
+    "page-numbers-pdf"
+   ],
+   "keywords": [
+    "approved stamp pdf",
+    "paid stamp on invoice",
+    "received stamp pdf",
+    "rubber stamp pdf"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
+   "slug": "redact-pdf",
+   "category": "pdf",
+   "path": "/pdf/redact-pdf",
+   "name": "Redact PDF",
+   "short": "Black out text and areas in a PDF for good: what's under the boxes is removed from the file, not just covered.",
+   "mode": "job",
+   "accepts": [
+    "application/pdf"
+   ],
+   "extensions": [
+    ".pdf"
+   ],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [
+    {
+     "name": "areas",
+     "type": "text",
+     "label": "Boxes drawn on the pages",
+     "max": 20000,
+     "required": false,
+     "hidden": true
+    },
+    {
+     "name": "words",
+     "type": "text",
+     "label": "Words or phrases to black out",
+     "max": 500,
+     "required": false,
+     "help": "Separate them with commas. Upper and lower case are treated alike."
+    },
+    {
+     "name": "emails",
+     "type": "bool",
+     "label": "Email addresses",
+     "default": false,
+     "required": false
+    },
+    {
+     "name": "phones",
+     "type": "bool",
+     "label": "Phone numbers",
+     "default": false,
+     "required": false
+    },
+    {
+     "name": "ids",
+     "type": "bool",
+     "label": "PAN, Aadhaar and card numbers",
+     "default": false,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add a PDF and wait for its pages to appear.",
+    "Drag over anything to black it out, or type words and tick email addresses, phone numbers or PAN, Aadhaar and card numbers to find them on every page.",
+    "Download the redacted copy and check it: what was under the boxes is gone from the file for good."
+   ],
+   "faqs": [
+    {
+     "q": "Is the text really gone?",
+     "a": "Yes. Text, drawings and image pixels under each box are removed from the file before it is saved, so they can't be copied, searched or uncovered by moving the box. The document's details (author, title) and any attached files are removed too."
+    },
+    {
+     "q": "Why wasn't a word found on a scanned page?",
+     "a": "A scan is a picture with no text in it. Draw a box over the word, or run OCR PDF first so the words can be found."
+    },
+    {
+     "q": "How are Aadhaar and card numbers recognised?",
+     "a": "By their format and their check digit, so random 12- or 16-digit numbers are left alone. PAN numbers are matched by their pattern (five letters, four digits, one letter). Always check the result before you share it."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "protect-pdf",
+    "stamp-pdf",
+    "ocr-pdf"
+   ],
+   "keywords": [
+    "redact pdf",
+    "black out text in pdf",
+    "remove sensitive information pdf",
+    "hide aadhaar number pdf"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "application/pdf"
+    ],
+    "takes": [
+     "application/pdf"
+    ],
+    "extensions": [
+     ".pdf"
+    ]
+   },
+   "popular": false
+  },
+  {
    "slug": "page-numbers-pdf",
    "category": "pdf",
    "path": "/pdf/page-numbers-pdf",
@@ -2663,6 +3124,200 @@
      ".webp"
     ]
    },
+   "popular": false
+  },
+  {
+   "slug": "remove-background",
+   "category": "image",
+   "path": "/image/remove-background",
+   "name": "Remove image background",
+   "short": "Cut out the main subject of a photo and get it on a transparent, white or coloured background.",
+   "mode": "job",
+   "accepts": [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "image/bmp",
+    "image/tiff",
+    "image/heic",
+    "image/avif",
+    "image/x-icon"
+   ],
+   "extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".heic",
+    ".heif",
+    ".avif",
+    ".ico"
+   ],
+   "min_files": 1,
+   "max_files": 10,
+   "options": [
+    {
+     "name": "background",
+     "type": "select",
+     "label": "New background",
+     "default": "transparent",
+     "choices": [
+      {
+       "value": "transparent",
+       "label": "Transparent (PNG)"
+      },
+      {
+       "value": "white",
+       "label": "White"
+      },
+      {
+       "value": "colour",
+       "label": "A colour I choose"
+      }
+     ],
+     "required": false
+    },
+    {
+     "name": "colour",
+     "type": "text",
+     "label": "Colour",
+     "default": "#1e90ff",
+     "max": 7,
+     "required": false,
+     "help": "As #RRGGBB, for example #1e90ff.",
+     "show_if": {
+      "option": "background",
+      "value": "colour"
+     }
+    },
+    {
+     "name": "crop",
+     "type": "bool",
+     "label": "Crop to the subject",
+     "default": false,
+     "required": false
+    }
+   ],
+   "steps": [
+    "Add up to 10 photos with a clear subject, such as a person or a product.",
+    "Keep the background transparent, or make it white or a colour you choose. Turn on \"Crop to the subject\" to trim the empty edges.",
+    "Download the PNG. Several photos come back as one ZIP."
+   ],
+   "faqs": [
+    {
+     "q": "How does it work?",
+     "a": "An AI model trained to find the main subject runs on our own server, in the same isolated worker as the other tools. Your photo isn't sent to any other service and is deleted with the job."
+    },
+    {
+     "q": "What works best?",
+     "a": "A clear subject, such as a person, product or animal, that stands out from the background. Fine hair and see-through objects may keep a thin edge."
+    },
+    {
+     "q": "Which format do I get?",
+     "a": "PNG, which keeps the transparency. With a white or coloured background it's still PNG, ready to use."
+    },
+    {
+     "q": "What happens to my files?",
+     "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
+    }
+   ],
+   "related": [
+    "crop-image",
+    "resize-image",
+    "add-text-to-image"
+   ],
+   "keywords": [
+    "remove background",
+    "background remover",
+    "transparent background",
+    "passport photo white background"
+   ],
+   "input": "files",
+   "workflow": {
+    "each": true,
+    "makes": [
+     "image/png"
+    ],
+    "takes": [
+     "image/jpeg",
+     "image/png",
+     "image/webp",
+     "image/gif",
+     "image/bmp",
+     "image/tiff",
+     "image/heic",
+     "image/avif",
+     "image/x-icon"
+    ],
+    "extensions": [
+     ".jpg",
+     ".jpeg",
+     ".png",
+     ".webp",
+     ".gif",
+     ".bmp",
+     ".tif",
+     ".tiff",
+     ".heic",
+     ".heif",
+     ".avif",
+     ".ico"
+    ]
+   },
+   "popular": true
+  },
+  {
+   "slug": "add-text-to-image",
+   "category": "image",
+   "path": "/image/add-text-to-image",
+   "name": "Add text to image",
+   "short": "Put text, a stamp such as APPROVED or a logo on a photo; move, turn and fade each one. Works in your browser.",
+   "mode": "client",
+   "accepts": [],
+   "extensions": [],
+   "min_files": 1,
+   "max_files": 1,
+   "options": [],
+   "steps": [
+    "Choose a photo or picture. It stays in your browser.",
+    "Add text, a stamp or a logo, then drag it into place and pick the font, colour, turn and how see-through it is.",
+    "Download it as PNG for the sharpest result or JPG for a smaller file."
+   ],
+   "faqs": [
+    {
+     "q": "Is my image uploaded?",
+     "a": "No. The image opens in your browser and the new picture is made there."
+    },
+    {
+     "q": "Does it lower the quality?",
+     "a": "No. The download has the same size in pixels as your image. Choose PNG to keep every detail, or JPG for a smaller file."
+    },
+    {
+     "q": "Can I write in Hindi or another language?",
+     "a": "Yes. Text uses the fonts on your device, so any language your device can show will work. The handwriting fonts cover English letters only."
+    },
+    {
+     "q": "Is my data uploaded?",
+     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
+    }
+   ],
+   "related": [
+    "remove-background",
+    "crop-image",
+    "resize-image"
+   ],
+   "keywords": [
+    "add text to photo",
+    "write on image",
+    "stamp on image",
+    "add logo to photo"
+   ],
+   "input": "files",
    "popular": false
   },
   {

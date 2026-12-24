@@ -20,6 +20,7 @@ describe("previews", () => {
     expect(pageEditorFor(tool("ocr-pdf"))?.mode).toBe("view");
     expect(pageEditorFor(tool("rotate-pdf"))?.mode).toBe("rotate");
     expect(pageEditorFor(tool("unlock-pdf"))).toBeUndefined();
+    expect(pageEditorFor(tool("redact-pdf"))).toBeUndefined(); // draws boxes in its own editor
     expect(pageEditorFor(tool("merge-pdf"))).toBeUndefined(); // multi-file: per-file preview button instead
     expect(pageEditorFor(tool("compress-pdf"))).toBe(pageEditorFor(tool("ocr-pdf"))); // stable object (effect dependency)
   });

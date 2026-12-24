@@ -41,6 +41,7 @@ Python deps are pinned in `backend/requirements.lock` (full tree). To upgrade, e
 docker run --rm -v "$PWD/backend/requirements.txt:/r.txt:ro" python:3.12-slim-bookworm \
   sh -c "pip install -q -r /r.txt && pip freeze" > /tmp/lock && (head -2 backend/requirements.lock; cat /tmp/lock) > backend/requirements.lock.new && mv backend/requirements.lock.new backend/requirements.lock
 ```
+The worker also installs `backend/requirements-worker.lock` (ONNX Runtime and its dependencies, `pip install --no-deps`), and downloads the background-removal model `isnet-general-use.onnx` (176 MB, Apache-2.0, from the rembg releases) at build time, checked against its SHA-256 in `backend/Dockerfile`. A model change means a new checksum there.
 Frontend deps are pinned in `package.json` + `package-lock.json`. Base images are pinned by tag (python 3.12-slim-bookworm, node 22.12, nginx-unprivileged 1.27.3, postgres 16.6, redis 7.4.1, umami 3.5.1).
 
 ## Configuration reference

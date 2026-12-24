@@ -4,6 +4,9 @@
 - **Find a tool:** search on the homepage (try "merge", "webp", "json"), use the top menu (PDF, Image, Developer and Utility tools), or browse categories.
 - **File tools:** drop files (or tap *Choose files*), reorder them with the arrows (merge, images to PDF), set options, start. You can refresh: the job keeps running and the page reconnects. Download from the green buttons. Results are deleted after the retention time shown on the page (60 minutes by default), or immediately with *Delete my files now*.
 - **Browser tools** (badge "runs in your browser"): paste or load text; results update instantly; copy or download. Nothing is uploaded.
+- **Sign PDF** (in your browser): draw, type or upload your signature, drag it onto the page and resize it from the round corner; add the date or a line of text, and copy initials to every page. It is a picture of a signature, not a digital certificate signature.
+- **Redact PDF:** drag boxes over anything on the page previews, and/or list words or tick email addresses, phone numbers or PAN, Aadhaar and card numbers. What is under each box is removed from the file, not just covered. Scanned pages have no text to find, so draw boxes there (or run OCR PDF first).
+- **Stamp PDF** puts a framed stamp such as PAID or RECEIVED with a date in a corner. **Remove background** cuts out the subject of a photo (transparent, white or a colour). **Add text to image** (in your browser) places text, stamps and logos on a photo that you can drag, turn and fade.
 - **Limits:** visitors without an account get a few file jobs a day, free accounts more, paid plans the most. The current limits are shown on the tool pages and your account page. Browser tools are unlimited.
 
 ## Workflows (free account)

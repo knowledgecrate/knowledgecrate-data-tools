@@ -13,6 +13,7 @@ const dev = group(() => import("./dev"));
 const text = group(() => import("./text"));
 const codes = group(() => import("./codes"));
 const calc = group(() => import("./calc"));
+const draw = group(() => import("./draw"));
 
 // Every client/api tool in the registry must have a component here; tools without
 // one are hidden by ToolPage (never shown as an empty page).
@@ -54,4 +55,6 @@ export const CLIENT_TOOLS: Record<string, ComponentType> = {
   "unit-converter": calc("UnitConverter"),
   "cbm-calculator": calc("CbmCalculator"),
   "currency-converter": calc("CurrencyConverter"),
+  "sign-pdf": draw("SignPdf"),
+  "add-text-to-image": draw("AddTextToImage"),
 };

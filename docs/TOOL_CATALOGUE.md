@@ -2,9 +2,9 @@
 
 Generated from `backend/app/tools/registry.py` (via `frontend/src/catalogue.json`). Every tool listed here is implemented and covered by tests. Admins can hide, feature or reorder tools but cannot add unimplemented ones.
 
-**80 tools** in 9 categories.
+**85 tools** in 9 categories.
 
-## PDF tools (22)
+## PDF tools (25)
 
 | Tool | URL | Runs | Formats | Files |
 |---|---|---|---|---|
@@ -18,6 +18,9 @@ Generated from `backend/app/tools/registry.py` (via `frontend/src/catalogue.json
 | Rotate PDF | `/pdf/rotate-pdf` | Server job (worker) | .pdf | 1–1 |
 | Resize PDF pages | `/pdf/resize-pdf` | Server job (worker) | .pdf | 1–1 |
 | Add watermark to PDF | `/pdf/watermark-pdf` | Server job (worker) | .pdf .jpg .jpeg .png .webp .gif .bmp .tif .tiff .heic .heif .avif .ico .svg | 1–2 |
+| Sign PDF | `/pdf/sign-pdf` | Browser (no upload) | .pdf (picture of a signature, not a certificate signature) | 1 |
+| Stamp PDF | `/pdf/stamp-pdf` | Server job (worker) | .pdf | 1–1 |
+| Redact PDF | `/pdf/redact-pdf` | Server job (worker) | .pdf (boxes drawn on the page previews, words, emails, phones, PAN/Aadhaar/card numbers) | 1–1 |
 | Add page numbers to PDF | `/pdf/page-numbers-pdf` | Server job (worker) | .pdf | 1–1 |
 | PDF to text | `/pdf/pdf-to-text` | Server job (worker) | .pdf | 1–1 |
 | Protect PDF | `/pdf/protect-pdf` | Server job (worker) | .pdf | 1–1 |
@@ -31,7 +34,7 @@ Generated from `backend/app/tools/registry.py` (via `frontend/src/catalogue.json
 | PDF to Excel | `/pdf/pdf-to-excel` | Server job (worker) | .pdf | 1–1 |
 | PDF to PowerPoint | `/pdf/pdf-to-powerpoint` | Server job (worker) | .pdf | 1–1 |
 
-## Image tools (12)
+## Image tools (14)
 
 | Tool | URL | Runs | Formats | Files |
 |---|---|---|---|---|
@@ -43,6 +46,8 @@ Generated from `backend/app/tools/registry.py` (via `frontend/src/catalogue.json
 | JPG to PNG | `/image/jpg-to-png` | Server job (worker) | .jpg .jpeg | 1–20 |
 | PNG to JPG | `/image/png-to-jpg` | Server job (worker) | .png | 1–20 |
 | WebP converter | `/image/webp-converter` | Server job (worker) | .jpg .jpeg .png .webp | 1–20 |
+| Remove background | `/image/remove-background` | Server job (worker, IS-Net model on the CPU) | .jpg .jpeg .png .webp .gif .bmp .tif .tiff .heic .heif .avif .ico | 1–10 |
+| Add text to image | `/image/add-text-to-image` | Browser (no upload) | .jpg .png .webp .gif .bmp | 1 |
 | Image dimensions | `/image/image-dimensions` | Browser (no upload) | text / local files | — |
 | ICO file generator | `/image/ico-generator` | Server job (worker) | .jpg .jpeg .png .webp .gif .bmp .tif .tiff .heic .heif .avif .ico .svg | 1–1 |
 | Favicon generator | `/image/favicon-generator` | Server job (worker) | .jpg .jpeg .png .webp .gif .bmp .tif .tiff .heic .heif .avif .ico .svg | 1–1 |

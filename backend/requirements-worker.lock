@@ -1,0 +1,10 @@
+# Worker-only packages (background removal): not installed in the API image.
+# Pinned together with requirements.lock; check both when upgrading (docs/DEPLOYMENT.md#dependencies).
+onnxruntime==1.20.1
+numpy==2.5.5
+coloredlogs==15.0.1
+flatbuffers==26.12.11
+humanfriendly==10.1
+mpmath==1.3.0
+protobuf==7.37.1
+sympy==1.14.0

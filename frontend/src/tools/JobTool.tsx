@@ -9,6 +9,7 @@ import { useApp } from "@/lib/app-context";
 import { Dropzone } from "@/components/Dropzone";
 import { PageEditor, type PageMode } from "@/components/PageEditor";
 import { ImageEditor, type ImageMode } from "@/components/ImageEditor";
+import { RedactEditor } from "@/components/RedactEditor";
 import { JobResult, TERMINAL } from "@/components/JobResult";
 import { Button } from "@/components/ui/button";
 import { Alert, Input, Label, Select, Switch } from "@/components/ui/input";
@@ -24,12 +25,14 @@ const PAGE_EDITORS: Record<string, { mode: PageMode; hides?: string[] }> = {
   "split-pdf": { mode: "view" },
   "insert-pages": { mode: "view" },
 };
+// Tools with their own PDF editor instead of the page grid.
+const OWN_EDITOR = new Set(["redact-pdf"]);
 // Every other single-PDF tool shows its pages to look at (not unlock: an encrypted PDF can't be previewed).
 const VIEW_ONLY: { mode: PageMode } = { mode: "view" };
 export const pageEditorFor = (t: Pick<ToolInfo, "slug" | "max_files" | "extensions">) =>
-  PAGE_EDITORS[t.slug] ?? (t.max_files === 1 && t.extensions.includes(".pdf") && t.slug !== "unlock-pdf" ? VIEW_ONLY : undefined);
+  PAGE_EDITORS[t.slug] ?? (t.max_files === 1 && t.extensions.includes(".pdf") && t.slug !== "unlock-pdf" && !OWN_EDITOR.has(t.slug) ? VIEW_ONLY : undefined);
 const IMAGE_EDITORS: Record<string, ImageMode> = { "crop-image": "crop", "rotate-image": "rotate", "resize-image": "resize" };
-const EDITOR_FIELDS = ["pages", "order", "rotations", "left", "top", "width", "height"];
+const EDITOR_FIELDS = ["pages", "order", "rotations", "left", "top", "width", "height", "areas"];
 
 /** show_if value "x": shown when the other option is x; "!x": when it is anything else. */
 export function showIfMatches(o: Pick<Option, "show_if">, opts: Record<string, unknown>) {
@@ -57,6 +60,7 @@ export function JobTool({ tool }: { tool: ToolInfo }) {
   const { job, token, started, clear, cancel, deleteNow } = useJob(KEY(tool.slug), tool.slug, setError);
   const pageEditor = pageEditorFor(tool);
   const imageMode = IMAGE_EDITORS[tool.slug];
+  const redact = tool.slug === "redact-pdf";
   const [previewOk, setPreviewOk] = useState<boolean | null>(null);
   const first = files[0];
   const urlMode = tool.input === "url";
@@ -65,10 +69,10 @@ export function JobTool({ tool }: { tool: ToolInfo }) {
   // A different first file means different pages: clear what the previous previews selected.
   useEffect(() => {
     setPreviewOk(null);
-    if (!pageEditor && imageMode !== "crop") return;
+    if (!pageEditor && imageMode !== "crop" && !redact) return;
     const init = initialOptions(tool.options);
     setOpts((o) => ({ ...o, ...Object.fromEntries(EDITOR_FIELDS.filter((k) => k in init).map((k) => [k, init[k]])) }));
-  }, [first, pageEditor, imageMode, tool.options]);
+  }, [first, pageEditor, imageMode, redact, tool.options]);
 
   const hidden = new Set([
     ...tool.options.filter((o) => o.hidden).map((o) => o.name),
@@ -152,6 +156,9 @@ export function JobTool({ tool }: { tool: ToolInfo }) {
       )}
       {first && pageEditor && first.name.toLowerCase().endsWith(".pdf") && (
         <PageEditor file={first} mode={pageEditor.mode} opts={opts} setOpts={setOpts} disabled={!!busy} onReady={setPreviewOk} />
+      )}
+      {first && redact && first.name.toLowerCase().endsWith(".pdf") && (
+        <RedactEditor file={first} opts={opts} setOpts={setOpts} disabled={!!busy} onReady={setPreviewOk} />
       )}
       {first && imageMode && <ImageEditor files={files} mode={imageMode} opts={opts} setOpts={setOpts} disabled={!!busy} />}
       {visibleOptions.length > 0 && (
