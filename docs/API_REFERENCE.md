@@ -115,7 +115,7 @@ A paid account connects **one mailbox** and adds **rules**; each rule runs one o
 ## Plans
 | Method | Path | Notes |
 |---|---|---|
-| GET | /plans | Public plan list `{free, plans, instructions, online_payment:false}`; 404 while the pricing page is off |
+| GET | /plans | Public plan list `{free, plans, instructions, online_payment:false, tax:{gst, rate, inclusive}}`; 404 while the pricing page is off |
 | GET | /me/plan | Signed in: `{entitlements, remaining_today, grants, requests, pricing_page_enabled}` |
 | POST | /plans/requests | Verified user: `{plan, period: month\|year, message?}`; one open request per user (409); 5/day; 404 while pricing is off |
 | POST | /plans/requests/{id}/cancel | Own open request |

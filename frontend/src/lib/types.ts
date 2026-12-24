@@ -90,7 +90,7 @@ export type SiteConfig = {
 
 export type PlanLimits = { daily_jobs: number; max_upload_mb: number; max_files_per_job: number; retention_minutes: number; ocr_max_pages: number; priority: boolean; api_daily_jobs: number };
 export type PlanInfo = { slug: string; name: string; description: string; price_month_paise: number | null; price_year_paise: number | null; limits: PlanLimits; features: string[]; active: boolean; sort_order: number };
-export type PublicPlans = { free: PlanLimits & { anon_daily_jobs: number }; plans: PlanInfo[]; instructions: string; online_payment: boolean };
+export type PublicPlans = { free: PlanLimits & { anon_daily_jobs: number }; plans: PlanInfo[]; instructions: string; online_payment: boolean; tax?: import("@/lib/gst").PublicTax };
 export type Entitlements = PlanLimits & { plan: string; plan_name: string; plan_ends_at: string | null };
 export type PlanGrantT = { id: string; plan: string; plan_name: string; starts_at: string; ends_at: string; period: string; source: string; state: "active" | "scheduled" | "expired" | "revoked"; amount_paise: number | null; reference: string | null; created_at: string; revoked_at: string | null; revoke_reason: string | null; email?: string };
 export type PlanRequestT = { id: string; plan: string; plan_name: string; period: "month" | "year"; message: string | null; status: "open" | "granted" | "declined" | "cancelled"; created_at: string; resolved_at: string | null; email?: string };

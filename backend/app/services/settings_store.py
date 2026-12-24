@@ -119,6 +119,10 @@ def defaults() -> dict[str, dict]:
         "fx_rates": {"date": "", "rates": {}, "fetched_at": ""},
         # Paid plans. Off until the owner turns the pricing page on; there is no online checkout yet:
         # signed-in users request a plan and an admin grants a prepaid pass after payment.
+        # GST for paid plans (Admin → Plans → GST; services/gst.py). Off = prices shown and charged as they are.
+        # prices_include_gst False = GST is added on top of the plan price.
+        "tax": {"gst_registered": False, "gstin": "", "state_code": "", "sac_code": "", "gst_rate_percent": 18,
+                "prices_include_gst": False},
         "plans": {
             "pricing_page_enabled": False,
             "request_instructions": "Online payment isn't available yet. Send a request and we'll email you payment "

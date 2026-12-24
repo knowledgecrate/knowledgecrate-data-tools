@@ -188,7 +188,7 @@ def patch_category(slug: str, body: CategoryPatch, request: Request,
 
 SETTING_PERMS = {"limits": "settings.manage", "branding": "content.manage", "registration": "settings.manage",
                  "privacy": "settings.manage", "analytics": "analytics.manage", "notifications": "email.manage",
-                 "security": "security.manage", "plans": "plans.manage",
+                 "security": "security.manage", "plans": "plans.manage", "tax": "plans.manage",
                  "api": "settings.manage", "malware": "security.manage",
                  "workflows": "settings.manage", "mail": "settings.manage"}
 
@@ -272,6 +272,13 @@ def put_setting(key: str, body: dict, request: Request, bg: BackgroundTasks,
             raise HTTPException(400, "ocr_max_pages must be between 1 and 500.")
     if key == "mail":
         _check_mail(body)
+    if key == "tax":
+        from app.services import gst
+
+        try:
+            body = gst.check(body, settings_store.get(db, "tax"))
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from None
     try:
         val = settings_store.put(db, key, body, ident.user_id)
     except ValueError as e:

@@ -207,3 +207,40 @@ def test_export_includes_plan_data_and_passes_survive_deletion(client, db):
     assert db.execute(select(PlanRequest)).scalars().all() == []
     db.execute(update(PlanGrant).values(revoked_at=plans.now()))
     db.commit()
+
+
+def test_gst_details_checks_and_pricing(client, db):
+    from app.services import gst
+
+    assert gst.gstin_problem("29ABCDE1234F1ZW") is None
+    assert "check digit" in gst.gstin_problem("29ABCDE1234F1ZX")
+    assert "state code" in gst.gstin_problem("99ABCDE1234F1ZW")
+    assert "PAN" in gst.gstin_problem("29ABCD01234F1ZW")
+    assert gst.split(9900, 18, False) == {"base": 9900, "gst": 1782, "total": 11682}
+    assert gst.split(99900, 18, False)["total"] == 117882
+    assert gst.split(9900, 18, True) == {"base": 8390, "gst": 1510, "total": 9900}
+
+    make_user(db, "ed@example.com", role="editor")
+    admin_login(client, "ed@example.com")
+    assert client.put("/api/v1/admin/settings/tax", json={"gst_registered": False}).status_code == 403
+    client.cookies.clear()
+    make_user(db, "boss@example.com", role="admin")
+    admin_login(client, "boss@example.com")
+    put = lambda body: client.put("/api/v1/admin/settings/tax", json=body)  # noqa: E731
+    assert put({"gst_registered": True}).status_code == 400  # no GSTIN yet
+    assert put({"gst_registered": True, "gstin": "29ABCDE1234F1ZX", "state_code": "29"}).status_code == 400
+    r = put({"gst_registered": True, "gstin": "29abcde1234f1zw", "state_code": "27"})
+    assert r.status_code == 400 and "Karnataka" in r.json()["detail"]
+    assert put({"sac_code": "123456"}).status_code == 400
+    assert put({"gst_rate_percent": 0}).status_code == 400
+    assert put({"surprise": 1}).status_code == 400
+    ok = put({"gst_registered": True, "gstin": " 29abcde1234f1zw ", "state_code": "29", "sac_code": "998314"})
+    assert ok.status_code == 200, ok.text
+    assert ok.json()["gstin"] == "29ABCDE1234F1ZW" and ok.json()["prices_include_gst"] is False
+    assert put({"state_code": "27"}).status_code == 400  # still has to match the stored GSTIN
+
+    pricing_on(db)
+    client.cookies.clear()
+    pub = client.get("/api/v1/plans").json()
+    assert pub["tax"] == {"gst": True, "rate": 18, "inclusive": False}
+    assert "29ABCDE1234F1ZW" not in json.dumps(pub) and "998314" not in json.dumps(pub)

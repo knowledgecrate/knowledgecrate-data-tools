@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 import { useApp } from "@/lib/app-context";
 import { setPageSeo } from "@/lib/seo";
 import { LIMIT_ROWS, monthsFree, rupees } from "@/lib/plans";
+import { amountDue, type PublicTax } from "@/lib/gst";
 import type { MyPlan, PlanInfo, PublicPlans } from "@/lib/types";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -60,7 +61,7 @@ export default function Pricing() {
             {!me && <Link to="/register" className={buttonVariants({ variant: "secondary" })}>Create a free account</Link>}
           </CardContent>
         </Card>
-        {data.plans.map((p) => <PlanCard key={p.slug} plan={p} period={period} mine={mine} onChange={loadMine} />)}
+        {data.plans.map((p) => <PlanCard key={p.slug} plan={p} period={period} tax={data.tax} mine={mine} onChange={loadMine} />)}
       </div>
 
       {data.instructions && (
@@ -83,7 +84,7 @@ function Limits({ values }: { values: Record<string, number | boolean> }) {
   );
 }
 
-function PlanCard({ plan, period, mine, onChange }: { plan: PlanInfo; period: Period; mine: MyPlan | null; onChange: () => void }) {
+function PlanCard({ plan, period, tax, mine, onChange }: { plan: PlanInfo; period: Period; tax?: PublicTax; mine: MyPlan | null; onChange: () => void }) {
   const { me } = useApp();
   const [message, setMessage] = useState("");
   const [msg, setMsg] = useState<{ k: "success" | "error"; t: string } | null>(null);
@@ -91,6 +92,8 @@ function PlanCard({ plan, period, mine, onChange }: { plan: PlanInfo; period: Pe
   const usable: Period = (period === "year" ? plan.price_year_paise : plan.price_month_paise) != null ? period : period === "year" ? "month" : "year";
   const price = usable === "year" ? plan.price_year_paise : plan.price_month_paise;
   const free = monthsFree(plan.price_month_paise, plan.price_year_paise);
+  const due = price != null ? amountDue(price, tax) : null;
+  const gstNote = tax?.gst ? (tax.inclusive ? "incl. GST" : `${rupees(due)} incl. ${tax.rate}% GST`) : "";
   const open = mine?.requests.find((r) => r.status === "open");
   const current = mine?.entitlements.plan === plan.slug ? mine.entitlements : null;
 
@@ -110,8 +113,9 @@ function PlanCard({ plan, period, mine, onChange }: { plan: PlanInfo; period: Pe
     <Card className="relative border-neon-cyan/40 shadow-lg shadow-cyan-500/10">
       <CardHeader><CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-neon-cyan" aria-hidden="true" />{plan.name}</CardTitle></CardHeader>
       <CardContent className="space-y-4 text-sm">
-        <p><span className="font-display text-4xl font-bold">{rupees(price)}</span><span className="text-zinc-400"> / {usable === "year" ? "year" : "month"}</span>
+        <p><span className="font-display text-4xl font-bold">{rupees(price)}</span><span className="text-zinc-400">{tax?.gst && !tax.inclusive ? " + GST" : ""} / {usable === "year" ? "year" : "month"}</span>
           {usable === "year" && free > 0 && <span className="ml-2 rounded-full bg-lime-300/15 px-2 py-0.5 text-xs text-lime-200">{free} month{free === 1 ? "" : "s"} free</span>}</p>
+        {gstNote && <p className="-mt-2 text-xs text-zinc-400">{gstNote}</p>}
         {plan.description && <p className="text-zinc-400">{plan.description}</p>}
         {plan.features.length > 0 && <ul className="space-y-1">{plan.features.map((f) => <li key={f} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-lime-300" aria-hidden="true" />{f}</li>)}</ul>}
         <Limits values={plan.limits} />
@@ -133,7 +137,7 @@ function PlanCard({ plan, period, mine, onChange }: { plan: PlanInfo; period: Pe
           <div className="space-y-2">
             <Label htmlFor={`msg-${plan.slug}`}>Message (optional)</Label>
             <Textarea id={`msg-${plan.slug}`} maxLength={500} rows={2} placeholder="e.g. preferred payment method, or company details for the receipt" value={message} onChange={(e) => setMessage(e.target.value)} />
-            <Button disabled={busy} onClick={request}>{current ? "Request a renewal" : `Request ${plan.name}`} · {usable === "year" ? "1 year" : "1 month"}, {rupees(price)}</Button>
+            <Button disabled={busy} onClick={request}>{current ? "Request a renewal" : `Request ${plan.name}`} · {usable === "year" ? "1 year" : "1 month"}, {rupees(due)}{tax?.gst ? " incl. GST" : ""}</Button>
           </div>
         )}
       </CardContent>

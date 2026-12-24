@@ -4,6 +4,7 @@ import { Ban, Gift, Search, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { useLoad } from "@/lib/useLoad";
 import { LIMIT_ROWS, rupees, toPaise } from "@/lib/plans";
+import { GST_STATES, amountDue, gstSplit, gstinProblem, stateName, toPublic, type TaxSettings } from "@/lib/gst";
 import type { PlanGrantT, PlanInfo, PlanLimits, PlanRequestT } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,6 +20,7 @@ export function PlansTab() {
   const run = (p: Promise<unknown>, ok: string, after?: () => void) =>
     p.then(() => { setMsg({ k: "success", t: ok }); after?.(); }).catch((e) => setMsg({ k: "error", t: (e as Error).message }));
   const plans = useLoad<PlanInfo[]>("/api/v1/admin/plans");
+  const tax = useLoad<TaxSettings>("/api/v1/admin/settings/tax");
   const requests = useLoad<PlanRequestT[]>("/api/v1/admin/plans/requests");
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
@@ -31,6 +33,7 @@ export function PlansTab() {
       <h1 className="font-display text-2xl font-bold">Plans</h1>
       {msg && <Alert kind={msg.k}>{msg.t}</Alert>}
       <PricingSettings run={run} />
+      <GstSettings run={run} plans={plans.data} onSaved={() => tax.reload()} />
 
       <Card><CardHeader><CardTitle>Open requests</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
         <p className="text-zinc-400">Reply to the person by email with payment details (UPI or bank transfer). When the payment arrives, press <strong>Grant</strong>: their plan starts at once and they get a confirmation email.</p>
@@ -50,7 +53,7 @@ export function PlansTab() {
         ))}
       </CardContent></Card>
 
-      {plans.data && <GrantForm plans={plans.data} prefill={prefill} run={run} onDone={() => { setPrefill(null); refresh(); }} />}
+      {plans.data && <GrantForm plans={plans.data} tax={tax.data} prefill={prefill} run={run} onDone={() => { setPrefill(null); refresh(); }} />}
 
       <Card><CardHeader><CardTitle>Passes</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); setSearch(q.trim()); }}>
@@ -97,7 +100,65 @@ function PricingSettings({ run }: { run: Run }) {
   );
 }
 
-function GrantForm({ plans, prefill, run, onDone }: { plans: PlanInfo[]; prefill: { email: string; plan: string; period: string } | null; run: Run; onDone: () => void }) {
+function GstSettings({ run, plans, onSaved }: { run: Run; plans: PlanInfo[] | null | undefined; onSaved: () => void }) {
+  const { data, reload } = useLoad<TaxSettings>("/api/v1/admin/settings/tax");
+  const legal = useLoad<{ legal_name: string; postal_address: string }>("/api/v1/admin/settings/privacy");
+  const [f, setF] = useState(data);
+  useEffect(() => setF(data), [data]);
+  if (!f) return null;
+  const gstin = f.gstin.trim().toUpperCase();
+  const problem = gstin ? gstinProblem(gstin) : null;
+  const mismatch = !problem && gstin && f.state_code && gstin.slice(0, 2) !== f.state_code;
+  const sacBad = !!f.sac_code && !/^99\d{4}$/.test(f.sac_code.trim());
+  const pub = toPublic(f);
+  const save = () => run(api("/api/v1/admin/settings/tax", { method: "PUT", json: { ...f, gstin, sac_code: f.sac_code.trim() } }), "GST details saved.", () => { reload(); onSaved(); });
+  return (
+    <Card><CardHeader><CardTitle>GST</CardTitle></CardHeader><CardContent className="space-y-4 text-sm">
+      <p className="text-zinc-400">Used on the pricing page and, once receipts are built, on tax invoices. These details are not shown publicly except on invoices. Check the rate and SAC code with your CA.</p>
+      <Switch id="gst-on" label="Registered under GST" checked={f.gst_registered} onChange={(v) => setF({ ...f, gst_registered: v })} />
+      {f.gst_registered && <>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div><Label htmlFor="gst-in">GSTIN</Label>
+            <Input id="gst-in" maxLength={15} autoComplete="off" spellCheck={false} className="font-mono uppercase" placeholder="29ABCDE1234F1ZW" value={f.gstin}
+              aria-invalid={!!problem} aria-describedby="gst-in-help" onChange={(e) => setF({ ...f, gstin: e.target.value.toUpperCase().replace(/\s/g, "") })} />
+            <p id="gst-in-help" className={cn("mt-1 text-xs", problem ? "text-rose-200" : "text-mute")}>
+              {problem ?? (gstin ? `Looks right: ${stateName(gstin.slice(0, 2))}.` : "15 characters, from your GST registration certificate.")}</p></div>
+          <div><Label htmlFor="gst-state">State of registration</Label>
+            <Select id="gst-state" value={f.state_code} aria-describedby="gst-state-help" onChange={(e) => setF({ ...f, state_code: e.target.value })}>
+              <option value="">Choose a state</option>
+              {GST_STATES.map(([c, n]) => <option key={c} value={c}>{c} · {n}</option>)}</Select>
+            <p id="gst-state-help" className={cn("mt-1 text-xs", mismatch ? "text-rose-200" : "text-mute")}>
+              {mismatch ? `Your GSTIN starts with ${gstin.slice(0, 2)} (${stateName(gstin.slice(0, 2))}).` : "Decides CGST + SGST (same state) or IGST (other states) on invoices."}</p>
+            {gstin.length >= 2 && !f.state_code && stateName(gstin.slice(0, 2)) && <Button size="sm" variant="ghost" className="mt-1" onClick={() => setF({ ...f, state_code: gstin.slice(0, 2) })}>Use {stateName(gstin.slice(0, 2))}</Button>}</div>
+          <div><Label htmlFor="gst-sac">SAC code</Label>
+            <Input id="gst-sac" inputMode="numeric" maxLength={6} className="font-mono" placeholder="99xxxx" value={f.sac_code} aria-invalid={sacBad} aria-describedby="gst-sac-help"
+              onChange={(e) => setF({ ...f, sac_code: e.target.value.replace(/\D/g, "") })} />
+            <p id="gst-sac-help" className={cn("mt-1 text-xs", sacBad ? "text-rose-200" : "text-mute")}>{sacBad ? "6 digits starting with 99." : "Ask your CA. You can save without it; invoices need it."}</p></div>
+          <div><Label htmlFor="gst-rate">GST rate (%)</Label>
+            <Input id="gst-rate" type="number" min={1} max={40} value={f.gst_rate_percent} onChange={(e) => setF({ ...f, gst_rate_percent: Math.round(Number(e.target.value)) })} /></div>
+        </div>
+        <fieldset className="space-y-2"><legend className="mb-1 font-medium">Plan prices you enter are</legend>
+          <label className="flex items-center gap-2"><input type="radio" name="gst-mode" className="h-4 w-4" checked={!f.prices_include_gst} onChange={() => setF({ ...f, prices_include_gst: false })} />Before GST: GST is added on top</label>
+          <label className="flex items-center gap-2"><input type="radio" name="gst-mode" className="h-4 w-4" checked={f.prices_include_gst} onChange={() => setF({ ...f, prices_include_gst: true })} />Including GST</label>
+        </fieldset>
+        {!!plans?.length && <div tabIndex={0} role="group" aria-label="What customers pay" className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-sm">
+          <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Plan</th><th>Price</th><th>Taxable value</th><th>GST {f.gst_rate_percent}%</th><th>Customer pays</th></tr></thead>
+          <tbody>{plans.flatMap((p) => ([["month", p.price_month_paise], ["year", p.price_year_paise]] as const).filter(([, v]) => v != null).map(([per, v]) => {
+            const s = gstSplit(v as number, pub.rate, pub.inclusive);
+            return <tr key={p.slug + per} className="border-t border-white/5"><td className="p-2">{p.name}, 1 {per}</td><td>{rupees(v)}</td><td>{rupees(s.base)}</td><td>{rupees(s.gst)}</td><td className="font-medium">{rupees(s.total)}</td></tr>;
+          }))}</tbody></table></div>}
+        <div className="rounded-xl border border-white/10 p-3 text-zinc-300">
+          <p className="text-xs text-mute">Name and address on invoices (edit in Settings → privacy):</p>
+          {legal.err ? <p className="text-mute">You don't have access to view these.</p>
+            : <p className="whitespace-pre-line">{legal.data?.legal_name || <em className="text-amber-200">No legal name set</em>}{"\n"}{legal.data?.postal_address || <em className="text-amber-200">No postal address set</em>}</p>}
+        </div>
+      </>}
+      <Button disabled={!!problem || !!mismatch || sacBad} onClick={save}>Save</Button>
+    </CardContent></Card>
+  );
+}
+
+function GrantForm({ plans, tax, prefill, run, onDone }: { plans: PlanInfo[]; tax: TaxSettings | null | undefined; prefill: { email: string; plan: string; period: string } | null; run: Run; onDone: () => void }) {
   const blank = { email: "", plan: plans[0]?.slug ?? "", period: "year", days: "30", amount: "", reference: "", notify: true };
   const [f, setF] = useState(blank);
   const plan = plans.find((p) => p.slug === f.plan);
@@ -105,7 +166,7 @@ function GrantForm({ plans, prefill, run, onDone }: { plans: PlanInfo[]; prefill
     if (!prefill) return;
     const p = plans.find((x) => x.slug === prefill.plan);
     const price = prefill.period === "year" ? p?.price_year_paise : p?.price_month_paise;
-    setF({ ...blank, ...prefill, amount: price != null ? String(price / 100) : "" });
+    setF({ ...blank, ...prefill, amount: price != null ? String(amountDue(price, toPublic(tax)) / 100) : "" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefill]);
   const amount = toPaise(f.amount);
@@ -125,7 +186,7 @@ function GrantForm({ plans, prefill, run, onDone }: { plans: PlanInfo[]; prefill
         <div><Label htmlFor="g-period">Length</Label><Select id="g-period" value={f.period} onChange={(e) => setF({ ...f, period: e.target.value })}>
           <option value="month">1 month (30 days)</option><option value="year">1 year (365 days)</option><option value="custom">Custom number of days</option></Select></div>
         {f.period === "custom" && <div><Label htmlFor="g-days">Days</Label><Input id="g-days" type="number" min={1} max={3660} value={f.days} onChange={(e) => setF({ ...f, days: e.target.value })} /></div>}
-        <div><Label htmlFor="g-amt">Amount received (₹, optional)</Label><Input id="g-amt" inputMode="decimal" placeholder={plan ? String((f.period === "year" ? plan.price_year_paise ?? 0 : plan.price_month_paise ?? 0) / 100) : ""} value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} /></div>
+        <div><Label htmlFor="g-amt">Amount received (₹, optional)</Label><Input id="g-amt" inputMode="decimal" placeholder={plan ? String(amountDue(f.period === "year" ? plan.price_year_paise ?? 0 : plan.price_month_paise ?? 0, toPublic(tax)) / 100) : ""} value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} /></div>
         <div><Label htmlFor="g-ref">Payment reference (optional)</Label><Input id="g-ref" maxLength={200} placeholder="e.g. UPI transaction ID" value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} /></div>
       </div>
       <Switch id="g-notify" label="Email the person a confirmation" checked={f.notify} onChange={(v) => setF({ ...f, notify: v })} />

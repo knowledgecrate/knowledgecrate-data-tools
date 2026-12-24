@@ -16,7 +16,7 @@ from app.api.auth import audit, norm
 from app.db import get_db
 from app.deps import Identity, admin_ip_guard, require_permission, require_user, require_verified
 from app.models import Plan, PlanGrant, PlanRequest, User
-from app.services import plans, quota, settings_store
+from app.services import gst, plans, quota, settings_store
 from app.services.ratelimit import rate_limit
 
 router = APIRouter(prefix="/api/v1", tags=["plans"])
@@ -45,6 +45,7 @@ def public_plans(db: Session = Depends(get_db)):
         "plans": [plans.plan_view(p) for p in _offered(db)],
         "instructions": cfg.get("request_instructions") or "",
         "online_payment": False,
+        "tax": gst.public_view(settings_store.get(db, "tax")),
     }
 
 
