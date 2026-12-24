@@ -23,5 +23,5 @@
 
 ## Account
 - **Sign up:** email and password, then the 6-digit code from your email. Accounts are for people aged 18 or over. Sign in with a password or a one-time email link.
-- **Account page tabs:** *Overview* (plan, today's limits, recent jobs), *Email automation*, *API & webhooks* (API keys, and signed webhooks for jobs made with them), *Security* (two-factor, active sessions, password) and *Your data* (export, delete account).
+- **Account page tabs:** *Overview* (plan, today's limits, invoices and receipts to download, recent jobs), *Email automation*, *API & webhooks* (API keys, and signed webhooks for jobs made with them), *Security* (two-factor, active sessions, password) and *Your data* (export, delete account).
 - **Privacy:** *Cookie settings* in the footer at any time. Rights requests and grievances: *Your privacy rights*.

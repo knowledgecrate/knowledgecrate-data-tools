@@ -11,6 +11,8 @@ COPY alembic ./alembic
 COPY app ./app
 
 FROM base AS api
+# DejaVu Sans for invoice PDFs (has the rupee sign); services/invoices.py falls back to "Rs." without it.
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 USER 10001:10001
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--no-proxy-headers", "--no-server-header"]

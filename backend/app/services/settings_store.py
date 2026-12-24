@@ -122,7 +122,7 @@ def defaults() -> dict[str, dict]:
         # GST for paid plans (Admin → Plans → GST; services/gst.py). Off = prices shown and charged as they are.
         # prices_include_gst False = GST is added on top of the plan price.
         "tax": {"gst_registered": False, "gstin": "", "state_code": "", "sac_code": "", "gst_rate_percent": 18,
-                "prices_include_gst": False},
+                "prices_include_gst": False, "invoice_prefix": "KC"},  # invoice numbers: KC/26-27/0001
         "plans": {
             "pricing_page_enabled": False,
             "request_instructions": "Online payment isn't available yet. Send a request and we'll email you payment "

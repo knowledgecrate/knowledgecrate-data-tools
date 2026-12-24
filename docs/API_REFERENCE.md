@@ -116,8 +116,9 @@ A paid account connects **one mailbox** and adds **rules**; each rule runs one o
 | Method | Path | Notes |
 |---|---|---|
 | GET | /plans | Public plan list `{free, plans, instructions, online_payment:false, tax:{gst, rate, inclusive}}`; 404 while the pricing page is off |
-| GET | /me/plan | Signed in: `{entitlements, remaining_today, grants, requests, pricing_page_enabled}` |
-| POST | /plans/requests | Verified user: `{plan, period: month\|year, message?}`; one open request per user (409); 5/day; 404 while pricing is off |
+| GET | /me/plan | Signed in: `{entitlements, remaining_today, grants, requests, invoices, pricing_page_enabled}` |
+| GET | /me/invoices/{id}/pdf | Own invoice or receipt as a PDF |
+| POST | /plans/requests | Verified user: `{plan, period: month\|year, message?, bill?: {name, state, gstin, address}}` (state = GST state code, required when GST-registered); one open request per user (409); 5/day; 404 while pricing is off |
 | POST | /plans/requests/{id}/cancel | Own open request |
 
-`/admin/plans` [plans.manage]: `GET ""`, `PUT /{slug}` (name, description, prices in paise, limits, features, active) · `GET /requests?status=open|all`, `POST /requests/{id}/decline` · `GET /grants?q=email`, `POST /grants` `{email, plan, period: month|year|custom, days?, amount_paise?, reference?, notify_user}`, `POST /grants/{id}/revoke` `{reason}`. Settings key `plans` (`pricing_page_enabled`, `request_instructions`) via `/admin/settings/plans`.
+`/admin/plans` [plans.manage]: `GET ""`, `PUT /{slug}` (name, description, prices in paise, limits, features, active) · `GET /requests?status=open|all`, `POST /requests/{id}/decline` · `GET /grants?q=email`, `POST /grants` `{email, plan, period: month|year|custom, days?, amount_paise?, reference?, notify_user, invoice?, bill?}`, `POST /grants/{id}/revoke` `{reason}`, `POST /grants/{id}/invoice` `{amount_paise?, bill?}` · `GET /invoices?q=number-or-email`, `GET /invoices/{id}/pdf`, `POST /invoices/{id}/cancel` `{reason}`. Settings key `tax` (GST details, `invoice_prefix`) via `/admin/settings/tax`. Settings key `plans` (`pricing_page_enabled`, `request_instructions`) via `/admin/settings/plans`.

@@ -1,12 +1,13 @@
 // Admin → Plans: pricing page switch, plan requests, granting/revoking prepaid passes, plan editor.
 import { useEffect, useState } from "react";
-import { Ban, Gift, Search, X } from "lucide-react";
+import { Ban, Download, FileText, Gift, Search, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { useLoad } from "@/lib/useLoad";
 import { LIMIT_ROWS, rupees, toPaise } from "@/lib/plans";
 import { GST_STATES, amountDue, gstSplit, gstinProblem, stateName, toPublic, type TaxSettings } from "@/lib/gst";
-import type { PlanGrantT, PlanInfo, PlanLimits, PlanRequestT } from "@/lib/types";
-import { Button } from "@/components/ui/button";
+import type { InvoiceT, PlanGrantT, PlanInfo, PlanLimits, PlanRequestT } from "@/lib/types";
+import { BillingFields, EMPTY_BILL, billProblem, type Bill } from "@/components/BillingFields";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, Badge, Input, Label, Select, Switch, Textarea } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
@@ -25,8 +26,10 @@ export function PlansTab() {
   const [q, setQ] = useState("");
   const [search, setSearch] = useState("");
   const grants = useLoad<PlanGrantT[]>(`/api/v1/admin/plans/grants${search ? `?q=${encodeURIComponent(search)}` : ""}`);
-  const [prefill, setPrefill] = useState<{ email: string; plan: string; period: string } | null>(null);
-  const refresh = () => { requests.reload(); grants.reload(); };
+  const [prefill, setPrefill] = useState<{ email: string; plan: string; period: string; bill?: Bill } | null>(null);
+  const [issueFor, setIssueFor] = useState<PlanGrantT | null>(null);
+  const invoices = useLoad<InvoiceT[]>("/api/v1/admin/plans/invoices");
+  const refresh = () => { requests.reload(); grants.reload(); invoices.reload(); };
 
   return (
     <div className="space-y-6">
@@ -44,9 +47,10 @@ export function PlansTab() {
             <div className="min-w-0">
               <p><strong>{r.email}</strong> · {r.plan_name}, {r.period === "year" ? "1 year" : "1 month"} · <span className="text-mute">{new Date(r.created_at).toLocaleString()}</span></p>
               {r.message && <p className="mt-1 whitespace-pre-line text-zinc-400">“{r.message}”</p>}
+              {r.bill && (r.bill.name || r.bill.state || r.bill.gstin) && <p className="mt-1 text-xs text-mute">Invoice to: {[r.bill.name, r.bill.gstin && `GSTIN ${r.bill.gstin}`, stateName(r.bill.state)].filter(Boolean).join(" · ")}</p>}
             </div>
             <div className="flex gap-2">
-              <Button size="sm" onClick={() => { setPrefill({ email: r.email ?? "", plan: r.plan, period: r.period }); document.getElementById("grant-form")?.scrollIntoView({ behavior: "smooth" }); }}><Gift className="h-4 w-4" />Grant</Button>
+              <Button size="sm" onClick={() => { setPrefill({ email: r.email ?? "", plan: r.plan, period: r.period, bill: r.bill }); document.getElementById("grant-form")?.scrollIntoView({ behavior: "smooth" }); }}><Gift className="h-4 w-4" />Grant</Button>
               <Button size="sm" variant="ghost" onClick={() => window.confirm("Decline this request? The person is not emailed automatically.") && run(api(`/api/v1/admin/plans/requests/${r.id}/decline`, { method: "POST" }), "Request declined.", refresh)}>Decline</Button>
             </div>
           </div>
@@ -62,20 +66,26 @@ export function PlansTab() {
           {search && <Button variant="ghost" type="button" onClick={() => { setQ(""); setSearch(""); }}><X className="h-4 w-4" /></Button>}
         </form>
         <div tabIndex={0} role="group" aria-label="Plan grants table" className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-sm">
-          <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Account</th><th>Plan</th><th>From</th><th>Until</th><th>State</th><th>Received</th><th>Reference</th><th className="relative"><span className="sr-only">Actions</span></th></tr></thead>
+          <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Account</th><th>Plan</th><th>From</th><th>Until</th><th>State</th><th>Received</th><th>Reference</th><th>Invoice</th><th className="relative"><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{grants.data?.map((g) => (
             <tr key={g.id} className="border-t border-white/5">
               <td className="p-2">{g.email}</td><td>{g.plan_name}</td><td>{day(g.starts_at)}</td><td>{day(g.ends_at)}</td>
               <td><Badge className={STATE_CLS[g.state]}>{g.state}</Badge></td><td>{g.amount_paise != null ? rupees(g.amount_paise) : "—"}</td>
               <td className="max-w-40 truncate text-zinc-400" title={g.revoke_reason ? `Revoked: ${g.revoke_reason}` : g.reference ?? ""}>{g.reference ?? ""}</td>
+              <td>{g.invoice ? <a className="whitespace-nowrap underline" href={`/api/v1/admin/plans/invoices/${g.invoice.id}/pdf`} download>{g.invoice.number}</a>
+                : g.state !== "revoked" && g.email !== "(deleted account)" && <Button size="sm" variant="ghost" onClick={() => { setIssueFor(g); setTimeout(() => document.getElementById("issue-form")?.scrollIntoView({ behavior: "smooth" }), 50); }}>Issue<span className="sr-only"> invoice for {g.email}</span></Button>}</td>
               <td>{(g.state === "active" || g.state === "scheduled") && (
                 <Button size="sm" variant="ghost" aria-label="Revoke pass" onClick={() => {
                   const reason = window.prompt("Why revoke this pass? (e.g. refunded) The person is not emailed automatically.");
                   if (reason?.trim()) run(api(`/api/v1/admin/plans/grants/${g.id}/revoke`, { method: "POST", json: { reason } }), "Pass revoked. Their limits are back to Free now.", grants.reload);
                 }}><Ban className="h-4 w-4 text-rose-300" /></Button>)}</td>
             </tr>))}
-            {grants.data?.length === 0 && <tr><td colSpan={8} className="p-3 text-mute">No passes{search ? " match" : " yet"}.</td></tr>}</tbody></table></div>
+            {grants.data?.length === 0 && <tr><td colSpan={9} className="p-3 text-mute">No passes{search ? " match" : " yet"}.</td></tr>}</tbody></table></div>
       </CardContent></Card>
+
+      {issueFor && <IssueInvoice grant={issueFor} gst={!!tax.data?.gst_registered} run={run} onDone={() => { setIssueFor(null); refresh(); }} onCancel={() => setIssueFor(null)} />}
+
+      <InvoiceList data={invoices.data} err={invoices.err} run={run} onChange={invoices.reload} />
 
       {plans.data?.map((p) => <PlanEditor key={p.slug} plan={p} run={run} onSaved={plans.reload} />)}
     </div>
@@ -114,7 +124,7 @@ function GstSettings({ run, plans, onSaved }: { run: Run; plans: PlanInfo[] | nu
   const save = () => run(api("/api/v1/admin/settings/tax", { method: "PUT", json: { ...f, gstin, sac_code: f.sac_code.trim() } }), "GST details saved.", () => { reload(); onSaved(); });
   return (
     <Card><CardHeader><CardTitle>GST</CardTitle></CardHeader><CardContent className="space-y-4 text-sm">
-      <p className="text-zinc-400">Used on the pricing page and, once receipts are built, on tax invoices. These details are not shown publicly except on invoices. Check the rate and SAC code with your CA.</p>
+      <p className="text-zinc-400">Used on the pricing page and on invoices (issued when you grant a pass with the amount received). Not shown publicly except on invoices. Check the rate and SAC code with your CA.</p>
       <Switch id="gst-on" label="Registered under GST" checked={f.gst_registered} onChange={(v) => setF({ ...f, gst_registered: v })} />
       {f.gst_registered && <>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -134,6 +144,10 @@ function GstSettings({ run, plans, onSaved }: { run: Run; plans: PlanInfo[] | nu
             <Input id="gst-sac" inputMode="numeric" maxLength={6} className="font-mono" placeholder="99xxxx" value={f.sac_code} aria-invalid={sacBad} aria-describedby="gst-sac-help"
               onChange={(e) => setF({ ...f, sac_code: e.target.value.replace(/\D/g, "") })} />
             <p id="gst-sac-help" className={cn("mt-1 text-xs", sacBad ? "text-rose-200" : "text-mute")}>{sacBad ? "6 digits starting with 99." : "Ask your CA. You can save without it; invoices need it."}</p></div>
+          <div><Label htmlFor="gst-prefix">Invoice number prefix</Label>
+            <Input id="gst-prefix" maxLength={4} className="font-mono uppercase" value={f.invoice_prefix ?? "KC"} aria-describedby="gst-prefix-help"
+              onChange={(e) => setF({ ...f, invoice_prefix: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") })} />
+            <p id="gst-prefix-help" className="mt-1 text-xs text-mute">Numbers look like {(f.invoice_prefix || "KC")}/26-27/0001 and run on through each financial year.</p></div>
           <div><Label htmlFor="gst-rate">GST rate (%)</Label>
             <Input id="gst-rate" type="number" min={1} max={40} value={f.gst_rate_percent} onChange={(e) => setF({ ...f, gst_rate_percent: Math.round(Number(e.target.value)) })} /></div>
         </div>
@@ -158,24 +172,71 @@ function GstSettings({ run, plans, onSaved }: { run: Run; plans: PlanInfo[] | nu
   );
 }
 
-function GrantForm({ plans, tax, prefill, run, onDone }: { plans: PlanInfo[]; tax: TaxSettings | null | undefined; prefill: { email: string; plan: string; period: string } | null; run: Run; onDone: () => void }) {
-  const blank = { email: "", plan: plans[0]?.slug ?? "", period: "year", days: "30", amount: "", reference: "", notify: true };
+function IssueInvoice({ grant, gst, run, onDone, onCancel }: { grant: PlanGrantT; gst: boolean; run: Run; onDone: () => void; onCancel: () => void }) {
+  const [bill, setBill] = useState<Bill>(EMPTY_BILL);
+  const [amount, setAmount] = useState(grant.amount_paise != null ? String(grant.amount_paise / 100) : "");
+  const paise = toPaise(amount);
+  const issue = () => {
+    const problem = !paise || Number.isNaN(paise) ? "Enter the amount received, e.g. 1178.82." : billProblem(bill, gst);
+    if (problem) return run(Promise.reject(new Error(problem)), "");
+    run(api<InvoiceT>(`/api/v1/admin/plans/grants/${grant.id}/invoice`, { method: "POST", json: { amount_paise: paise, bill } }), "Invoice issued. The person can download it from their account page.", onDone);
+  };
+  return (
+    <Card id="issue-form"><CardHeader><CardTitle>Issue an invoice</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
+      <p className="text-zinc-400">For {grant.email}: {grant.plan_name}, {day(grant.starts_at)} to {day(grant.ends_at)}. It is not emailed; they can download it from their account page.</p>
+      <div className="max-w-xs"><Label htmlFor="ii-amt">Amount received (₹, including GST)</Label><Input id="ii-amt" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
+      <BillingFields id="ii-bill" value={bill} onChange={setBill} gst={gst} />
+      <div className="flex gap-2"><Button onClick={issue}><FileText className="h-4 w-4" />Issue invoice</Button><Button variant="ghost" onClick={onCancel}>Cancel</Button></div>
+    </CardContent></Card>
+  );
+}
+
+function InvoiceList({ data, err, run, onChange }: { data: InvoiceT[] | null | undefined; err: string | null | undefined; run: Run; onChange: () => void }) {
+  return (
+    <Card><CardHeader><CardTitle>Invoices</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
+      <p className="text-zinc-400">Every invoice and receipt issued, newest first. Numbers are never reused: to correct one, cancel it and issue a new one. Credit notes are not available yet.</p>
+      {err && <Alert>{err}</Alert>}
+      <div tabIndex={0} role="group" aria-label="Invoices table" className="overflow-x-auto rounded-xl border border-white/10"><table className="w-full text-sm">
+        <thead className="bg-white/5 text-left text-zinc-400"><tr><th className="p-2">Number</th><th>Date</th><th>Billed to</th><th>Total</th><th>Kind</th><th className="relative"><span className="sr-only">Actions</span></th></tr></thead>
+        <tbody>{data?.map((i) => (
+          <tr key={i.id} className="border-t border-white/5">
+            <td className="whitespace-nowrap p-2 font-mono">{i.number}{i.cancelled && <Badge className="ml-2 text-rose-200" title={i.cancel_reason ?? ""}>cancelled</Badge>}</td>
+            <td>{day(i.issued_at)}</td><td className="max-w-56 truncate">{i.buyer_name || i.email}</td><td>{rupees(i.total_paise)}</td>
+            <td className="text-zinc-400">{i.kind === "tax_invoice" ? "GST invoice" : "Receipt"}</td>
+            <td className="whitespace-nowrap">
+              <a href={`/api/v1/admin/plans/invoices/${i.id}/pdf`} download className={buttonVariants({ variant: "ghost", size: "sm" })} aria-label={`Download ${i.number}`}><Download className="h-4 w-4" /></a>
+              {!i.cancelled && <Button size="sm" variant="ghost" aria-label={`Cancel ${i.number}`} onClick={() => {
+                const reason = window.prompt(`Cancel invoice ${i.number}? It keeps its number and shows CANCELLED. Reason (e.g. refunded, wrong details):`);
+                if (reason?.trim()) run(api(`/api/v1/admin/plans/invoices/${i.id}/cancel`, { method: "POST", json: { reason } }), `Invoice ${i.number} cancelled.`, onChange);
+              }}><Ban className="h-4 w-4 text-rose-300" /></Button>}
+            </td>
+          </tr>))}
+          {data?.length === 0 && <tr><td colSpan={6} className="p-3 text-mute">No invoices yet.</td></tr>}</tbody></table></div>
+    </CardContent></Card>
+  );
+}
+
+function GrantForm({ plans, tax, prefill, run, onDone }: { plans: PlanInfo[]; tax: TaxSettings | null | undefined; prefill: { email: string; plan: string; period: string; bill?: Bill } | null; run: Run; onDone: () => void }) {
+  const blank = { email: "", plan: plans[0]?.slug ?? "", period: "year", days: "30", amount: "", reference: "", notify: true, invoice: true, bill: EMPTY_BILL };
   const [f, setF] = useState(blank);
   const plan = plans.find((p) => p.slug === f.plan);
   useEffect(() => {
     if (!prefill) return;
     const p = plans.find((x) => x.slug === prefill.plan);
     const price = prefill.period === "year" ? p?.price_year_paise : p?.price_month_paise;
-    setF({ ...blank, ...prefill, amount: price != null ? String(amountDue(price, toPublic(tax)) / 100) : "" });
+    setF({ ...blank, ...prefill, bill: prefill.bill ?? EMPTY_BILL, amount: price != null ? String(amountDue(price, toPublic(tax)) / 100) : "" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefill]);
   const amount = toPaise(f.amount);
   const submit = () => {
     if (Number.isNaN(amount)) return run(Promise.reject(new Error("Amount received must be a number of rupees, e.g. 999.")), "");
-    run(api("/api/v1/admin/plans/grants", { method: "POST", json: {
+    const invoice = f.invoice && !!amount;
+    const problem = invoice ? billProblem(f.bill, !!tax?.gst_registered) : null;
+    if (problem) return run(Promise.reject(new Error("Invoice: " + problem)), "");
+    run(api<PlanGrantT>("/api/v1/admin/plans/grants", { method: "POST", json: {
       email: f.email.trim(), plan: f.plan, period: f.period, days: f.period === "custom" ? Number(f.days) : null,
-      amount_paise: amount, reference: f.reference || null, notify_user: f.notify } }),
-      `${plan?.name ?? "Plan"} granted to ${f.email.trim()}.${f.notify ? " A confirmation email is on its way." : ""}`, () => { setF(blank); onDone(); });
+      amount_paise: amount, reference: f.reference || null, notify_user: f.notify, invoice, bill: invoice ? f.bill : null } }),
+      `${plan?.name ?? "Plan"} granted to ${f.email.trim()}.${invoice ? " Invoice issued (see Invoices below)." : ""}${f.notify ? " A confirmation email is on its way." : ""}`, () => { setF(blank); onDone(); });
   };
   return (
     <Card id="grant-form"><CardHeader><CardTitle>Grant a pass</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
@@ -189,7 +250,10 @@ function GrantForm({ plans, tax, prefill, run, onDone }: { plans: PlanInfo[]; ta
         <div><Label htmlFor="g-amt">Amount received (₹, optional)</Label><Input id="g-amt" inputMode="decimal" placeholder={plan ? String(amountDue(f.period === "year" ? plan.price_year_paise ?? 0 : plan.price_month_paise ?? 0, toPublic(tax)) / 100) : ""} value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} /></div>
         <div><Label htmlFor="g-ref">Payment reference (optional)</Label><Input id="g-ref" maxLength={200} placeholder="e.g. UPI transaction ID" value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} /></div>
       </div>
-      <Switch id="g-notify" label="Email the person a confirmation" checked={f.notify} onChange={(v) => setF({ ...f, notify: v })} />
+      <Switch id="g-invoice" label={tax?.gst_registered ? "Issue a GST invoice for the amount received" : "Issue a receipt for the amount received"} checked={f.invoice} onChange={(v) => setF({ ...f, invoice: v })} />
+      {f.invoice && (amount ? <BillingFields id="g-bill" value={f.bill} onChange={(b) => setF({ ...f, bill: b })} gst={!!tax?.gst_registered} />
+        : <p className="text-xs text-mute">Enter the amount received (including GST) to issue one.</p>)}
+      <Switch id="g-notify" label={f.invoice && amount ? "Email the person a confirmation with the invoice attached" : "Email the person a confirmation"} checked={f.notify} onChange={(v) => setF({ ...f, notify: v })} />
       <Button disabled={!f.email.trim() || !f.plan} onClick={submit}><Gift className="h-4 w-4" />Grant</Button>
     </CardContent></Card>
   );

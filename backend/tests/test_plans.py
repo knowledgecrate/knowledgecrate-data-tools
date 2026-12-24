@@ -80,7 +80,7 @@ def test_reminder_then_expiry_emails_sent_once(db, outbox):
     _age(db, g, timedelta(minutes=-1))
     assert plans.periodic(db) == [f"expired:{g.id}"] and "has ended" in outbox[-1][1]
     assert plans.periodic(db) == [] and plans.entitlements(db, u)["plan"] == "free"
-    assert not any("$" in s + b for _, s, b in outbox)
+    assert not any("$" in s + b for _, s, b, *_ in outbox)
 
 
 def test_no_reminders_when_renewed(db, outbox):

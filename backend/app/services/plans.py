@@ -108,6 +108,7 @@ def grant_view(g: PlanGrant, email: str | None = None) -> dict:
 
 def request_view(r: PlanRequest, email: str | None = None) -> dict:
     d = {"id": str(r.id), "plan": r.plan.slug, "plan_name": r.plan.name, "period": r.period, "message": r.message,
+         "bill": {"name": r.bill_name or "", "state": r.bill_state or "", "gstin": r.bill_gstin or "", "address": r.bill_address or ""},
          "status": r.status, "created_at": r.created_at.isoformat(),
          "resolved_at": r.resolved_at.isoformat() if r.resolved_at else None}
     if email is not None:
@@ -151,7 +152,17 @@ def _date(d: datetime) -> str:
 
 
 def send_activated(db: Session, user: User, g: PlanGrant) -> bool:
-    return _send(db, user, "plan_activated", plan=g.plan.name, starts_on=_date(g.starts_at), ends_on=_date(g.ends_at))
+    """Confirmation email; the invoice for the pass, if there is one, goes with it as a PDF."""
+    from app.models import Invoice
+    from app.services import email, invoices
+
+    subject, body = email.render(db, "plan_activated", plan=g.plan.name, starts_on=_date(g.starts_at), ends_on=_date(g.ends_at))
+    inv = db.execute(select(Invoice).where(Invoice.grant_id == g.id)).scalar_one_or_none()
+    if not inv:
+        return email.send(user.email, subject, body)
+    word = "invoice" if inv.kind == "tax_invoice" else "receipt"
+    body += f"\n\nYour {word} {inv.number} is attached. You can download it again from your account page."
+    return email.send(user.email, subject, body, [(invoices.file_name(inv), invoices.pdf(inv), "application/pdf")])
 
 
 def periodic(db: Session) -> list[str]:

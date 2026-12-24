@@ -12,7 +12,7 @@ export const GST_STATES: [string, string][] = [
 const STATE = new Map(GST_STATES);
 const CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-export type TaxSettings = { gst_registered: boolean; gstin: string; state_code: string; sac_code: string; gst_rate_percent: number; prices_include_gst: boolean };
+export type TaxSettings = { gst_registered: boolean; gstin: string; state_code: string; sac_code: string; gst_rate_percent: number; prices_include_gst: boolean; invoice_prefix?: string };
 /** What the public pricing endpoint says about GST. */
 export type PublicTax = { gst: boolean; rate: number; inclusive: boolean };
 

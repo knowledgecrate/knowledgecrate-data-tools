@@ -386,8 +386,8 @@ def revoke_session(session_id: uuid.UUID, ident: Identity = Depends(require_user
 @router.get("/export")
 def export_my_data(ident: Identity = Depends(require_user), db: Session = Depends(get_db)):
     """Right of access / data portability (GDPR Art. 15 & 20, DPDPA s.11)."""
-    from app.models import ApiKey, MailConnection, MailRule, MailRun, PlanGrant, PlanRequest, WebhookEndpoint, Workflow
-    from app.services import plans
+    from app.models import ApiKey, Invoice, MailConnection, MailRule, MailRun, PlanGrant, PlanRequest, WebhookEndpoint, Workflow
+    from app.services import invoices, plans
     u = ident.user
     jobs = db.execute(select(Job).where(Job.user_id == u.id)).scalars().all()
     consents = db.execute(select(ConsentRecord).where(ConsentRecord.user_id == u.id)).scalars().all()
@@ -399,6 +399,7 @@ def export_my_data(ident: Identity = Depends(require_user), db: Session = Depend
         "consents": [{"version": c.policy_version, "choices": c.choices, "at": c.created_at.isoformat()} for c in consents],
         "plan_passes": [plans.grant_view(g) for g in db.execute(select(PlanGrant).where(PlanGrant.user_id == u.id)).scalars()],
         "plan_requests": [plans.request_view(r) for r in db.execute(select(PlanRequest).where(PlanRequest.user_id == u.id)).scalars()],
+        "invoices": [invoices.view(i) | {"details": i.data} for i in db.execute(select(Invoice).where(Invoice.user_id == u.id)).scalars()],
         "api_keys": [{"name": k.name, "prefix": k.prefix, "created_at": k.created_at.isoformat(),
                       "last_used_at": k.last_used_at.isoformat() if k.last_used_at else None,
                       "revoked_at": k.revoked_at.isoformat() if k.revoked_at else None}

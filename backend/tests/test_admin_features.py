@@ -135,7 +135,7 @@ def test_disable_needs_password_and_code_and_blocks_admin(client, db, outbox):
     assert client.post("/api/v1/auth/mfa/disable", json={"password": PW, "code": "000000"}).status_code == 400
     assert client.post("/api/v1/auth/mfa/disable", json={"password": PW, "code": next_code(secret)}).status_code == 200
     assert client.get("/api/v1/admin/overview").json()["detail"]["code"] == "mfa_setup_required"
-    assert any("turned off" in s for _, s, _ in outbox)
+    assert any("turned off" in s for _, s, *_ in outbox)
 
 
 def test_super_admin_can_reset_someone_elses_mfa(client, db, outbox):

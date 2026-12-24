@@ -65,6 +65,11 @@ def check(body: dict, current: dict) -> dict:
         if sac and not (len(sac) == 6 and sac.isdigit() and sac.startswith("99")):
             raise ValueError("A SAC code for services is 6 digits starting with 99, e.g. 998314.")
         out["sac_code"] = sac
+    if "invoice_prefix" in out:
+        pre = str(out["invoice_prefix"]).strip().upper()
+        if not (1 <= len(pre) <= 4 and pre.isascii() and pre.isalnum()):
+            raise ValueError("Invoice prefix: 1 to 4 letters or digits, e.g. KC.")
+        out["invoice_prefix"] = pre
     if "gst_rate_percent" in out:
         r = out["gst_rate_percent"]
         if not isinstance(r, int) or isinstance(r, bool) or not 1 <= r <= MAX_RATE:

@@ -6,6 +6,7 @@ import { useApp } from "@/lib/app-context";
 import { setPageSeo } from "@/lib/seo";
 import { LIMIT_ROWS, monthsFree, rupees } from "@/lib/plans";
 import { amountDue, type PublicTax } from "@/lib/gst";
+import { BillingFields, EMPTY_BILL, billProblem } from "@/components/BillingFields";
 import type { MyPlan, PlanInfo, PublicPlans } from "@/lib/types";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -87,6 +88,7 @@ function Limits({ values }: { values: Record<string, number | boolean> }) {
 function PlanCard({ plan, period, tax, mine, onChange }: { plan: PlanInfo; period: Period; tax?: PublicTax; mine: MyPlan | null; onChange: () => void }) {
   const { me } = useApp();
   const [message, setMessage] = useState("");
+  const [bill, setBill] = useState(EMPTY_BILL);
   const [msg, setMsg] = useState<{ k: "success" | "error"; t: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const usable: Period = (period === "year" ? plan.price_year_paise : plan.price_month_paise) != null ? period : period === "year" ? "month" : "year";
@@ -98,9 +100,11 @@ function PlanCard({ plan, period, tax, mine, onChange }: { plan: PlanInfo; perio
   const current = mine?.entitlements.plan === plan.slug ? mine.entitlements : null;
 
   const request = async () => {
+    const problem = billProblem(bill, !!tax?.gst);
+    if (problem) { setMsg({ k: "error", t: problem }); return; }
     setBusy(true); setMsg(null);
     try {
-      await api("/api/v1/plans/requests", { method: "POST", json: { plan: plan.slug, period: usable, message: message || null } });
+      await api("/api/v1/plans/requests", { method: "POST", json: { plan: plan.slug, period: usable, message: message || null, bill } });
       setMsg({ k: "success", t: `Request sent. We'll email you payment details at ${me?.email}.` }); setMessage(""); onChange();
     } catch (e) { setMsg({ k: "error", t: (e as Error).message }); } finally { setBusy(false); }
   };
@@ -135,8 +139,9 @@ function PlanCard({ plan, period, tax, mine, onChange }: { plan: PlanInfo; perio
           </div>
         ) : (
           <div className="space-y-2">
+            <BillingFields id={`bill-${plan.slug}`} value={bill} onChange={setBill} gst={!!tax?.gst} />
             <Label htmlFor={`msg-${plan.slug}`}>Message (optional)</Label>
-            <Textarea id={`msg-${plan.slug}`} maxLength={500} rows={2} placeholder="e.g. preferred payment method, or company details for the receipt" value={message} onChange={(e) => setMessage(e.target.value)} />
+            <Textarea id={`msg-${plan.slug}`} maxLength={500} rows={2} placeholder="e.g. preferred payment method (UPI or bank transfer)" value={message} onChange={(e) => setMessage(e.target.value)} />
             <Button disabled={busy} onClick={request}>{current ? "Request a renewal" : `Request ${plan.name}`} · {usable === "year" ? "1 year" : "1 month"}, {rupees(due)}{tax?.gst ? " incl. GST" : ""}</Button>
           </div>
         )}

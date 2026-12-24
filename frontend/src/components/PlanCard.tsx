@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles } from "lucide-react";
+import { Download, Sparkles } from "lucide-react";
 import { api } from "@/lib/api";
-import { LIMIT_ROWS } from "@/lib/plans";
+import { LIMIT_ROWS, rupees } from "@/lib/plans";
 import type { MyPlan } from "@/lib/types";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,8 +38,17 @@ export function PlanCard() {
           </div>
         )}
         {data.pricing_page_enabled && !open && <Link to="/pricing" className={buttonVariants({ variant: paid ? "secondary" : "default", size: "sm" })}>{paid ? "Renew or compare plans" : "See Pro"}</Link>}
+        {!!data.invoices?.length && (
+          <div><h3 className="mb-1 font-medium">Invoices and receipts</h3>
+            <ul className="space-y-1">{data.invoices.map((i) => (
+              <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-1">
+                <span>{i.number} · {day(i.issued_at)} · {rupees(i.total_paise)}{i.cancelled && <Badge className="ml-2 text-rose-200">cancelled</Badge>}</span>
+                <a href={`/api/v1/me/invoices/${i.id}/pdf`} download className={buttonVariants({ variant: "ghost", size: "sm" })}><Download className="h-4 w-4" aria-hidden="true" />Download PDF<span className="sr-only"> of {i.number}</span></a>
+              </li>))}</ul>
+          </div>
+        )}
         {data.grants.length > 0 && (
-          <details><summary className="cursor-pointer text-zinc-400">Plan history</summary>
+          <details><summary className="cursor-pointer py-1.5 text-zinc-400">Plan history</summary>
             <ul className="mt-2 space-y-1">{data.grants.map((g) => (
               <li key={g.id} className="flex flex-wrap justify-between gap-2"><span>{g.plan_name}: {day(g.starts_at)} – {day(g.ends_at)}</span><span className="text-mute">{g.state}</span></li>
             ))}</ul>

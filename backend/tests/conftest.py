@@ -46,7 +46,7 @@ def clean(database):
                        "data_requests, app_settings, faqs, announcements, content_pages, tools, tool_categories, ip_rules, "
                        "email_templates, seo_metadata CASCADE"))
         c.execute(text("DELETE FROM admin_roles WHERE NOT is_builtin"))
-        c.execute(text("TRUNCATE plan_grants, plan_requests"))
+        c.execute(text("TRUNCATE invoices, invoice_counters, plan_grants, plan_requests"))
     with get_sessionmaker()() as s:  # undo plan edits made by earlier tests
         from app.models import Plan
         from app.services.plans import PRO_DEFAULT
@@ -88,10 +88,10 @@ def client():
 
 @pytest.fixture
 def outbox(monkeypatch):
-    sent: list[tuple[str, str, str]] = []
+    sent: list[tuple] = []  # (to, subject, body, attachments or None)
     from app.services import email
 
-    monkeypatch.setattr(email, "send", lambda to, s, b: sent.append((to, s, b)) or True)
+    monkeypatch.setattr(email, "send", lambda to, s, b, attachments=None: sent.append((to, s, b, attachments)) or True)
     return sent
 
 

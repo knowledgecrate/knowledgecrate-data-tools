@@ -591,12 +591,46 @@ class PlanRequest(Base):
     plan_id: Mapped[int] = mapped_column(ForeignKey("plans.id", ondelete="CASCADE"), nullable=False)
     period: Mapped[str] = mapped_column(String(10), nullable=False)  # month | year
     message: Mapped[str | None] = mapped_column(String(500))
+    # billing details for the invoice (services/invoices.py); state = GST state code, the place of supply
+    bill_name: Mapped[str | None] = mapped_column(String(200))
+    bill_state: Mapped[str | None] = mapped_column(String(2))
+    bill_gstin: Mapped[str | None] = mapped_column(String(15))
+    bill_address: Mapped[str | None] = mapped_column(String(500))
     status: Mapped[str] = mapped_column(String(12), default="open", nullable=False)  # open | granted | declined | cancelled
     created_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
     resolved_at: Mapped[datetime | None] = mapped_column(TS)
     resolved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
 
     plan: Mapped[Plan] = relationship(lazy="joined")
+
+
+class Invoice(Base):
+    """A tax invoice (GST-registered) or receipt for a paid pass. Everything printed on it is frozen in
+    `data` when it is issued, so it reads the same forever. Kept after account deletion (user_id cleared),
+    as a tax record; cancelling keeps the number."""
+
+    __tablename__ = "invoices"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    number: Mapped[str] = mapped_column(String(16), unique=True, nullable=False)
+    fy: Mapped[str] = mapped_column(String(5), nullable=False)  # financial year, e.g. 26-27
+    kind: Mapped[str] = mapped_column(String(12), nullable=False)  # tax_invoice | receipt
+    user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    grant_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("plan_grants.id", ondelete="SET NULL"), unique=True)
+    issued_at: Mapped[datetime] = mapped_column(TS, default=utcnow, nullable=False)
+    total_paise: Mapped[int] = mapped_column(Integer, nullable=False)
+    data: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    issued_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    cancelled_at: Mapped[datetime | None] = mapped_column(TS)
+    cancelled_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    cancel_reason: Mapped[str | None] = mapped_column(String(300))
+
+
+class InvoiceCounter(Base):
+    """Last invoice number used in each financial year (numbers run on without gaps)."""
+
+    __tablename__ = "invoice_counters"
+    fy: Mapped[str] = mapped_column(String(5), primary_key=True)
+    last: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 # ---------------------------------------------------------------- security & privacy

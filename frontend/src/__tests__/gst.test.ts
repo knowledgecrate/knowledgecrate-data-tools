@@ -31,3 +31,19 @@ describe("GST sums (same as the server)", () => {
     expect(amountDue(9900, t)).toBe(11682);
   });
 });
+
+import { EMPTY_BILL, billProblem } from "@/components/BillingFields";
+
+describe("billing details on requests and grants", () => {
+  it("needs a state for GST invoices, not for receipts", () => {
+    expect(billProblem(EMPTY_BILL, true)).toMatch(/state/);
+    expect(billProblem(EMPTY_BILL, false)).toBeNull();
+    expect(billProblem({ ...EMPTY_BILL, state: "29" }, true)).toBeNull();
+  });
+  it("checks a buyer GSTIN and its state", () => {
+    expect(billProblem({ ...EMPTY_BILL, gstin: "29ABCDE1234F1ZX", name: "A" }, true)).toMatch(/check digit/);
+    expect(billProblem({ ...EMPTY_BILL, gstin: "29ABCDE1234F1ZW", state: "27", name: "A" }, true)).toMatch(/Karnataka/);
+    expect(billProblem({ ...EMPTY_BILL, gstin: "29ABCDE1234F1ZW" }, true)).toMatch(/business name/);
+    expect(billProblem({ ...EMPTY_BILL, gstin: "29ABCDE1234F1ZW", name: "A" }, true)).toBeNull();
+  });
+});
