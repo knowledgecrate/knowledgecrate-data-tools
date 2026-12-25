@@ -9,10 +9,12 @@ import { Faq } from "@/components/Faq";
 import { setPageSeo } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 import guideList from "@/content/guides-list.json";
+import { keptFor } from "@/lib/plans";
 
-const DEFAULT_FAQS = [
+// Built-in questions, shown while no homepage questions are published in Admin
+const defaultFaqs = (free: number, pro: number | null | undefined) => [
   { q: "Is KnowledgeCrate free?", a: "Yes. Guests can run a couple of file jobs per day; a free account raises the daily limit. Browser-based tools (JSON, XML, text and developer tools) are unlimited." },
-  { q: "What happens to my files?", a: "Files are processed on KnowledgeCrate's own server in an isolated worker, never sent to third parties, and deleted automatically 60 minutes after processing. You can delete them sooner with one click. Their names are erased at the same time: all that stays is a record of which tool ran, the file sizes and the time." },
+  { q: "What happens to my files?", a: `Files are processed on KnowledgeCrate's own server in an isolated worker, never sent to third parties, and deleted automatically ${keptFor(free)} after processing${pro && pro !== free ? `, or ${keptFor(pro)} after processing on Pro` : ""}. You can delete them sooner with one click. Their names are erased at the same time: all that stays is a record of which tool ran, the file sizes and the time.` },
   { q: "Do you look at my documents?", a: "No. Processing is automated. We don't read, index, sell or train anything on your files, and analytics never include file names or contents." },
   { q: "Which tools work without uploading?", a: "Anything marked “runs in your browser”: JSON, XML (except XSD validation), text, Base64, URL, hashing, UUID, timestamps and image dimensions. Your data never leaves your device." },
   { q: "Can I upload medical, financial or other sensitive records?", a: "Please don't upload protected health information or other regulated data. KnowledgeCrate is a general-purpose utility, not a HIPAA business associate." },
@@ -151,7 +153,7 @@ export default function Home() {
       {/* FAQ */}
       <section className="mx-auto mt-24 max-w-3xl px-4" aria-labelledby="faq">
         <h2 id="faq" className="mb-6 text-center font-display text-3xl font-bold">FAQ</h2>
-        <Faq items={site?.faqs.length ? site.faqs : DEFAULT_FAQS} />
+        <Faq items={site?.faqs.length ? site.faqs : defaultFaqs(retention, site?.limits.pro_retention_minutes)} />
       </section>
     </div>
   );

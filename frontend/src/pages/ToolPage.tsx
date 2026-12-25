@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ChevronRight, ExternalLink, Lightbulb, Lock, ShieldCheck } from "lucide-react";
 import { useApp } from "@/lib/app-context";
 import { hindiOf, setSeo } from "@/lib/seo";
+import { keptFor } from "@/lib/plans";
 import { track } from "@/lib/analytics";
 import { CLIENT_TOOLS } from "@/tools/client";
 import { ToolCard } from "@/components/ToolCard";
@@ -57,7 +58,7 @@ export default function ToolPage({ hi = false }: { hi?: boolean }) {
   if (!tool || (tool.mode !== "job" && !Client)) return <NotFound />;
   const cat = catalogue.categories.find((c) => c.slug === tool.category);
   const related = tool.related.map((s) => catalogue.tools.find((t) => t.slug === s)).filter(Boolean);
-  const retention = site?.limits.retention_minutes ?? 60;
+  const retention = site?.limits.retention_minutes ?? 60, proRetention = site?.limits.pro_retention_minutes;
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8">
@@ -76,7 +77,7 @@ export default function ToolPage({ hi = false }: { hi?: boolean }) {
         <div className="mt-4 flex flex-wrap justify-center gap-2" lang={h ? "en" : undefined}>
           {tool.mode === "client" ? <Badge className="border-lime-300/30 text-lime-200"><Lock className="mr-1 h-3 w-3" />Runs in your browser: nothing uploaded</Badge>
             : tool.mode === "api" ? <Badge className="border-cyan-300/30 text-cyan-200"><ShieldCheck className="mr-1 h-3 w-3" />Processed in memory, not stored</Badge>
-            : <Badge className="border-cyan-300/30 text-cyan-200"><ShieldCheck className="mr-1 h-3 w-3" />Auto-deleted after {retention} min</Badge>}
+            : <Badge className="border-cyan-300/30 text-cyan-200"><ShieldCheck className="mr-1 h-3 w-3" />Auto-deleted after {retention} min{proRetention && proRetention !== retention ? ` (${keptFor(proRetention)} on Pro)` : ""}</Badge>}
           {tool.extensions.length > 0 && <Badge>{tool.extensions.join(" ").toUpperCase()}</Badge>}
         </div>
       </header>
