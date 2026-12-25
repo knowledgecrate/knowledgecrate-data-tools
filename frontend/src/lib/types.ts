@@ -33,14 +33,22 @@ export type ToolInfo = {
   related: string[];
   /** main address, when the same tool exists at two */
   canonical?: string;
+  title?: string; // search title without the site name
+  description?: string;
   keywords: string[];
   popular?: boolean;
   added_at?: string;
   sort_order?: number;
   visible?: boolean;
 };
-export type Category = { slug: string; name: string; description: string; visible?: boolean };
-export type Catalogue = { categories: Category[]; tools: ToolInfo[] };
+export type Category = { slug: string; name: string; description: string; visible?: boolean;
+  /** Search title and description, a few paragraphs on choosing a tool, and tools grouped by task (backend/app/tools/seo_text.py) */
+  title?: string; seo_description?: string; intro?: string[]; groups?: { name: string; tools: string[] }[] };
+export type Catalogue = { categories: Category[]; tools: ToolInfo[]; presets?: PresetInfo[] };
+/** A page for a specific need: a tool opened with preset settings and its own text (backend/app/tools/presets.py). */
+export type PresetInfo = { slug: string; tool: string; category: string; path: string; name: string; title: string; description: string; intro: string;
+  defaults: Record<string, unknown>; steps: string[]; advice: string[]; faqs: { q: string; a: string }[];
+  sources: { text: string; title: string; url: string }[]; checked: string; keywords: string[] };
 export type JobOut = { id: string; name: string; size: number; mime: string };
 export type Job = {
   id: string;

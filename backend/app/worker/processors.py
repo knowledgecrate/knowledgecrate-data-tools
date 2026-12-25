@@ -769,7 +769,53 @@ def image_resize(ins: list[In], o: dict, work: Path) -> list[Out]:
     return _per_image(ins, work, fn, "-resized")
 
 
+def _fit_bytes(im, pil: str, target: int) -> tuple[bytes, tuple[int, int], int | None]:
+    """Encode an image as small as needed to fit `target` bytes: the highest quality that fits first,
+    then smaller dimensions only if even quality 20 is too big. Returns (data, size, quality)."""
+    import io
+
+    from PIL import Image
+
+    def enc(img, q):
+        b = io.BytesIO()
+        if pil == "PNG":
+            img.save(b, "PNG", optimize=True)
+        else:
+            img.save(b, pil, quality=q, optimize=True)
+        return b.getvalue()
+
+    cur = im.convert("RGBA").quantize(colors=256, method=2) if pil == "PNG" else im
+    best = None
+    for _ in range(12):
+        if pil == "PNG":
+            data, q = enc(cur, None), None
+            if len(data) <= target:
+                return data, cur.size, None
+            small = data
+        else:
+            lo, hi, fit = 20, 95, None
+            while lo <= hi:  # highest quality that fits
+                mid = (lo + hi) // 2
+                data = enc(cur, mid)
+                if len(data) <= target:
+                    fit, lo = (data, mid), mid + 1
+                else:
+                    hi = mid - 1
+            if fit:
+                return fit[0], cur.size, fit[1]
+            small = enc(cur, 20)
+        best = (small, cur.size, None if pil == "PNG" else 20)
+        w, h = cur.size
+        if min(w, h) <= 40:
+            break
+        r = max(0.5, min(0.92, (target / len(small)) ** 0.5 * 0.95))
+        cur = cur.resize((max(1, round(w * r)), max(1, round(h * r))), Image.LANCZOS)
+    return best
+
+
 def image_compress(ins: list[In], o: dict, work: Path) -> list[Out]:
+    if o.get("mode") == "target":
+        return _image_compress_target(ins, o, work)
     q = int(o.get("quality") or 75)
 
     def fn(im, f, d):
@@ -781,6 +827,128 @@ def image_compress(ins: list[In], o: dict, work: Path) -> list[Out]:
         return _img_save(im, fmt, d, quality=q)
 
     return _per_image(ins, work, fn, "-compressed")
+
+
+def _image_compress_target(ins: list[In], o: dict, work: Path) -> list[Out]:
+    kb = o.get("target_kb")
+    if not isinstance(kb, int) or not 5 <= kb <= 10240:
+        raise ToolError("Enter a target size between 5 KB and 10240 KB.")
+    target = kb * 1024
+    as_jpg = o.get("as_jpg", True)
+    shrunk, missed = 0, 0
+
+    def fn(im, f, d):
+        nonlocal shrunk, missed
+        fmt = "jpeg" if as_jpg else _same_fmt(f)
+        pil, ext, mime = _FMT[fmt]
+        src = _flatten(im) if pil == "JPEG" else (im.convert("RGBA") if im.mode == "P" and pil == "WEBP" else im)
+        data, size, _q = _fit_bytes(src, pil, target)
+        if size != im.size:
+            shrunk += 1
+        if len(data) > target:
+            missed += 1
+        dest = d.with_suffix("." + ext)
+        dest.write_bytes(data)  # re-encoded: camera data such as GPS position is not kept
+        return dest, ext, mime
+
+    outs = _per_image(ins, work, fn, f"-{kb}kb")
+    n = len(ins)
+    each = "It is" if n == 1 else f"All {n} are"
+    if missed:
+        note = (f"{missed} of {n} could not get under {kb} KB even at the smallest sensible size; you get the smallest version."
+                if n > 1 else f"This picture could not get under {kb} KB even at the smallest sensible size; you get the smallest version.")
+    elif shrunk:
+        note = (f"{each} under {kb} KB. " + ("Its" if n == 1 else f"{shrunk} of them had their") +
+                " width and height reduced as well, because lowering quality alone wasn't enough. Check the form's required pixel size too.")
+    else:
+        note = f"{each} under {kb} KB at the highest quality that fits, with the original width and height."
+    return Result(outs, note)
+
+
+def _jpeg_pad(data: bytes, size: int) -> bytes:
+    """Make a JPEG at least `size` bytes with comment segments (ignored by every viewer), for forms that
+    refuse files under a minimum size. The picture itself is unchanged."""
+    out = bytearray(data[:2])  # SOI
+    need = size - len(data)
+    while need > 0:
+        n = min(65533, max(1, need - 4))
+        out += b"\xff\xfe" + (n + 2).to_bytes(2, "big") + b" " * n
+        need -= n + 4
+    return bytes(out + data[2:])
+
+
+def _ink_box(im, margin: float = 0.06):
+    """Bounding box of the ink on a light background (signatures), with a small margin; None if blank."""
+    g = _flatten(im).convert("L")
+    bw = g.point(lambda v: 255 if v < 170 else 0)
+    box = bw.getbbox()
+    if not box:
+        return None
+    l, t, r, b = box
+    m = round(max(r - l, b - t) * margin)
+    return max(0, l - m), max(0, t - m), min(im.width, r + m), min(im.height, b + m)
+
+
+def exam_photo_signature(ins: list[In], o: dict, work: Path) -> list[Out]:
+    """A photo or signature at an exact print size (mm at a dpi) and inside a KB range, as exam forms ask."""
+    import io
+
+    from PIL import Image
+
+    kind = o.get("kind") or "signature"
+    w_mm, h_mm = int(o.get("width_mm") or 0), int(o.get("height_mm") or 0)
+    dpi = int(o.get("dpi") or 300)
+    lo_kb, hi_kb = int(o.get("min_kb") or 0), int(o.get("max_kb") or 0)
+    if not (10 <= w_mm <= 300 and 10 <= h_mm <= 300) or dpi not in (100, 200, 300):
+        raise ToolError("Enter a width and height between 10 and 300 mm.")
+    if not 5 <= hi_kb <= 5000 or lo_kb >= hi_kb:
+        raise ToolError("The smallest file size must be below the largest.")
+    W, H = round(w_mm / 25.4 * dpi), round(h_mm / 25.4 * dpi)
+    f = ins[0]
+    with _img_open(f) as im:
+        im = _flatten(im).convert("RGB")
+        if kind == "signature" and o.get("trim", True):
+            box = _ink_box(im)
+            if not box:
+                raise ToolError("No signature found: the picture looks blank. Sign with a dark pen on white paper.")
+            im = im.crop(box)
+        # keep proportions: fit inside the box and fill the rest with white (a signature) or crop to fill (a photo)
+        r = W / H
+        if kind == "photo":
+            cw, ch = im.size
+            if cw / ch > r:
+                nw = round(ch * r)
+                im = im.crop(((cw - nw) // 2, 0, (cw - nw) // 2 + nw, ch))
+            else:
+                nh = round(cw / r)
+                im = im.crop((0, (ch - nh) // 2, cw, (ch - nh) // 2 + nh))
+            im = im.resize((W, H), Image.LANCZOS)
+        else:
+            k = min(W / im.width, H / im.height)
+            fitted = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+            im = Image.new("RGB", (W, H), (255, 255, 255))
+            im.paste(fitted, ((W - fitted.width) // 2, (H - fitted.height) // 2))
+    best = None
+    lo, hi = 15, 95
+    while lo <= hi:  # highest quality under the limit
+        q = (lo + hi) // 2
+        b = io.BytesIO()
+        im.save(b, "JPEG", quality=q, optimize=True, dpi=(dpi, dpi))
+        if b.tell() <= hi_kb * 1024:
+            best, lo = b.getvalue(), q + 1
+        else:
+            hi = q - 1
+    if best is None:
+        raise ToolError(f"Even at low quality this is over {hi_kb} KB at {dpi} dpi. Try a lower resolution.")
+    padded = len(best) < lo_kb * 1024
+    if padded:
+        best = _jpeg_pad(best, lo_kb * 1024 + 64)
+    dest = work / "out.jpg"
+    dest.write_bytes(best)
+    word = "signature" if kind == "signature" else "photo"
+    note = (f"Your {word} is {W}×{H} pixels at {dpi} dpi ({w_mm / 10:g} × {h_mm / 10:g} cm), {len(best) / 1024:.1f} KB JPG."
+            + (f" It was below {lo_kb} KB, so empty padding was added to reach the minimum; the picture is unchanged." if padded else ""))
+    return Result([Out(dest, f"{stem(f.name)}-{word}-{w_mm // 10 if w_mm % 10 == 0 else w_mm / 10:g}x{h_mm / 10:g}cm.jpg", "image/jpeg")], note)
 
 
 def image_crop(ins: list[In], o: dict, work: Path) -> list[Out]:
@@ -1597,6 +1765,7 @@ PROCESSORS = {
     "pdf_ocr": pdf_ocr, "pdf_to_docx": pdf_to_docx, "pdf_to_xlsx": pdf_to_xlsx, "pdf_to_pptx": pdf_to_pptx,
     "office_to_pdf": office_to_pdf, "text_to_pdf": text_to_pdf,
     "image_resize": image_resize, "image_compress": image_compress, "image_crop": image_crop,
+    "exam_photo_signature": exam_photo_signature,
     "image_rotate": image_rotate, "image_convert": image_convert,
     "zip_create": zip_create, "zip_extract": zip_extract, "archive_extract": archive_extract,
     "pdf_resize": pdf_resize, "ico_generate": ico_generate, "favicon_generate": favicon_generate,

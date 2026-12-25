@@ -13,6 +13,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
+from app.tools.faqs import FAQS
+from app.tools.seo_text import description_for, title_for
 from app.tools.steps import STEPS
 
 Mode = Literal["client", "api", "job"]
@@ -46,6 +48,7 @@ WORKFLOW_IO: dict[str, tuple[str, list[str]]] = {
     "pdf_to_images": ("each", ["image/jpeg", "image/png"]), "pdf_to_docx": ("each", DOCX[:1]),
     "pdf_to_xlsx": ("each", XLSX[:1]), "pdf_to_pptx": ("each", PPTX[:1]), "images_to_pdf": ("all", PDF),
     "image_resize": ("each", _RASTER_OUT), "image_compress": ("each", _RASTER_OUT), "image_crop": ("each", _RASTER_OUT),
+    "exam_photo_signature": ("each", ["image/jpeg"]),
     "image_rotate": ("each", _RASTER_OUT), "image_convert": ("each", _RASTER_OUT), "ico_generate": ("each", ["image/x-icon"]),
     "favicon_generate": ("each", ZIP), "office_to_pdf": ("each", PDF), "html_to_pdf": ("each", PDF),
     "text_to_pdf": ("each", PDF), "zip_create": ("all", ZIP), "zip_extract": ("each", ANY_UPLOAD),
@@ -151,6 +154,8 @@ class ToolDef:
             "related": list(self.related),
             "keywords": list(self.keywords),
             "input": self.input,
+            "title": title_for(self.slug, self.name),
+            "description": description_for(self.slug, self.short),
             **({"canonical": TOOLS_BY_SLUG[self.same_as].path} if self.same_as else {}),
             **({"workflow": {"each": io[0] == "each", "makes": list(io[1]), "takes": list(self.workflow_takes()[0]),
                              "extensions": list(self.workflow_takes()[1])}}
@@ -176,6 +181,7 @@ _IMG_FORMATS = (("jpeg", "JPG"), ("png", "PNG"), ("webp", "WebP"))
 
 def _t(**kw) -> ToolDef:
     kw.setdefault("steps", STEPS.get(kw["slug"], ()))
+    kw["faqs"] = tuple(kw.get("faqs", ())) + FAQS.get(kw["slug"], ())
     if kw.get("mode") == "job":
         kw["faqs"] = tuple(kw.get("faqs", ())) + (PRIVACY_FAQ,)
     elif kw.get("mode") == "client":
@@ -193,7 +199,7 @@ TOOLS: list[ToolDef] = [
        options=(Option("mode", "select", "Split mode", "each", (("each", "Every page"), ("ranges", "Custom ranges"))),
                 Option("ranges", "text", "Ranges (one output per range)", "", help="e.g. 1-3;4-6;7")),
        related=("extract-pages", "merge-pdf")),
-    _t(slug="compress-pdf", category="pdf", name="Compress PDF", short="Reduce PDF file size with Ghostscript while keeping it readable.",
+    _t(slug="compress-pdf", category="pdf", name="Compress PDF", short="Reduce PDF file size while keeping it readable, or shrink it to an exact size such as 200 KB.",
        mode="job", processor="pdf_compress", accepts=tuple(PDF), extensions=(".pdf",), popular=True,
        options=(Option("level", "select", "Compression", "ebook", (("screen", "Strong (72 dpi)"), ("ebook", "Recommended (150 dpi)"), ("printer", "Light (300 dpi)"), ("target", "Target file size"))),
                 Option("target_kb", "int", "Target size (KB)", 500, min=10, max=200000, show_if=("level", "target"),
@@ -336,7 +342,7 @@ TOOLS: list[ToolDef] = [
        mode="job", processor="images_to_pdf", accepts=("image/png",), extensions=(".png",), max_files=20,
        options=(Option("page_size", "select", "Page size", "fit", (("fit", "Fit image"), ("a4", "A4"), ("letter", "Letter"))),),
        related=("jpg-to-pdf", "images-to-pdf")),
-    _t(slug="ocr-pdf", category="pdf", name="OCR PDF", short="Make scanned PDFs searchable with Tesseract OCR in 18 languages, including 10 Indian languages.",
+    _t(slug="ocr-pdf", category="pdf", name="OCR PDF", short="Make scanned PDFs searchable and copyable in 18 languages, including Hindi and 9 more Indian languages.",
        mode="job", processor="pdf_ocr", accepts=tuple(PDF), extensions=(".pdf",),
        options=(Option("language", "select", "Document language", "eng", OCR_CHOICES),
                 Option("with_english", "bool", "The document also contains English text", True, show_if=("language", "!eng"),
@@ -364,9 +370,29 @@ TOOLS: list[ToolDef] = [
                 Option("percent", "int", "Or scale % (0 = use pixels)", 0, min=0, max=400),
                 Option("keep_ratio", "bool", "Keep aspect ratio", True)),
        related=("compress-image", "crop-image")),
-    _t(slug="compress-image", category="image", name="Compress image", short="Shrink JPG, PNG and WebP files with adjustable quality.",
+    _t(slug="compress-image", category="image", name="Compress image", short="Shrink JPG, PNG and WebP files by quality, or to an exact size in KB for upload forms.",
        mode="job", processor="image_compress", accepts=tuple(IMAGES), extensions=(".jpg", ".jpeg", ".png", ".webp"), max_files=20, popular=True,
-       options=(Option("quality", "int", "Quality (10–95)", 75, min=10, max=95),), related=("resize-image", "convert-image")),
+       options=(Option("mode", "select", "Compress by", "quality", (("quality", "Quality"), ("target", "Target file size (KB)"))),
+                Option("quality", "int", "Quality (10–95)", 75, min=10, max=95, show_if=("mode", "quality")),
+                Option("target_kb", "int", "Target size (KB)", 50, min=5, max=10240, show_if=("mode", "target"),
+                       help="Each picture ends up at or under this size, e.g. 20, 50 or 100 KB."),
+                Option("as_jpg", "bool", "Save as JPG (accepted by most forms)", True, show_if=("mode", "target"))),
+       faqs=(("Can I compress a photo to an exact size like 20 KB or 50 KB?", "Choose \"Target file size\" and type the size in KB. KnowledgeCrate tries the highest quality that fits first and only makes the picture smaller in width and height if quality alone can't get there; the result tells you which happened. Very small targets for large photos can look soft, so crop to the face or document first if you can."),),
+       related=("resize-image", "crop-image", "convert-image")),
+    _t(slug="exam-photo-signature", category="image", name="Photo & signature resizer for exam forms",
+       short="Resize a photo or signature to the exact size in cm and the KB range an exam or job form asks for, such as 10–20 KB.",
+       mode="job", processor="exam_photo_signature", accepts=tuple(IMAGES), extensions=(".jpg", ".jpeg", ".png", ".webp"),
+       options=(Option("kind", "select", "What are you uploading?", "signature", (("signature", "Signature"), ("photo", "Photo"))),
+                Option("width_mm", "int", "Width (mm)", 60, min=10, max=300, help="From the form's instructions, e.g. 6.0 cm = 60 mm."),
+                Option("height_mm", "int", "Height (mm)", 20, min=10, max=300),
+                Option("dpi", "select", "Resolution", "300", (("300", "300 dpi"), ("200", "200 dpi"), ("100", "100 dpi"))),
+                Option("min_kb", "int", "Smallest file size (KB)", 10, min=0, max=4000),
+                Option("max_kb", "int", "Largest file size (KB)", 20, min=5, max=5000),
+                Option("trim", "bool", "Cut away the blank paper around the signature", True, show_if=("kind", "signature"))),
+       faqs=(("Why does the file need a minimum size?", "Some forms, such as SSC, refuse signatures under 10 KB as well as over 20 KB. A clean signature on white paper can compress below the minimum, so the tool then adds empty padding inside the file. The picture is not changed and every viewer ignores the padding."),
+             ("My signature looks faint or tiny on the result.", "Sign with a dark blue or black pen on plain white paper, fill most of the photo with the signature, and keep \"Cut away the blank paper\" on. Forms reject blurred or miniature signatures."),
+             ("What about the photo?", "Choose Photo: the picture is cropped from the centre to the shape you ask for, so frame your face in the middle first. Some recruiters, including SSC, now take the photo live during the application instead of accepting an upload.")),
+       related=("compress-image", "crop-image", "resize-image")),
     _t(slug="crop-image", category="image", name="Crop image", short="Crop an image to an exact pixel rectangle.",
        mode="job", processor="image_crop", accepts=tuple(IMAGES), extensions=(".jpg", ".jpeg", ".png", ".webp"),
        options=(Option("left", "int", "Left (px)", 0, min=0, max=100000), Option("top", "int", "Top (px)", 0, min=0, max=100000),
@@ -450,7 +476,7 @@ TOOLS: list[ToolDef] = [
              ("Is my XML stored?", "No. It is validated in memory and discarded immediately.")),
        related=("xml-validator",)),
     # ------------------------------------------------------------ Converters
-    _t(slug="word-to-pdf", category="convert", name="Word to PDF", short="Convert DOCX, DOC, ODT and RTF documents to PDF with LibreOffice.",
+    _t(slug="word-to-pdf", category="convert", name="Word to PDF", short="Convert DOCX, DOC, ODT and RTF documents to PDF that looks the same on every device.",
        mode="job", processor="office_to_pdf", accepts=tuple(DOCX), extensions=(".docx", ".doc", ".odt", ".rtf"), popular=True,
        related=("pdf-to-word", "excel-to-pdf")),
     _t(slug="excel-to-pdf", category="convert", name="Excel to PDF", short="Convert XLSX, XLS and ODS spreadsheets to PDF.",

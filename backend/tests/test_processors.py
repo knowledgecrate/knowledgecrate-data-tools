@@ -381,3 +381,64 @@ def test_text_to_pdf_prints_every_script(tmp_path, work, name):
     assert not missing
     if name not in ("urdu", "bengali", "tamil", "hindi"):  # joined scripts are extracted in drawing order
         assert TEXTS[name] in text
+
+
+def _noisy_photo(w, h):
+    import random
+
+    random.seed(7)
+    im = Image.new("RGB", (w, h))
+    im.putdata([(random.randrange(256), (x * 3) % 256, (y * 5) % 256) for y in range(h) for x in range(w)])
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=95)
+    return b.getvalue()
+
+
+def test_compress_image_to_target_kb(tmp_path):
+    big = _noisy_photo(900, 700)
+    assert len(big) > 300 * 1024
+    w = tmp_path / "t1"; w.mkdir()
+    res = PROCESSORS["image_compress"]([f(tmp_path, "photo.jpg", big, "image/jpeg")], {"mode": "target", "target_kb": 20, "as_jpg": True}, w)
+    out = res[0]
+    assert out.path.stat().st_size <= 20 * 1024 and out.name == "photo-20kb.jpg"
+    assert Image.open(out.path).size != (900, 700) and "reduced" in res.note  # noise can't fit by quality alone
+    # a target the photo already fits keeps its size and says so
+    w = tmp_path / "t2"; w.mkdir()
+    small = make_jpg(300, 200)
+    res = PROCESSORS["image_compress"]([f(tmp_path, "s.jpg", small, "image/jpeg")], {"mode": "target", "target_kb": 100}, w)
+    assert Image.open(res[0].path).size == (300, 200) and "original width and height" in res.note
+    # PNG kept as PNG, several files zipped, each under the target
+    w = tmp_path / "t3"; w.mkdir()
+    pngs = [f(tmp_path, f"p{i}.png", make_png(600, 400, (i * 40, 90, 200)), "image/png") for i in range(2)]
+    res = PROCESSORS["image_compress"](pngs, {"mode": "target", "target_kb": 30, "as_jpg": False}, w)
+    z = zipfile.ZipFile(res[0].path)
+    assert sorted(z.namelist()) == ["p0-30kb.png", "p1-30kb.png"] and all(i.file_size <= 30 * 1024 for i in z.infolist())
+    with pytest.raises(ToolError):
+        PROCESSORS["image_compress"]([f(tmp_path, "x.jpg", small, "image/jpeg")], {"mode": "target", "target_kb": 2}, w)
+
+
+def test_exam_signature_and_photo(tmp_path):
+    from PIL import ImageDraw
+
+    im = Image.new("RGB", (1600, 1200), (250, 250, 248))
+    d = ImageDraw.Draw(im)
+    d.line([(500, 600), (700, 520), (900, 650), (1100, 560)], fill=(20, 30, 120), width=9)
+    b = io.BytesIO(); im.save(b, "JPEG", quality=92)
+    w = tmp_path / "e1"; w.mkdir()
+    res = PROCESSORS["exam_photo_signature"]([f(tmp_path, "sig.jpg", b.getvalue(), "image/jpeg")],
+                                             {"kind": "signature", "width_mm": 60, "height_mm": 20, "dpi": "300", "min_kb": 10, "max_kb": 20, "trim": True}, w)
+    out = Image.open(res[0].path)
+    size = res[0].path.stat().st_size
+    assert out.size == (709, 236) and out.format == "JPEG" and 10 * 1024 <= size <= 20 * 1024, (out.size, size)
+    assert round(out.info["dpi"][0]) == 300 and res[0].name == "sig-signature-6x2cm.jpg"
+    # trimmed: this wide signature now spans nearly the whole width (ink near both side edges)
+    px = out.convert("L")
+    assert min(px.crop((0, 0, 70, 236)).getdata()) < 120 and min(px.crop((639, 0, 709, 236)).getdata()) < 120
+    w = tmp_path / "e2"; w.mkdir()
+    blank = Image.new("RGB", (800, 600), "white"); b = io.BytesIO(); blank.save(b, "PNG")
+    with pytest.raises(ToolError):
+        PROCESSORS["exam_photo_signature"]([f(tmp_path, "b.png", b.getvalue(), "image/png")], {"kind": "signature", "width_mm": 60, "height_mm": 20, "dpi": "300", "min_kb": 10, "max_kb": 20}, w)
+    res = PROCESSORS["exam_photo_signature"]([f(tmp_path, "p.jpg", _noisy_photo(800, 1000), "image/jpeg")],
+                                             {"kind": "photo", "width_mm": 35, "height_mm": 45, "dpi": "200", "min_kb": 20, "max_kb": 50}, w)
+    p = Image.open(res[0].path)
+    assert p.size == (276, 354) and 20 * 1024 <= res[0].path.stat().st_size <= 50 * 1024

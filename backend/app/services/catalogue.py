@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Tool, ToolCategory
 from app.tools.registry import CATEGORIES, TOOLS, TOOLS_BY_SLUG
+from app.tools.seo_text import category_text
 
 
 def sync_registry(db: Session) -> None:
@@ -35,13 +36,23 @@ def public_catalogue(db: Session, include_hidden: bool = False) -> dict:
         item = d.public()
         item.update(name=r.name, short=r.short_description, popular=r.popular, visible=r.visible,
                     sort_order=r.sort_order, added_at=r.added_at.isoformat())
+        # An admin's rename or new short line wins over the written search title or description
+        if r.name != d.name:
+            item["title"] = f"{r.name} – Free Online, No Sign-up"
+        if r.short_description != d.short:
+            item["description"] = r.short_description
         tools.append(item)
     visible_cats = [
         {"slug": c.slug, "name": c.name, "description": c.description, "visible": c.visible}
+        | category_text(c.slug, c.name, c.description)
         for c in cats if include_hidden or c.visible
     ]
     cat_slugs = {c["slug"] for c in visible_cats}
-    return {"categories": visible_cats, "tools": [t for t in tools if t["category"] in cat_slugs]}
+    shown = [t for t in tools if t["category"] in cat_slugs]
+    from app.tools.presets import PRESETS  # a preset page exists while its tool is shown
+
+    slugs = {t["slug"] for t in shown}
+    return {"categories": visible_cats, "tools": shown, "presets": [p.public() for p in PRESETS if p.tool in slugs]}
 
 
 def visible_tool(db: Session, slug: str):

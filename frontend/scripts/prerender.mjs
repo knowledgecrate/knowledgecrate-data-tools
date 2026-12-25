@@ -75,11 +75,19 @@ for (const [route, p] of Object.entries(pages)) {
   page(route, p, `<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>${extra}`);
 }
 for (const c of cat.categories)
-  page(`/${c.slug}`, { title: `${c.name} — free online`, description: c.description },
-    `<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p>${list(cat.tools.filter((t) => t.category === c.slug))}`, ["src/pages/Category.tsx"]);
+  page(`/${c.slug}`, { title: c.title, description: c.seo_description },
+    `<h1>${esc(c.name)}</h1><p>${esc(c.description)}</p>${(c.intro ?? []).map((p) => `<p>${esc(p)}</p>`).join("")}${list(cat.tools.filter((t) => t.category === c.slug))}`, ["src/pages/Category.tsx"]);
+const faqHtml = (faqs) => faqs.map((f) => `<h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>`).join("");
 for (const t of cat.tools)
-  page(t.path, { title: `${t.name} — free online tool`, description: t.short, canonical: t.canonical },
-    `<h1>${esc(t.name)}</h1><p>${esc(t.short)}</p><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>${t.faqs.map((f) => `<h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>`).join("")}`, toolFiles(t));
+  page(t.path, { title: t.title, description: t.description, canonical: t.canonical },
+    `<h1>${esc(t.name)}</h1><p>${esc(t.short)}</p><ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>${faqHtml(t.faqs)}`, toolFiles(t));
+for (const p of cat.presets ?? []) {
+  const parent = cat.tools.find((t) => t.slug === p.tool);
+  if (!parent) throw new Error(`${p.slug}: unknown tool ${p.tool}`);
+  page(p.path, { title: p.title, description: p.description },
+    `<h1>${esc(p.name)}</h1><p>${esc(p.intro)}</p><ol>${p.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><ul>${p.advice.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>${faqHtml(p.faqs)}`
+      + (p.sources.length ? `<h2>Sources</h2><ul>${p.sources.map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a>: ${esc(s.text)}</li>`).join("")}</ul>` : ""), toolFiles(parent));
+}
 fs.rmSync(path.join(dist, ".vite"), { recursive: true }); // build information, not for visitors
 
 // Fallback only: nginx serves the live sitemap from the API.

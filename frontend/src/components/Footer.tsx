@@ -4,7 +4,7 @@ import { useApp } from "@/lib/app-context";
 import { openConsentSettings } from "@/lib/consent";
 
 export function Footer() {
-  const { catalogue } = useApp();
+  const { catalogue, site } = useApp();
   return (
     <footer className="mt-24 border-t border-white/5 bg-ink-900/40">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-5">
@@ -39,7 +39,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/5 py-6 text-center text-xs text-mute">© {new Date().getFullYear()} KnowledgeCrate · knowledgecrate.in · <a className="hover:text-white" href="/third-party-licenses.txt">Open-source licences</a> · <a className="hover:text-white" href="https://github.com/knowledgecrate/knowledgecrate-data-tools" target="_blank" rel="noopener noreferrer">Source code</a></div>
+      <div className="border-t border-white/5 py-6 text-center text-xs text-mute">© {new Date().getFullYear()} KnowledgeCrate{site?.privacy.legal_name ? `, operated by ${site.privacy.legal_name}` : ""} · knowledgecrate.in · <a className="hover:text-white" href="/third-party-licenses.txt">Open-source licences</a> · <a className="hover:text-white" href="https://github.com/knowledgecrate/knowledgecrate-data-tools" target="_blank" rel="noopener noreferrer">Source code</a></div>
     </footer>
   );
 }

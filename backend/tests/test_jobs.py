@@ -199,3 +199,42 @@ def test_extract_rar_end_to_end(client, monkeypatch):
     run_job_inline(job_id)
     j = client.get(f"/api/v1/jobs/{job_id}").json()
     assert j["state"] == "COMPLETED" and sorted(o["name"] for o in j["outputs"]) == [f"test{i}.bin" for i in range(1, 5)]
+
+
+def _nothing_personal_left(db, jid):
+    from app.models import JobEvent
+
+    db.expire_all()
+    job = db.get(Job, jid)
+    assert job.state == JobState.EXPIRED
+    names = {f.original_name for f in job.files}
+    assert names <= {"file.pdf"}, names
+    assert all(f.sha256 is None for f in job.files)
+    assert job.options == {} and job.error_message is None and job.result_note is None
+    events = db.execute(select(JobEvent).where(JobEvent.job_id == jid)).scalars().all()
+    assert all(e.message in (None, "retention", "deleted by user") for e in events)
+
+
+def test_file_names_and_options_erased_with_the_files(client, db, monkeypatch):
+    """The homepage promises deletion after 60 minutes: the record kept for history must not keep the names."""
+    import uuid as _u
+
+    from app.worker.tasks import cleanup
+
+    monkeypatch.setattr("app.worker.dispatch.enqueue", lambda jid, *a: None)
+    files = [("files", ("Ravi Kumar salary slip.pdf", make_pdf(1), "application/pdf"))]
+    # deleted by the person
+    r = upload(client, "redact-pdf", files, {"words": "Ravi Kumar, 98765 43210"})
+    jid = _u.UUID(r.json()["job"]["id"])
+    run_job_inline(str(jid))
+    assert client.delete(f"/api/v1/jobs/{jid}").status_code == 204
+    _nothing_personal_left(db, jid)
+    # expired after the retention time
+    r = upload(client, "redact-pdf", files, {"words": "Ravi Kumar"})
+    jid = _u.UUID(r.json()["job"]["id"])
+    run_job_inline(str(jid))
+    db.execute(update(Job).where(Job.id == jid).values(expires_at=datetime.now(timezone.utc) - timedelta(minutes=1)))
+    db.commit()
+    cleanup.run()
+    _nothing_personal_left(db, jid)
+    assert client.get(f"/api/v1/jobs/{jid}").json()["state"] == "EXPIRED"  # the record itself still works

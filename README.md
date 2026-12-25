@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://knowledgecrate.in"><img src="https://img.shields.io/badge/Live_site-knowledgecrate.in-34d399?style=for-the-badge&labelColor=0b0b14" alt="Live site: knowledgecrate.in"></a>
-  <a href="#-tools"><img src="https://img.shields.io/badge/Tools-85-f472b6?style=for-the-badge&labelColor=0b0b14" alt="85 tools"></a>
+  <a href="#-tools"><img src="https://img.shields.io/badge/Tools-86-f472b6?style=for-the-badge&labelColor=0b0b14" alt="86 tools"></a>
   <a href="#-run-it-yourself"><img src="https://img.shields.io/badge/Self--hosted-Docker_Compose-22d3ee?style=for-the-badge&labelColor=0b0b14" alt="Self-hosted with Docker Compose"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-AGPL--3.0-a78bfa?style=for-the-badge&labelColor=0b0b14" alt="Licence: AGPL-3.0"></a>
 </p>
@@ -28,7 +28,7 @@ KnowledgeCrate is a self-hosted website for everyday file work: merge and compre
 
 | Feature | What you get |
 |---|---|
-| 🧰 **85 tools in one place** | PDF, image, Office, JSON, XML, archive, QR code, text and developer tools |
+| 🧰 **86 tools in one place** | PDF, image, Office, JSON, XML, archive, QR code, text and developer tools |
 | 🔗 **Workflows** | Chain tools into one run, such as watermark → page numbers → password, with a free account; paid plans can save them to reuse |
 | 🔀 **Workflow checks** | End a workflow with one check (contains words, larger than a size, more than a number of pages) that sends each file down an "If yes" or "If no" branch with its own steps |
 | 📬 **Email automation** | Connect your mailbox and add rules: matching emails have their attachments, or the email itself, run through a saved workflow, and the results are emailed back to you |
@@ -53,7 +53,7 @@ KnowledgeCrate is a self-hosted website for everyday file work: merge and compre
 | Category | Tools | What you can do |
 |---|:---:|---|
 | 📕 [PDF](https://knowledgecrate.in/pdf) | 25 | Merge, split, compress, sign, stamp, redact, protect, watermark, OCR, convert to Word and Excel |
-| 🖼️ [Image](https://knowledgecrate.in/image) | 14 | Resize, compress, crop, remove backgrounds, add text and stamps, convert, make favicons |
+| 🖼️ [Image](https://knowledgecrate.in/image) | 15 | Resize, compress to a size in KB, resize exam photos and signatures, crop, remove backgrounds, add text and stamps, convert, make favicons |
 | 🧩 [JSON](https://knowledgecrate.in/json) | 10 | Format, validate, compare, view, convert to CSV and XML |
 | 📐 [XML](https://knowledgecrate.in/xml) | 9 | Format, validate, XPath, XSD, convert to JSON |
 | 🗜️ [Archive and text](https://knowledgecrate.in/archive) | 9 | Create ZIP, extract ZIP, 7z and RAR, compare and clean up text |

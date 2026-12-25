@@ -36,4 +36,4 @@ Database `knowledgecrate` (owner role `kc_app`). Umami uses a separate database 
 | data_requests | Privacy and grievance requests | kind, status, details |
 
 ## Retention (enforced by `kc.cleanup`)
-Files: inputs at end of processing; outputs at `expires_at` (default 60 min). Expired guest job rows: 30 days. Account job history: 180 days. OTPs, links and reset tokens: 1 day after expiry. Sessions: 30 days after expiry. Anonymous sessions: 31 days after expiry. Audit logs and consent records: kept (prune per your retention policy).
+Files: inputs at end of processing; outputs at `expires_at` (default 60 min). When files go, the job row forgets file names, checksums, typed options and messages (`services/jobs.forget`); expired guest job rows: 30 days. Account job history: 180 days. OTPs, links and reset tokens: 1 day after expiry. Sessions: 30 days after expiry. Anonymous sessions: 31 days after expiry. Audit logs and consent records: kept (prune per your retention policy).

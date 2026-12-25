@@ -94,6 +94,43 @@ def test_catalogue_json_is_fresh():
     assert json.loads(p.with_name("seo-pages.json").read_text()) == PAGES, "run backend/scripts/export_catalogue.py"
 
 
+def test_preset_pages_fit_their_tools():
+    """A preset page opens a real tool with settings that tool accepts, and has text of its own."""
+    from app.tools.presets import PRESETS
+    from app.tools.registry import TOOLS, TOOLS_BY_SLUG
+    from app.services.options import validate_options
+    assert len({p.slug for p in PRESETS}) == len(PRESETS)
+    assert not {p.slug for p in PRESETS} & {t.slug for t in TOOLS}
+    for p in PRESETS:
+        t = TOOLS_BY_SLUG[p.tool]
+        assert t.mode == "job" and set(p.defaults) <= {o.name for o in t.options}, p.slug
+        validate_options(t, dict(p.defaults))
+        assert p.steps and len(set(p.steps)) == len(p.steps) and not set(p.steps) & set(t.steps), p.slug
+        assert p.title != t.public()["title"] and len(p.description) <= 170, p.slug
+        assert all(s.url.startswith("https://") for s in p.sources), p.slug
+        assert not p.sources or p.checked, p.slug
+
+
+def test_category_groups_name_every_tool_once():
+    from app.tools.registry import CATEGORIES, TOOLS
+    from app.tools.seo_text import CATEGORY_TEXT
+    assert set(CATEGORY_TEXT) == {c["slug"] for c in CATEGORIES}
+    for slug, text in CATEGORY_TEXT.items():
+        assert len(text["description"]) <= 170 and len(text["title"]) <= 60, slug
+        if "groups" in text:
+            named = [s for _, tools in text["groups"] for s in tools]
+            assert sorted(named) == sorted(t.slug for t in TOOLS if t.category == slug), slug
+
+
+def test_search_titles_skip_program_names():
+    from app.tools.registry import TOOLS
+    for t in TOOLS:
+        d = t.public()
+        text = " ".join((d["title"], d["description"], t.short)).lower()
+        assert not any(w in text for w in ("ghostscript", "tesseract", "libreoffice", "free online tool")), t.slug
+        assert len(d["description"]) <= 170 and len(d["title"]) <= 60, t.slug
+
+
 def test_every_tool_has_its_own_steps():
     """Shared filler text makes dozens of near-identical pages: bad for readers and for search."""
     from app.tools.registry import TOOLS

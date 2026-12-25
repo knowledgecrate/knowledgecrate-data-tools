@@ -2,7 +2,7 @@
 
 Generated from `backend/app/tools/registry.py` (via `frontend/src/catalogue.json`). Every tool listed here is implemented and covered by tests. Admins can hide, feature or reorder tools but cannot add unimplemented ones.
 
-**85 tools** in 9 categories.
+**86 tools** in 9 categories, plus 4 pages for specific needs (presets, below).
 
 ## PDF tools (25)
 
@@ -34,12 +34,13 @@ Generated from `backend/app/tools/registry.py` (via `frontend/src/catalogue.json
 | PDF to Excel | `/pdf/pdf-to-excel` | Server job (worker) | .pdf | 1–1 |
 | PDF to PowerPoint | `/pdf/pdf-to-powerpoint` | Server job (worker) | .pdf | 1–1 |
 
-## Image tools (14)
+## Image tools (15)
 
 | Tool | URL | Runs | Formats | Files |
 |---|---|---|---|---|
 | Resize image | `/image/resize-image` | Server job (worker) | .jpg .jpeg .png .webp | 1–20 |
 | Compress image | `/image/compress-image` | Server job (worker) | .jpg .jpeg .png .webp | 1–20 |
+| Photo & signature resizer for exam forms | `/image/exam-photo-signature` | Server job (worker) | .jpg .jpeg .png .webp | 1–1 |
 | Crop image | `/image/crop-image` | Server job (worker) | .jpg .jpeg .png .webp | 1–1 |
 | Rotate image | `/image/rotate-image` | Server job (worker) | .jpg .jpeg .png .webp | 1–20 |
 | Convert image | `/image/convert-image` | Server job (worker) | .jpg .jpeg .png .webp .gif .bmp .tif .tiff .heic .heif .avif .ico | 1–20 |
@@ -133,6 +134,17 @@ Generated from `backend/app/tools/registry.py` (via `frontend/src/catalogue.json
 | Unit converter | `/calculators/unit-converter` | Browser (no upload) | text / local files | — |
 | Area, CBM & CFT calculator | `/calculators/cbm-calculator` | Browser (no upload) | text / local files | — |
 | Currency converter | `/calculators/currency-converter` | Browser (no upload) | text / local files | — |
+
+## Pages for specific needs (presets)
+
+Defined in `backend/app/tools/presets.py`. Each opens an existing tool with its own starting settings, steps, advice and questions; jobs still run as that tool, and the page disappears when the tool is hidden. They are not counted as tools.
+
+| Page | URL | Opens | Starting settings |
+|---|---|---|---|
+| Compress image to 20 KB | `/image/compress-image-to-20kb` | Compress image | target 20 KB, saved as JPG |
+| SSC signature resizer | `/image/ssc-signature-resize` | Photo & signature resizer | signature, 6.0 × 2.0 cm, 300 dpi, 10–20 KB (SSC notices, checked 24 Dec 2026) |
+| Compress PDF to 200 KB | `/pdf/compress-pdf-to-200kb` | Compress PDF | target 200 KB |
+| Hindi OCR PDF | `/pdf/hindi-ocr-pdf` | OCR PDF | Hindi with English |
 
 ## Spec items covered by an existing tool rather than a duplicate page
 

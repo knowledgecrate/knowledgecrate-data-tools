@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 
 const DEFAULT_FAQS = [
   { q: "Is KnowledgeCrate free?", a: "Yes. Guests can run a couple of file jobs per day; a free account raises the daily limit. Browser-based tools (JSON, XML, text and developer tools) are unlimited." },
-  { q: "What happens to my files?", a: "Files are processed on KnowledgeCrate's own server in an isolated worker, never sent to third parties, and deleted automatically 60 minutes after processing. You can delete them sooner with one click." },
+  { q: "What happens to my files?", a: "Files are processed on KnowledgeCrate's own server in an isolated worker, never sent to third parties, and deleted automatically 60 minutes after processing. You can delete them sooner with one click. Their names are erased at the same time: all that stays is a record of which tool ran, the file sizes and the time." },
   { q: "Do you look at my documents?", a: "No. Processing is automated. We don't read, index, sell or train anything on your files, and analytics never include file names or contents." },
   { q: "Which tools work without uploading?", a: "Anything marked “runs in your browser”: JSON, XML (except XSD validation), text, Base64, URL, hashing, UUID, timestamps and image dimensions. Your data never leaves your device." },
   { q: "Can I upload medical, financial or other sensitive records?", a: "Please don't upload protected health information or other regulated data. KnowledgeCrate is a general-purpose utility, not a HIPAA business associate." },

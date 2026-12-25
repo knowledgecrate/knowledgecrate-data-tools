@@ -17,7 +17,9 @@ function LegalShell({ slug, title, children }: { slug: "privacy" | "cookies" | "
     <article className="prose-kc mx-auto max-w-3xl px-4 pt-14">
       <h1 className="font-display text-4xl font-bold">{cms?.title ?? title}</h1>
       <p className="mt-2 text-sm text-mute">Version {cms?.version ?? site?.privacy.policy_version ?? "2026-12-19"}{cms ? ` · updated ${new Date(cms.updated_at).toLocaleDateString()}` : ""}</p>
+      {(slug === "privacy" || slug === "terms") && <OperatedBy />}
       <div className="mt-8">{cms ? <Markdown source={cms.body_markdown} /> : children}</div>
+      {slug === "privacy" && <BrowserTools />}
     </article>
   );
 }
@@ -26,6 +28,28 @@ function Contact() {
   const { site } = useApp();
   const email = site?.privacy.grievance_email || "privacy@knowledgecrate.in";
   return <><a href={`mailto:${email}`}>{email}</a>{site?.privacy.grievance_officer_name ? ` (Grievance Officer: ${site.privacy.grievance_officer_name})` : ""}</>;
+}
+
+/** One line under the title of the Privacy Policy and Terms, from Admin → Settings → privacy, so it is
+ *  there even when an admin has replaced the page text. */
+function OperatedBy() {
+  const { site } = useApp();
+  const name = site?.privacy.legal_name, address = site?.privacy.postal_address?.split(/\s*\n\s*/).filter(Boolean).join(", ");
+  if (!name) return null;
+  return <p className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-300">KnowledgeCrate (knowledgecrate.in) is operated by <strong>{name}</strong>{address ? <>, {address}</> : null}.</p>;
+}
+
+/** The tools that run on the visitor's device, from the live catalogue, so the list never goes out of date. */
+function BrowserTools() {
+  const { catalogue } = useApp();
+  const tools = catalogue.tools.filter((t) => t.mode === "client");
+  if (!tools.length) return null;
+  return (
+    <section aria-labelledby="browser-tools" className="mt-8">
+      <h2 id="browser-tools">Tools that run in your browser</h2>
+      <p>These {tools.length} tools process what you give them on your own device; it is not sent to our server: {tools.map((t, i) => <span key={t.slug}>{i ? ", " : ""}<Link to={t.path}>{t.name}</Link></span>)}. Every other tool uploads your files to our server as described above.</p>
+    </section>
+  );
 }
 
 /** Who runs the site (Admin → Settings → privacy). Shows only what has been filled in. */
@@ -50,14 +74,14 @@ export function PrivacyBody() {
       <h2>1. What we collect</h2>
       <ul>
         <li><strong>Files you upload</strong> to server-side tools, and the results. Used only to perform the operation you asked for. Inputs are deleted as soon as processing ends; results are deleted {ret} minutes after processing (or immediately when you click “Delete my files now”). We do not read, index, sell or use your files to train anything.</li>
-        <li><strong>Job records</strong>: tool used, status, file name, size, checksum and timestamps. Kept 30 days for guests and up to 180 days in your account history, then deleted.</li>
+        <li><strong>Job records</strong>: tool used, status, file names, sizes, checksums, the options you chose and timestamps. When the files are deleted, the file names, checksums and options are erased too; what stays is the tool, status, file sizes and types, and times, kept 30 days for guests and up to 180 days in your account history, then deleted.</li>
         <li><strong>Account data</strong> (only if you register): email, optional name, a salted Argon2id password hash, verification status and sign-in times. We ask for your date of birth at sign-up only to check that you are 18 or over; it is not stored.</li>
         <li><strong>Security & quota data</strong>: a keyed, one-way hash of your IP address (not the raw IP), browser user-agent for your session list, and daily usage counters. Our web server's short-lived logs record IP addresses (never URL query strings) for security and are rotated automatically.</li>
         <li><strong>Email automation (only if you connect a mailbox)</strong>: your mail server, user name, folder and an app password, stored encrypted and used only to read that mailbox. We open it read-only and never mark, move or delete anything. For each new email we read only the sender, subject and date, and download the whole email only when one of your rules matches it. Its attachments (or its text) then go through your saved workflow like any upload, and are deleted on the same schedule. A log of matched emails (rule, sender, subject, result) is kept 7 days. Disconnecting deletes the app password; deleting your account deletes all of it.</li>
         <li><strong>Consent records</strong>: a random identifier, your cookie choices, the time and the policy version. No IP address or email.</li>
         <li><strong>Analytics (only if you opt in)</strong>: pages viewed and coarse events such as “tool opened” or “processing completed”, with device and approximate location derived by the analytics tool. Never file names, file contents, email addresses or passwords.</li>
       </ul>
-      <p>Browser-based tools (JSON, XML, text, developer tools and image dimensions) process your input on your own device; that input is not sent to us.</p>
+      <p>Tools marked “Runs in your browser” process your input on your own device; that input is not sent to us. The full list is at the end of this policy.</p>
       <h2>2. Why we use it (purposes and legal bases)</h2>
       <ul>
         <li>Providing the tools and your account: performance of a contract (GDPR Art. 6(1)(b)); for DPDPA, your consent given when you use the service and a legitimate use for the specified purpose you requested.</li>
@@ -130,10 +154,11 @@ export function CookiesBody() {
 }
 
 export function TermsBody() {
+  const { site } = useApp();
   return (
     <>
       <h2>1. The service</h2>
-      <p>KnowledgeCrate provides online file utilities “as is”. We work hard to keep results accurate but don't guarantee that every conversion will be perfect. Keep your own copies of important files.</p>
+      <p>KnowledgeCrate (knowledgecrate.in) is operated by {site?.privacy.legal_name ? <strong>{site.privacy.legal_name}</strong> : "the operator of knowledgecrate.in"} (“we”). It provides online file utilities “as is”. We work hard to keep results accurate but don't guarantee that every conversion will be perfect. Keep your own copies of important files.</p>
       <h2>2. Accounts</h2>
       <p>You must be at least 18 years old to create an account. The free tools also work without one.</p>
       <h2>3. Your content</h2>

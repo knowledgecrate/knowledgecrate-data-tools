@@ -423,7 +423,7 @@ def test_seo_text_reaches_crawlers_without_a_rebuild(client, db):
     db.get(Tool, "rotate-pdf").name = "Turn PDF pages"
     db.get(Tool, "unlock-pdf").visible = False
     db.commit()
-    assert "<title>Turn PDF pages — free online tool | KnowledgeCrate</title>" in _head(client, "/pdf/rotate-pdf").text
+    assert "<title>Turn PDF pages – Free Online, No Sign-up | KnowledgeCrate</title>" in _head(client, "/pdf/rotate-pdf").text
     assert "Page not found" in _head(client, "/pdf/unlock-pdf").text and "noindex" in _head(client, "/pdf/unlock-pdf").text
     client.delete("/api/v1/admin/seo", params={"path": "/pdf/merge-pdf"})
     assert _head(client, "/pdf/merge-pdf").status_code == 204
@@ -435,8 +435,14 @@ def test_sitemap_lists_only_indexable_pages(client, db):
     db.commit()
     xml = client.get("/api/v1/seo/sitemap.xml").text
     assert "<loc>https://knowledgecrate.in/</loc>" in xml and "/pdf/images-to-pdf<" in xml and "/terms<" in xml
+    assert "/image/ssc-signature-resize<" in xml and "/pdf/compress-pdf-to-200kb<" in xml  # pages for specific needs
     for gone in ("/pdf/unlock-pdf<", "/image/image-to-pdf<", "/pricing<", "/login<", "/admin<", "/404<", "lastmod"):
         assert gone not in xml, gone
+    db.get(Tool, "ocr-pdf").visible = False  # its preset page goes with it
+    db.commit()
+    assert "/pdf/hindi-ocr-pdf<" not in client.get("/api/v1/seo/sitemap.xml").text
+    db.get(Tool, "ocr-pdf").visible = True
+    db.commit()
     settings_store.put(db, "plans", {"pricing_page_enabled": True})
     db.commit()
     assert "/pricing<" in client.get("/api/v1/seo/sitemap.xml").text
