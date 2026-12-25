@@ -21,7 +21,8 @@ EXTRA: dict[str, dict] = {
             "type and a range in KB. This tool meets all three in one step. Type the size in mm and the KB limits from the "
             "notice, and you get a JPG that fits.",
             "For a signature, the blank paper around the ink is cut away and the signature is centred on white at the exact "
-            "size. For a photo, the picture is cropped from the centre to the right shape, so keep your face in the middle. "
+            "size. For a photo, the size starts at 35 × 45 mm and 20 to 50 KB, and a box in that shape appears over your "
+            "picture: move it over your face and resize it, and only what is inside is kept. "
             "The file is saved at the highest quality that stays under the upper limit. If it comes out below the lower "
             "limit, padding inside the file brings it up without changing the picture.",
         ],

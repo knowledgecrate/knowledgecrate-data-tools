@@ -3337,12 +3337,68 @@
       "option": "kind",
       "value": "signature"
      }
+    },
+    {
+     "name": "crop_left",
+     "type": "int",
+     "label": "Crop left (px)",
+     "default": 0,
+     "min": 0,
+     "max": 100000,
+     "required": false,
+     "hidden": true,
+     "show_if": {
+      "option": "kind",
+      "value": "photo"
+     }
+    },
+    {
+     "name": "crop_top",
+     "type": "int",
+     "label": "Crop top (px)",
+     "default": 0,
+     "min": 0,
+     "max": 100000,
+     "required": false,
+     "hidden": true,
+     "show_if": {
+      "option": "kind",
+      "value": "photo"
+     }
+    },
+    {
+     "name": "crop_width",
+     "type": "int",
+     "label": "Crop width (px)",
+     "default": 0,
+     "min": 0,
+     "max": 100000,
+     "required": false,
+     "hidden": true,
+     "show_if": {
+      "option": "kind",
+      "value": "photo"
+     }
+    },
+    {
+     "name": "crop_height",
+     "type": "int",
+     "label": "Crop height (px)",
+     "default": 0,
+     "min": 0,
+     "max": 100000,
+     "required": false,
+     "hidden": true,
+     "show_if": {
+      "option": "kind",
+      "value": "photo"
+     }
     }
    ],
    "steps": [
     "Add a clear picture of your signature (dark pen, white paper) or your photo.",
-    "Type the size in mm and the KB range from the form's notice, for example 60 × 20 mm and 10–20 KB.",
-    "Download the JPG; the note gives its pixel size and KB so you can check it against the form."
+    "Choose Signature or Photo and check the size and KB range against the form's notice: Signature starts at 60 × 20 mm and 10–20 KB, Photo at 35 × 45 mm and 20–50 KB. For a photo, drag the box over your face.",
+    "Look at the result, then download the JPG; the note gives its pixel size and KB so you can check it against the form."
    ],
    "faqs": [
     {
@@ -3354,8 +3410,12 @@
      "a": "Sign with a dark blue or black pen on plain white paper, fill most of the photo with the signature, and keep \"Cut away the blank paper\" on. Forms reject blurred or miniature signatures."
     },
     {
-     "q": "What about the photo?",
-     "a": "Choose Photo: the picture is cropped from the centre to the shape you ask for, so frame your face in the middle first. Some recruiters, including SSC, now take the photo live during the application instead of accepting an upload."
+     "q": "How do I make a photo for the form?",
+     "a": "Choose Photo. The size changes to 35 × 45 mm and 20 to 50 KB, a common passport-style size; change them if your notice gives other figures. A box appears over your picture in the shape of that size: drag it over your face and pull a corner to make it bigger or smaller. Only what is inside the box is kept. Some recruiters, including SSC, take the photo live during the application instead of accepting an upload."
+    },
+    {
+     "q": "It warns that the shape is wide. What does that mean?",
+     "a": "The width you typed is larger than the height, so the photo would come out as a wide strip and may cut off your face. Exam photos are almost always taller than wide. Check the notice: if it really asks for a wide photo, you can go ahead."
     },
     {
      "q": "What happens to my files?",

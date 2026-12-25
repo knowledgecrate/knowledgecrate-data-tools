@@ -35,7 +35,8 @@ CORRECTIONS: list[tuple[tuple, str, str]] = [
     (("guides", "compress-photo-signature-for-exam-forms", "body_markdown"), "## Prepare the photo\n",
      "## The quickest way: one tool for both\n\n"
      "Open [Photo & signature resizer for exam forms](/image/exam-photo-signature). Choose Photo or Signature, type the "
-     "width and height in mm and the smallest and largest size in KB from the notice, and download the JPG. It crops, "
+     "width and height in mm and the smallest and largest size in KB from the notice (for a photo, drag the box over your "
+     "face), and download the JPG. It crops, "
      "resizes and compresses in one go, and the note tells you the pixel size and KB of the result, so you can check "
      "them against the form.\n\n"
      "Use the steps below when the form gives the size in pixels instead, or when you want to do each part yourself.\n\n"

@@ -4,6 +4,7 @@ import { canFollow, canFollowCheck, stepFields, stepOptions } from "@/lib/workfl
 import { Button } from "@/components/ui/button";
 import { Label, Select } from "@/components/ui/input";
 import { OptionField, showIfMatches } from "@/tools/JobTool";
+import { EXAM_TOOL, changeKind, changedFromDefaults } from "@/lib/examPhoto";
 
 export type Step = { id: number; tool: string; options: Record<string, unknown> };
 let nextId = 1;
@@ -81,7 +82,9 @@ export function StepList({ steps, setSteps, tools, categories, bySlug, start, fi
                 {fields.length > 0 && (
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     {fields.map((o) => <OptionField key={o.name} o={o} value={s.options[o.name]}
-                      onChange={(v) => setStep(i, { options: { ...s.options, [o.name]: v } })} />)}
+                      onChange={(v) => setStep(i, { options: t.slug === EXAM_TOOL && o.name === "kind"
+                        ? changeKind(s.options, String(v), changedFromDefaults(s.options))
+                        : { ...s.options, [o.name]: v } })} />)}
                   </div>
                 )}
                 {t.options.some((o) => o.type === "password") && <p className="mt-2 text-xs text-mute">Passwords are used for this run only and never saved.</p>}

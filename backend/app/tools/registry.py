@@ -399,10 +399,14 @@ TOOLS: list[ToolDef] = [
                 Option("dpi", "select", "Resolution", "300", (("300", "300 dpi"), ("200", "200 dpi"), ("100", "100 dpi"))),
                 Option("min_kb", "int", "Smallest file size (KB)", 10, min=0, max=4000),
                 Option("max_kb", "int", "Largest file size (KB)", 20, min=5, max=5000),
-                Option("trim", "bool", "Cut away the blank paper around the signature", True, show_if=("kind", "signature"))),
+                Option("trim", "bool", "Cut away the blank paper around the signature", True, show_if=("kind", "signature")),
+                # set by the crop box over the photo (pixels of the uploaded picture); 0 = crop from the centre
+                *(Option(f"crop_{k}", "int", f"Crop {k} (px)", 0, min=0, max=100000, hidden=True, show_if=("kind", "photo"))
+                  for k in ("left", "top", "width", "height"))),
        faqs=(("Why does the file need a minimum size?", "Some forms, such as SSC, refuse signatures under 10 KB as well as over 20 KB. A clean signature on white paper can compress below the minimum, so the tool then adds empty padding inside the file. The picture is not changed and every viewer ignores the padding."),
              ("My signature looks faint or tiny on the result.", "Sign with a dark blue or black pen on plain white paper, fill most of the photo with the signature, and keep \"Cut away the blank paper\" on. Forms reject blurred or miniature signatures."),
-             ("What about the photo?", "Choose Photo: the picture is cropped from the centre to the shape you ask for, so frame your face in the middle first. Some recruiters, including SSC, now take the photo live during the application instead of accepting an upload.")),
+             ("How do I make a photo for the form?", "Choose Photo. The size changes to 35 × 45 mm and 20 to 50 KB, a common passport-style size; change them if your notice gives other figures. A box appears over your picture in the shape of that size: drag it over your face and pull a corner to make it bigger or smaller. Only what is inside the box is kept. Some recruiters, including SSC, take the photo live during the application instead of accepting an upload."),
+             ("It warns that the shape is wide. What does that mean?", "The width you typed is larger than the height, so the photo would come out as a wide strip and may cut off your face. Exam photos are almost always taller than wide. Check the notice: if it really asks for a wide photo, you can go ahead.")),
        related=("compress-image", "crop-image", "resize-image")),
     _t(slug="crop-image", category="image", name="Crop image", short="Crop an image to an exact pixel rectangle.",
        mode="job", processor="image_crop", accepts=tuple(IMAGES), extensions=(".jpg", ".jpeg", ".png", ".webp"),

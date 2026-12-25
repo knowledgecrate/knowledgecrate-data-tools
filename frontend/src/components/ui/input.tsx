@@ -30,7 +30,7 @@ export function Switch({ checked, onChange, label, id, disabled }: { checked: bo
 export function Badge({ className, ...p }: React.HTMLAttributes<HTMLSpanElement>) {
   return <span className={cn("inline-flex items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-medium text-zinc-300", className)} {...p} />;
 }
-export function Alert({ kind = "error", children }: { kind?: "error" | "success" | "info"; children: React.ReactNode }) {
-  const cls = { error: "border-rose-500/40 bg-rose-500/10 text-rose-200", success: "border-lime-400/40 bg-lime-400/10 text-lime-100", info: "border-cyan-400/30 bg-cyan-400/10 text-cyan-100" }[kind];
+export function Alert({ kind = "error", children }: { kind?: "error" | "success" | "info" | "warning"; children: React.ReactNode }) {
+  const cls = { error: "border-rose-500/40 bg-rose-500/10 text-rose-200", success: "border-lime-400/40 bg-lime-400/10 text-lime-100", info: "border-cyan-400/30 bg-cyan-400/10 text-cyan-100", warning: "border-amber-400/40 bg-amber-400/10 text-amber-100" }[kind];
   return <div role={kind === "error" ? "alert" : "status"} className={cn("rounded-xl border px-4 py-3 text-sm", cls)}>{children}</div>;
 }

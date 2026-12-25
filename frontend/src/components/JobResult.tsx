@@ -18,6 +18,8 @@ type Props = {
   /** analytics label: the tool slug, or "workflow" (never file names) */
   trackAs: string;
   showSizeChange?: boolean;
+  /** show the result picture large, above the download link (when the picture itself is what's checked) */
+  previewFirst?: boolean;
   againLabel?: string;
   onAgain: () => void;
   onCancel: () => void;
@@ -25,7 +27,7 @@ type Props = {
 };
 
 /** A job's status, then its downloads and previews: shared by single tools and workflows. */
-export function JobResult({ job, token, trackAs, showSizeChange, againLabel = "Process another", onAgain, onCancel, onDelete }: Props) {
+export function JobResult({ job, token, trackAs, showSizeChange, previewFirst, againLabel = "Process another", onAgain, onCancel, onDelete }: Props) {
   const done = TERMINAL.has(job.state);
   return (
     <div className="space-y-5" aria-live="polite">
@@ -42,6 +44,7 @@ export function JobResult({ job, token, trackAs, showSizeChange, againLabel = "P
       {job.state === "COMPLETED" && job.note && <Alert kind="info">{job.note}</Alert>}
       {job.state === "COMPLETED" && (
         <div className="space-y-2">
+          {previewFirst && <ResultPreview job={job} token={token} large />}
           {job.outputs.map((o) => (
             <a key={o.id} href={`/api/v1/jobs/${job.id}/files/${o.id}?t=${encodeURIComponent(token)}`} rel="noreferrer"
               onClick={() => track("file_downloaded", { tool: trackAs })}
@@ -53,7 +56,7 @@ export function JobResult({ job, token, trackAs, showSizeChange, againLabel = "P
           {showSizeChange && job.input_bytes ? (
             <p className="text-sm text-zinc-300">{sizeChange(job.input_bytes, job.outputs.reduce((n, o) => n + o.size, 0))}</p>
           ) : null}
-          <ResultPreview job={job} token={token} />
+          {!previewFirst && <ResultPreview job={job} token={token} />}
           <p className="text-xs text-mute">Available until {new Date(job.expires_at).toLocaleTimeString()}, then deleted automatically.</p>
         </div>
       )}

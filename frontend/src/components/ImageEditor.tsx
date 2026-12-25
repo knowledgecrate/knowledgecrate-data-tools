@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { fitBox, photoRatio } from "@/lib/examPhoto";
 
-export type ImageMode = "crop" | "rotate" | "resize";
+/** photo: a crop box locked to the exam photo's width:height, in the crop_* options. */
+export type ImageMode = "crop" | "rotate" | "resize" | "photo";
+const CROP_KEYS = { l: "left", t: "top", w: "width", h: "height" } as const;
+const PHOTO_KEYS = { l: "crop_left", t: "crop_top", w: "crop_width", h: "crop_height" } as const;
+type Keys = typeof CROP_KEYS | typeof PHOTO_KEYS;
 type Opts = Record<string, unknown>;
 type Props = { files: File[]; mode: ImageMode; opts: Opts; setOpts: (o: Opts) => void; disabled?: boolean };
 
@@ -23,6 +28,19 @@ export function ImageEditor({ files, mode, opts, setOpts, disabled }: Props) {
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [broken, setBroken] = useState(false);
   useEffect(() => { setSize(null); setBroken(false); }, [file]);
+  const ratio = mode === "photo" ? photoRatio(opts) : null;
+
+  // photo: keep the box in the photo's shape; a new shape keeps the box's centre and fits it inside the picture
+  useEffect(() => {
+    if (mode !== "photo" || !size || !ratio) return;
+    const w = Number(opts.crop_width) || 0, h = Number(opts.crop_height) || 0;
+    if (w > 0 && h > 0 && Math.abs(w / h - ratio) / ratio < 0.02) return;
+    const b = w > 0 && h > 0
+      ? fitBox(size, ratio, (Number(opts.crop_left) || 0) + w / 2, (Number(opts.crop_top) || 0) + h / 2, Math.max(h, w / ratio))
+      : fitBox(size, ratio);
+    setOpts({ ...opts, crop_left: b.l, crop_top: b.t, crop_width: b.w, crop_height: b.h });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, size, ratio]);
 
   if (!file || !url) return null;
   if (broken) return <p className="text-sm text-zinc-400">Your browser can't preview this image format, but it can still be processed.</p>;
@@ -47,6 +65,17 @@ export function ImageEditor({ files, mode, opts, setOpts, disabled }: Props) {
           <CropArea size={size} opts={opts} setOpts={setOpts} disabled={disabled}>{img}</CropArea>
         </div>
         {size && <p className="text-xs text-mute">Image: {size.w} × {size.h} px · Crop: {String(opts.width)} × {String(opts.height)} px</p>}
+      </div>
+    );
+  }
+
+  if (mode === "photo") {
+    return (
+      <div className="space-y-2">
+        <p className="text-sm text-zinc-400">Drag the box over your face and pull a corner to resize it. It keeps the shape of the size below; only what is inside is kept.</p>
+        <div className="flex justify-center rounded-2xl border border-white/10 bg-[repeating-conic-gradient(#27272a_0_25%,#18181b_0_50%)] bg-[length:20px_20px] p-3">
+          <CropArea size={size} opts={opts} setOpts={setOpts} disabled={disabled} keys={PHOTO_KEYS} ratio={ratio ?? undefined} label="Photo crop area">{img}</CropArea>
+        </div>
       </div>
     );
   }
@@ -95,7 +124,12 @@ export function resizeResult(s: { w: number; h: number }, o: Opts): { w: number;
 
 type Drag = { kind: "move" | "nw" | "ne" | "sw" | "se"; x: number; y: number; start: { l: number; t: number; w: number; h: number } };
 
-function CropArea({ size, opts, setOpts, disabled, children }: { size: { w: number; h: number } | null; opts: Opts; setOpts: (o: Opts) => void; disabled?: boolean; children: React.ReactNode }) {
+type CropProps = {
+  size: { w: number; h: number } | null; opts: Opts; setOpts: (o: Opts) => void; disabled?: boolean; children: React.ReactNode;
+  keys?: Keys; ratio?: number; label?: string;
+};
+
+function CropArea({ size, opts, setOpts, disabled, children, keys = CROP_KEYS, ratio, label = "Crop area" }: CropProps) {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const [scale, setScale] = useState(1); // displayed px per image px
@@ -109,7 +143,7 @@ function CropArea({ size, opts, setOpts, disabled, children }: { size: { w: numb
   }, [size]);
 
   if (!size) return <div ref={box} className="relative">{children}</div>;
-  const r = { l: Number(opts.left) || 0, t: Number(opts.top) || 0, w: Number(opts.width) || 1, h: Number(opts.height) || 1 };
+  const r = { l: Number(opts[keys.l]) || 0, t: Number(opts[keys.t]) || 0, w: Number(opts[keys.w]) || 1, h: Number(opts[keys.h]) || 1 };
 
   const start = (kind: Drag["kind"]) => (e: React.PointerEvent) => {
     if (disabled) return;
@@ -122,18 +156,22 @@ function CropArea({ size, opts, setOpts, disabled, children }: { size: { w: numb
     if (!d) return;
     const dx = (e.clientX - d.x) / scale, dy = (e.clientY - d.y) / scale;
     let { l, t, w, h } = d.start;
-    if (d.kind === "move") { l += dx; t += dy; }
-    if (d.kind.includes("w")) { l += dx; w -= dx; }
-    if (d.kind.includes("e")) w += dx;
-    if (d.kind.includes("n")) { t += dy; h -= dy; }
-    if (d.kind === "sw" || d.kind === "se") h += dy;
-    if (d.kind === "move") { l = clamp(l, 0, size.w - w); t = clamp(t, 0, size.h - h); }
+    if (ratio && d.kind !== "move") {
+      ({ l, t, w, h } = lockedResize(d.start, d.kind, dx, dy, ratio, size));
+    } else if (d.kind === "move") { l += dx; t += dy; }
     else {
+      if (d.kind.includes("w")) { l += dx; w -= dx; }
+      if (d.kind.includes("e")) w += dx;
+      if (d.kind.includes("n")) { t += dy; h -= dy; }
+      if (d.kind === "sw" || d.kind === "se") h += dy;
+    }
+    if (d.kind === "move") { l = clamp(l, 0, size.w - w); t = clamp(t, 0, size.h - h); }
+    else if (!ratio) {
       if (l < 0) { w += l; l = 0; }
       if (t < 0) { h += t; t = 0; }
       w = clamp(w, 1, size.w - l); h = clamp(h, 1, size.h - t);
     }
-    setOpts({ ...opts, left: Math.round(l), top: Math.round(t), width: Math.round(w), height: Math.round(h) });
+    setOpts({ ...opts, [keys.l]: Math.round(l), [keys.t]: Math.round(t), [keys.w]: Math.round(w), [keys.h]: Math.round(h) });
   };
   const end = () => { drag.current = null; };
 
@@ -145,7 +183,7 @@ function CropArea({ size, opts, setOpts, disabled, children }: { size: { w: numb
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute shadow-[0_0_0_9999px_rgba(0,0,0,0.55)]" style={s} />
       </div>
-      <div role="group" aria-label="Crop area" onPointerDown={start("move")}
+      <div role="group" aria-label={label} onPointerDown={start("move")}
         className={cn("absolute border-2 border-neon-cyan", disabled ? "cursor-default" : "cursor-move")} style={s}>
         <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
           {Array.from({ length: 9 }, (_, i) => <span key={i} className="border border-white/15" />)}
@@ -162,3 +200,16 @@ function CropArea({ size, opts, setOpts, disabled, children }: { size: { w: numb
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+
+/** Resize from a corner keeping width ÷ height: the opposite corner stays put and the box stays inside the image. */
+export function lockedResize(start: { l: number; t: number; w: number; h: number }, corner: "nw" | "ne" | "sw" | "se",
+  dx: number, dy: number, ratio: number, img: { w: number; h: number }) {
+  const east = corner[1] === "e", south = corner[0] === "s";
+  const ax = east ? start.l : start.l + start.w, ay = south ? start.t : start.t + start.h; // fixed corner
+  const byX = start.w + (east ? dx : -dx), byY = (start.h + (south ? dy : -dy)) * ratio;
+  let w = Math.abs(byX - start.w) >= Math.abs(byY - start.w) ? byX : byY; // follow the larger movement
+  const room = Math.min(east ? img.w - ax : ax, (south ? img.h - ay : ay) * ratio);
+  w = clamp(w, Math.min(room, Math.max(40, Math.min(img.w, img.h * ratio) * 0.15)), room); // never smaller than 15% of what fits
+  const h = w / ratio;
+  return { l: east ? ax : ax - w, t: south ? ay : ay - h, w, h };
+}

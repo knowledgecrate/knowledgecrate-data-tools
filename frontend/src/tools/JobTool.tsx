@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import type { Job, Option, ToolInfo } from "@/lib/types";
@@ -13,6 +13,7 @@ import { RedactEditor } from "@/components/RedactEditor";
 import { JobResult, TERMINAL } from "@/components/JobResult";
 import { Button } from "@/components/ui/button";
 import { Alert, Input, Label, Select, Switch } from "@/components/ui/input";
+import { EXAM_TOOL, changeKind, wideWarning } from "@/lib/examPhoto";
 
 const KEY = (slug: string) => `kc_job_${slug}`;
 
@@ -59,7 +60,14 @@ export function JobTool({ tool }: { tool: ToolInfo }) {
   const [error, setError] = useState<string | null>(null);
   const { job, token, started, clear, cancel, deleteNow } = useJob(KEY(tool.slug), tool.slug, setError);
   const pageEditor = pageEditorFor(tool);
-  const imageMode = IMAGE_EDITORS[tool.slug];
+  const exam = tool.slug === EXAM_TOOL;
+  const imageMode: ImageMode | undefined = IMAGE_EDITORS[tool.slug] ?? (exam && opts.kind === "photo" ? "photo" : undefined);
+  const typed = useRef(new Set<string>()); // fields the user changed, kept when "kind" changes
+  const setOption = (name: string, v: unknown) => {
+    if (exam && name === "kind") { setOpts(changeKind(opts, String(v), typed.current)); return; }
+    typed.current.add(name);
+    setOpts({ ...opts, [name]: v });
+  };
   const redact = tool.slug === "redact-pdf";
   const [previewOk, setPreviewOk] = useState<boolean | null>(null);
   const first = files[0];
@@ -73,6 +81,11 @@ export function JobTool({ tool }: { tool: ToolInfo }) {
     const init = initialOptions(tool.options);
     setOpts((o) => ({ ...o, ...Object.fromEntries(EDITOR_FIELDS.filter((k) => k in init).map((k) => [k, init[k]])) }));
   }, [first, pageEditor, imageMode, redact, tool.options]);
+  // exam photo: a new picture gets a new crop box (the photo editor places it once the picture loads)
+  useEffect(() => {
+    if (exam) setOpts((o) => ({ ...o, crop_left: 0, crop_top: 0, crop_width: 0, crop_height: 0 }));
+  }, [first, exam]);
+  const warning = exam ? wideWarning(opts) : null;
 
   const hidden = new Set([
     ...tool.options.filter((o) => o.hidden).map((o) => o.name),
@@ -125,13 +138,14 @@ export function JobTool({ tool }: { tool: ToolInfo }) {
   const reset = () => {
     clear();
     setError(null);
+    typed.current.clear();
     setOpts(initialOptions(tool.options));
   };
 
   const busy = progress !== null || (job && !TERMINAL.has(job.state));
 
   if (job && token) {
-    return <JobResult job={job} token={token} trackAs={tool.slug} showSizeChange={tool.slug.includes("compress")}
+    return <JobResult job={job} token={token} trackAs={tool.slug} showSizeChange={tool.slug.includes("compress")} previewFirst={exam}
       onAgain={reset} onCancel={cancel} onDelete={deleteNow} />;
   }
 
@@ -164,9 +178,10 @@ export function JobTool({ tool }: { tool: ToolInfo }) {
       {visibleOptions.length > 0 && (
         <fieldset className="grid gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:grid-cols-2" disabled={!!busy}>
           <legend className="px-2 text-sm font-semibold text-zinc-300">Options</legend>
-          {visibleOptions.map((o) => <OptionField key={o.name} o={o} value={opts[o.name]} onChange={(v) => setOpts({ ...opts, [o.name]: v })} />)}
+          {visibleOptions.map((o) => <OptionField key={o.name} o={o} value={opts[o.name]} onChange={(v) => setOption(o.name, v)} />)}
         </fieldset>
       )}
+      {warning && <Alert kind="warning">{warning}</Alert>}
       {error && <Alert>{error}</Alert>}
       {progress !== null && urlMode && <p className="flex items-center gap-2 text-sm text-zinc-400" aria-live="polite"><Loader2 className="h-4 w-4 animate-spin" />Fetching the page…</p>}
       {progress !== null && !urlMode && (

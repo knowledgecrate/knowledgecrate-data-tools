@@ -899,6 +899,17 @@ def _ink_box(im, margin: float = 0.06):
     return max(0, l - m), max(0, t - m), min(im.width, r + m), min(im.height, b + m)
 
 
+def _photo_box(im, o: dict):
+    """The crop box the user placed over the photo, kept inside the picture; None when there isn't one."""
+    vals = [int(o.get(f"crop_{k}") or 0) for k in ("left", "top", "width", "height")]
+    l, t, w, h = vals
+    if w <= 0 or h <= 0:
+        return None
+    l, t = min(l, im.width - 1), min(t, im.height - 1)
+    r, b = min(l + w, im.width), min(t + h, im.height)
+    return (l, t, r, b) if r - l >= 2 and b - t >= 2 else None
+
+
 def exam_photo_signature(ins: list[In], o: dict, work: Path) -> list[Out]:
     """A photo or signature at an exact print size (mm at a dpi) and inside a KB range, as exam forms ask."""
     import io
@@ -925,6 +936,9 @@ def exam_photo_signature(ins: list[In], o: dict, work: Path) -> list[Out]:
         # keep proportions: fit inside the box and fill the rest with white (a signature) or crop to fill (a photo)
         r = W / H
         if kind == "photo":
+            box = _photo_box(im, o)
+            if box:
+                im = im.crop(box)
             cw, ch = im.size
             if cw / ch > r:
                 nw = round(ch * r)

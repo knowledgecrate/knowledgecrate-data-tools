@@ -448,6 +448,29 @@ def test_exam_signature_and_photo(tmp_path):
     assert p.size == (276, 354) and 20 * 1024 <= res[0].path.stat().st_size <= 50 * 1024
 
 
+def test_exam_photo_square_at_35x45_mm_and_the_crop_box(tmp_path):
+    opts = {"kind": "photo", "width_mm": 35, "height_mm": 45, "dpi": "300", "min_kb": 20, "max_kb": 50}
+    w = tmp_path / "sq"; w.mkdir()
+    res = PROCESSORS["exam_photo_signature"]([f(tmp_path, "face.jpg", _noisy_photo(1000, 1000), "image/jpeg")], opts, w)
+    p, size = Image.open(res[0].path), res[0].path.stat().st_size
+    assert p.size == (413, 531) and 20 * 1024 <= size <= 50 * 1024, (p.size, size)
+    assert res[0].name == "face-photo-3.5x4.5cm.jpg"
+    # the box the user placed is used instead of the centre: red on the left, blue on the right, box on the blue
+    im = Image.new("RGB", (1000, 1000), (220, 20, 20))
+    im.paste((20, 20, 220), (500, 0, 1000, 1000))
+    b = io.BytesIO(); im.save(b, "PNG")
+    w = tmp_path / "box"; w.mkdir()
+    res = PROCESSORS["exam_photo_signature"]([f(tmp_path, "two.png", b.getvalue(), "image/png")],
+                                             {**opts, "crop_left": 600, "crop_top": 100, "crop_width": 350, "crop_height": 450}, w)
+    r, g, bl = Image.open(res[0].path).convert("RGB").resize((1, 1), Image.BOX).getpixel((0, 0))
+    assert bl > 180 and r < 60, (r, g, bl)
+    # a box partly outside the picture is kept inside it
+    w = tmp_path / "out"; w.mkdir()
+    res = PROCESSORS["exam_photo_signature"]([f(tmp_path, "two.png", b.getvalue(), "image/png")],
+                                             {**opts, "crop_left": 800, "crop_top": 700, "crop_width": 700, "crop_height": 900}, w)
+    assert Image.open(res[0].path).size == (413, 531)
+
+
 def test_pdf_to_pptx_fits_each_page_without_stretching(tmp_path, work):
     from pptx import Presentation
     doc = fitz.open()
