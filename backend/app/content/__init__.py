@@ -21,7 +21,25 @@ HINDI_REVIEWED = True
 CONTENT_UPDATED = "2026-12-25"
 
 # (path into the pack, old text, new text): found by checking the pack against the code on 2026-12-25.
+# Tools put first on a guide's cards (owner, 2026-12-25)
+GUIDE_TOOLS_FIRST: dict[str, list[str]] = {"compress-photo-signature-for-exam-forms": ["exam-photo-signature"]}
+
 CORRECTIONS: list[tuple[tuple, str, str]] = [
+    # Owner's titles (2026-12-25): the general compress pages target the general search; the 200 KB and 20 KB
+    # preset pages keep the size searches.
+    (("tools", "compress-pdf", "seo_title"), "Compress PDF to 100 KB, 200 KB or Any Size – Free",
+     "Compress PDF Online – Reduce PDF File Size Free"),
+    (("tools", "compress-image", "seo_title"), "Compress Image to 20 KB, 50 KB or Any Size – Free",
+     "Compress Image Online – Reduce JPG, PNG, WebP Size"),
+    # Owner (2026-12-25): the exam guide recommends the exam resizer first; the manual steps stay for pixel sizes.
+    (("guides", "compress-photo-signature-for-exam-forms", "body_markdown"), "## Prepare the photo\n",
+     "## The quickest way: one tool for both\n\n"
+     "Open [Photo & signature resizer for exam forms](/image/exam-photo-signature). Choose Photo or Signature, type the "
+     "width and height in mm and the smallest and largest size in KB from the notice, and download the JPG. It crops, "
+     "resizes and compresses in one go, and the note tells you the pixel size and KB of the result, so you can check "
+     "them against the form.\n\n"
+     "Use the steps below when the form gives the size in pixels instead, or when you want to do each part yourself.\n\n"
+     "## Prepare the photo\n"),
     # The exam photo and signature resizer made it 86 tools.
     (("site_pages", "/tools", "seo_title"), "All 85 Free", "All 86 Free"),
     # Only the per-minute rate limit sends Retry-After; the daily limit says when it resets instead.
@@ -61,11 +79,6 @@ def _locate(root: Any, path: tuple) -> tuple[Any, Any]:
 
 def _build() -> dict[str, Any]:
     c = copy.deepcopy(RAW)
-    for path, old, new in CORRECTIONS:
-        parent, key = _locate(c, path)
-        if old not in parent[key]:
-            raise RuntimeError(f"content correction no longer applies at {path}: {old[:50]!r}")
-        parent[key] = parent[key].replace(old, new)
     hold = c.pop("hold_until_target_kb_is_live")
     if TARGET_KB_LIVE:
         for slug, text in hold["tools"].items():
@@ -76,6 +89,13 @@ def _build() -> dict[str, Any]:
         h = c["hindi"]["compress-image"]
         h.update({k: v for k, v in HINDI_COMPRESS_IMAGE.items() if k != "faqs_first"})
         h["faqs"] = HINDI_COMPRESS_IMAGE["faqs_first"] + h["faqs"]
+    for g in c["guides"]:  # tools added to a guide's cards, first
+        g["tools"] = GUIDE_TOOLS_FIRST.get(g["slug"], []) + g["tools"]
+    for path, old, new in CORRECTIONS:  # after the hold text is merged, so a correction can change it too
+        parent, key = _locate(c, path)
+        if old not in parent[key]:
+            raise RuntimeError(f"content correction no longer applies at {path}: {old[:50]!r}")
+        parent[key] = parent[key].replace(old, new)
     return c
 
 

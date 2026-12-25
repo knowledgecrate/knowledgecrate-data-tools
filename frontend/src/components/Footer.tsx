@@ -3,6 +3,7 @@ import { Logo } from "./Logo";
 import { useApp } from "@/lib/app-context";
 import { openConsentSettings } from "@/lib/consent";
 import pages from "@/seo-pages.json";
+import { deletedAfter } from "@/lib/plans";
 
 const hindiIndex = "/hi" in pages; // only once the Hindi pages are live (backend/app/content)
 
@@ -13,7 +14,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-5">
         <div className="md:col-span-2">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm text-zinc-400">Free, self-hosted file tools. Your files are processed on our own server, never sold or shared, and deleted automatically after 60 minutes.</p>
+          <p className="mt-4 max-w-sm text-sm text-zinc-400">Free, self-hosted file tools. Your files are processed on our own server, never sold or shared, and deleted automatically {deletedAfter(site?.limits.retention_minutes ?? 60, site?.limits.pro_retention_minutes)}.</p>
         </div>
         <div>
           <h2 className="mb-3 text-sm font-semibold text-zinc-200">Tools</h2>

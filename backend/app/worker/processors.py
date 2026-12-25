@@ -861,13 +861,15 @@ def _image_compress_target(ins: list[In], o: dict, work: Path) -> list[Out]:
 
     outs = _per_image(ins, work, fn, f"-{kb}kb")
     n = len(ins)
-    each = "It is" if n == 1 else f"All {n} are"
+    each = "It is" if n == 1 else "Both are" if n == 2 else f"All {n} are"
+    shrunk_who = ("Both" if n == 2 else f"All {n}") if shrunk == n else f"{shrunk} of them"
     if missed:
         note = (f"{missed} of {n} could not get under {kb} KB even at the smallest sensible size; you get the smallest version."
                 if n > 1 else f"This picture could not get under {kb} KB even at the smallest sensible size; you get the smallest version.")
     elif shrunk:
-        note = (f"{each} under {kb} KB. " + ("Its" if n == 1 else f"{shrunk} of them had their") +
-                " width and height reduced as well, because lowering quality alone wasn't enough. Check the form's required pixel size too.")
+        note = (f"{each} under {kb} KB. " + ("Its width and height were reduced as well" if n == 1
+                                              else f"{shrunk_who} had their width and height reduced as well") +
+                ", because lowering quality alone wasn't enough. Check the form's required pixel size too.")
     else:
         note = f"{each} under {kb} KB at the highest quality that fits, with the original width and height."
     return Result(outs, note)

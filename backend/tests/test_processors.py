@@ -401,7 +401,11 @@ def test_compress_image_to_target_kb(tmp_path):
     res = PROCESSORS["image_compress"]([f(tmp_path, "photo.jpg", big, "image/jpeg")], {"mode": "target", "target_kb": 20, "as_jpg": True}, w)
     out = res[0]
     assert out.path.stat().st_size <= 20 * 1024 and out.name == "photo-20kb.jpg"
-    assert Image.open(out.path).size != (900, 700) and "reduced" in res.note  # noise can't fit by quality alone
+    assert Image.open(out.path).size != (900, 700)  # noise can't fit by quality alone
+    assert res.note.startswith("It is under 20 KB. Its width and height were reduced as well, because lowering quality alone")
+    w = tmp_path / "t1b"; w.mkdir()
+    res = PROCESSORS["image_compress"]([f(tmp_path, f"n{i}.jpg", big, "image/jpeg") for i in range(2)], {"mode": "target", "target_kb": 20, "as_jpg": True}, w)
+    assert res.note.startswith("Both are under 20 KB. Both had their width and height reduced as well, because")
     # a target the photo already fits keeps its size and says so
     w = tmp_path / "t2"; w.mkdir()
     small = make_jpg(300, 200)

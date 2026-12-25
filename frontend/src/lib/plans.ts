@@ -21,6 +21,18 @@ export function duration(minutes: number): string {
   return `${minutes} minutes`;
 }
 
+/** How long results are kept, as people say it: "60 minutes", "24 hours", "7 days". */
+export function keptFor(minutes: number): string {
+  if (minutes % 60 || minutes <= 60) return `${minutes} minutes`;
+  if (minutes <= 2 * 1440 || minutes % 1440) return `${minutes / 60} hours`;
+  return `${minutes / 1440} days`;
+}
+
+/** "after 60 minutes, or after 24 hours on Pro" (the Pro part only while a Pro plan exists). */
+export function deletedAfter(free: number, pro: number | null | undefined): string {
+  return `after ${keptFor(free)}` + (pro && pro !== free ? `, or after ${keptFor(pro)} on Pro` : "");
+}
+
 /** Yearly price as months free compared with paying monthly, e.g. 2 for ₹999 vs ₹99. */
 export function monthsFree(month: number | null, year: number | null): number {
   if (!month || !year) return 0;

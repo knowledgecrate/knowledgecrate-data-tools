@@ -16,6 +16,17 @@ EXTRA: dict[str, dict] = {
     "exam-photo-signature": {
         "seo_title": "Photo and Signature Resizer for Exam Forms – Exact cm and KB",
         "seo_description": "Resize your photo or signature to the size in cm and the KB range an exam form asks for, such as 10–20 KB. Free.",
+        "about": [
+            "Exam and recruitment forms usually set three rules for a photo or signature: a size in centimetres, a file "
+            "type and a range in KB. This tool meets all three in one step. Type the size in mm and the KB limits from the "
+            "notice, and you get a JPG that fits.",
+            "For a signature, the blank paper around the ink is cut away and the signature is centred on white at the exact "
+            "size. For a photo, the picture is cropped from the centre to the right shape, so keep your face in the middle. "
+            "The file is saved at the highest quality that stays under the upper limit. If it comes out below the lower "
+            "limit, padding inside the file brings it up without changing the picture.",
+        ],
+        "example": "A form asks for a signature of 6.0 × 2.0 cm between 10 and 20 KB. Choose Signature, type 60 and 20 mm, "
+                   "keep 300 dpi and set 10 to 20 KB. You get a JPG of 709 × 236 pixels inside that range.",
     },
 }
 TOOL_TEXT: dict[str, dict] = {**PACK_TOOLS, **EXTRA}

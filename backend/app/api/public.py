@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import Identity, get_identity
-from app.models import FAQ, Announcement, ConsentRecord, ContentPage, DataRequest, SEOMetadata
+from app.models import FAQ, Announcement, ConsentRecord, ContentPage, DataRequest, Plan, SEOMetadata
 from app.services import seo, settings_store, storage
 from app.services.catalogue import public_catalogue, visible_tool
 from app.services.ratelimit import get_redis, rate_limit
@@ -53,9 +53,11 @@ def _site(db: Session) -> dict:
         or_(Announcement.ends_at.is_(None), Announcement.ends_at >= now))).scalars().all()
     faqs = db.execute(select(FAQ).where(FAQ.scope == "home", FAQ.published).order_by(FAQ.sort_order)).scalars().all()
     reg = settings_store.get(db, "registration")
+    pro = db.execute(select(Plan).where(Plan.slug == "pro")).scalar_one_or_none()
     return {
         "branding": settings_store.get(db, "branding"),
-        "limits": {k: v for k, v in settings_store.get(db, "limits").items() if k in ("max_upload_mb", "retention_minutes", "anon_daily_jobs", "user_daily_jobs")},
+        "limits": {k: v for k, v in settings_store.get(db, "limits").items() if k in ("max_upload_mb", "retention_minutes", "anon_daily_jobs", "user_daily_jobs")}
+                  | {"pro_retention_minutes": int(pro.limits["retention_minutes"]) if pro and pro.limits.get("retention_minutes") else None},
         "analytics": {
             "umami": {"enabled": a["umami_enabled"], "script_url": a["umami_script_url"], "website_id": a["umami_website_id"]},
             "ga4": {"enabled": a["ga4_enabled"], "measurement_id": a["ga4_measurement_id"]},

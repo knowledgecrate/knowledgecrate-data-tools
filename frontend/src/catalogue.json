@@ -537,7 +537,7 @@
     "pdf size reducer"
    ],
    "input": "files",
-   "title": "Compress PDF to 100 KB, 200 KB or Any Size – Free",
+   "title": "Compress PDF Online – Reduce PDF File Size Free",
    "description": "Make a PDF smaller for email or an online form. Pick a compression level, or type a target size in KB such as 200. Compare old and new size before you download.",
    "workflow": {
     "each": true,
@@ -3196,7 +3196,7 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Compress Image to 20 KB, 50 KB or Any Size – Free",
+   "title": "Compress Image Online – Reduce JPG, PNG, WebP Size",
    "description": "Reduce a photo or signature to the KB a form asks for, such as 20 KB or 50 KB, or set the quality yourself. Up to 20 JPG, PNG or WebP files at once.",
    "workflow": {
     "each": true,

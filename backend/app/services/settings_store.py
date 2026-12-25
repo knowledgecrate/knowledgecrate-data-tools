@@ -178,9 +178,9 @@ def cached(key: str, build):
 
 
 def _public_change(session: Session, _ctx) -> None:
-    from app.models import FAQ, Announcement, AppSetting, SEOMetadata, Tool, ToolCategory
+    from app.models import FAQ, Announcement, AppSetting, Plan, SEOMetadata, Tool, ToolCategory
 
-    types = (Tool, ToolCategory, Announcement, FAQ, SEOMetadata, AppSetting)
+    types = (Tool, ToolCategory, Announcement, FAQ, SEOMetadata, AppSetting, Plan)  # Plan: Pro retention in /site
     if any(isinstance(o, types) for o in (*session.new, *session.dirty, *session.deleted)):
         after_commit_bump(session)
 

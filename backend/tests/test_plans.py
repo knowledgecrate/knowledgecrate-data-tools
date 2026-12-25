@@ -244,3 +244,15 @@ def test_gst_details_checks_and_pricing(client, db):
     pub = client.get("/api/v1/plans").json()
     assert pub["tax"] == {"gst": True, "rate": 18, "inclusive": False}
     assert "29ABCDE1234F1ZW" not in json.dumps(pub) and "998314" not in json.dumps(pub)
+
+
+def test_site_says_how_long_pro_keeps_results(client, db):
+    """The footer and Privacy Policy read Pro's retention from /site, and an admin change shows up there."""
+    pro = db.execute(select(Plan).where(Plan.slug == "pro")).scalar_one()
+    old = dict(pro.limits)
+    assert client.get("/api/v1/site").json()["limits"]["pro_retention_minutes"] == old["retention_minutes"]
+    pro.limits = {**old, "retention_minutes": 2880}
+    db.commit()
+    assert client.get("/api/v1/site").json()["limits"]["pro_retention_minutes"] == 2880
+    pro.limits = old
+    db.commit()

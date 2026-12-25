@@ -86,7 +86,7 @@ export type Me = {
 } | null;
 export type SiteConfig = {
   branding: { site_name: string; tagline: string; theme?: string };
-  limits: { max_upload_mb: number; retention_minutes: number; anon_daily_jobs: number; user_daily_jobs: number };
+  limits: { max_upload_mb: number; retention_minutes: number; anon_daily_jobs: number; user_daily_jobs: number; pro_retention_minutes?: number | null };
   analytics: { umami: { enabled: boolean; script_url: string; website_id: string }; ga4: { enabled: boolean; measurement_id: string }; custom?: { url: string } };
   privacy: { policy_version: string; honor_gpc: boolean; grievance_email: string; grievance_officer_name: string; legal_name?: string; postal_address?: string };
   registration: { enabled: boolean; magic_links_enabled: boolean };

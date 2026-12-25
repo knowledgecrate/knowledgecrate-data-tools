@@ -5,6 +5,7 @@ import { useApp } from "@/lib/app-context";
 import { Markdown } from "@/lib/markdown";
 import { openConsentSettings } from "@/lib/consent";
 import { setPageSeo } from "@/lib/seo";
+import { keptFor } from "@/lib/plans";
 
 type Page = { title: string; body_markdown: string; version: string; updated_at: string };
 
@@ -67,13 +68,13 @@ function Operator() {
 
 export function PrivacyBody() {
   const { site } = useApp();
-  const ret = site?.limits.retention_minutes ?? 60;
+  const ret = site?.limits.retention_minutes ?? 60, pro = site?.limits.pro_retention_minutes;
   return (
     <>
       <p>This policy explains what personal data KnowledgeCrate (“we”, {site?.privacy.legal_name ? <>operated by <strong>{site.privacy.legal_name}</strong></> : "the operator of knowledgecrate.in"}) processes, why, for how long, and the rights you have. We act as the <strong>data fiduciary</strong> under India's Digital Personal Data Protection Act, 2023 (DPDPA) and as the <strong>controller</strong> under the EU/UK GDPR.</p>
       <h2>1. What we collect</h2>
       <ul>
-        <li><strong>Files you upload</strong> to server-side tools, and the results. Used only to perform the operation you asked for. Inputs are deleted as soon as processing ends; results are deleted {ret} minutes after processing (or immediately when you click “Delete my files now”). We do not read, index, sell or use your files to train anything.</li>
+        <li><strong>Files you upload</strong> to server-side tools, and the results. Used only to perform the operation you asked for. Inputs are deleted as soon as processing ends; results are deleted {keptFor(ret)} after processing{pro && pro !== ret ? `, or ${keptFor(pro)} after processing on Pro` : ""} (or immediately when you click “Delete my files now”). We do not read, index, sell or use your files to train anything.</li>
         <li><strong>Job records</strong>: tool used, status, file names, sizes, checksums, the options you chose and timestamps. When the files are deleted, the file names, checksums and options are erased too; what stays is the tool, status, file sizes and types, and times, kept 30 days for guests and up to 180 days in your account history, then deleted.</li>
         <li><strong>Account data</strong> (only if you register): email, optional name, a salted Argon2id password hash, verification status and sign-in times. We ask for your date of birth at sign-up only to check that you are 18 or over; it is not stored.</li>
         <li><strong>Security & quota data</strong>: a keyed, one-way hash of your IP address (not the raw IP), browser user-agent for your session list, and daily usage counters. Our web server's short-lived logs record IP addresses (never URL query strings) for security and are rotated automatically.</li>

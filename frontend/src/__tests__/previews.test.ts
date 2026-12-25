@@ -40,7 +40,7 @@ describe("previews", () => {
   });
 });
 
-import { duration, monthsFree, rupees, toPaise } from "@/lib/plans";
+import { deletedAfter, duration, keptFor, monthsFree, rupees, toPaise } from "@/lib/plans";
 describe("plan helpers", () => {
   it("formats and parses rupees", () => {
     expect(rupees(9900)).toBe("₹99");
@@ -51,6 +51,11 @@ describe("plan helpers", () => {
     expect(toPaise("")).toBeNull();
     expect(toPaise("abc")).toBeNaN();
     expect(toPaise("1.234")).toBeNaN();
+  });
+  it("says how long results are kept", () => {
+    expect([keptFor(60), keptFor(1440), keptFor(90), keptFor(2880), keptFor(10080)]).toEqual(["60 minutes", "24 hours", "90 minutes", "48 hours", "7 days"]);
+    expect(deletedAfter(60, 1440)).toBe("after 60 minutes, or after 24 hours on Pro");
+    expect(deletedAfter(60, null)).toBe("after 60 minutes");
   });
   it("describes durations and yearly savings", () => {
     expect(duration(60)).toBe("1 hour");
