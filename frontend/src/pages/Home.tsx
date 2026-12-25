@@ -8,6 +8,7 @@ import { CATEGORY_ICON, CATEGORY_TINT } from "@/components/icons";
 import { Faq } from "@/components/Faq";
 import { setPageSeo } from "@/lib/seo";
 import { cn } from "@/lib/cn";
+import guideList from "@/content/guides-list.json";
 
 const DEFAULT_FAQS = [
   { q: "Is KnowledgeCrate free?", a: "Yes. Guests can run a couple of file jobs per day; a free account raises the daily limit. Browser-based tools (JSON, XML, text and developer tools) are unlimited." },
@@ -95,6 +96,19 @@ export default function Home() {
       <section className="mx-auto mt-20 max-w-7xl px-4" aria-labelledby="recent">
         <h2 id="recent" className="mb-6 font-display text-2xl font-bold sm:text-3xl">✨ Fresh drops</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{recentList.map((t) => <ToolCard key={t.slug} tool={t} />)}</div>
+      </section>
+
+      {/* Guides */}
+      <section className="mx-auto mt-20 max-w-7xl px-4" aria-labelledby="guides">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 id="guides" className="font-display text-2xl font-bold sm:text-3xl">📘 Guides</h2>
+          <Link to="/guides" className="flex items-center gap-1 text-sm text-neon-cyan hover:underline">All guides <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {guideList.slice(0, 6).map((g) => (
+            <li key={g.path}><Link to={g.path} className="block h-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-zinc-200 hover:border-neon-cyan/50 hover:text-white">{g.title}</Link></li>
+          ))}
+        </ul>
       </section>
 
       {/* How it works */}

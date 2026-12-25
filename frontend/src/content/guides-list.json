@@ -1,0 +1,42 @@
+[
+ {
+  "path": "/guides/compress-photo-signature-for-exam-forms",
+  "title": "How to get your photo and signature to the right KB for an exam form"
+ },
+ {
+  "path": "/guides/compress-pdf-to-200kb",
+  "title": "How to compress a PDF to 200 KB, 100 KB or any limit"
+ },
+ {
+  "path": "/guides/combine-certificates-into-one-pdf",
+  "title": "How to combine certificates and marksheets into one PDF"
+ },
+ {
+  "path": "/guides/make-scanned-hindi-pdf-searchable",
+  "title": "How to copy and search text in a scanned Hindi PDF"
+ },
+ {
+  "path": "/guides/share-aadhaar-pan-safely",
+  "title": "How to hide Aadhaar, PAN and bank details before you share a PDF"
+ },
+ {
+  "path": "/guides/send-confidential-pdf-to-client",
+  "title": "How to prepare a confidential PDF before you send it to a client"
+ },
+ {
+  "path": "/guides/make-upi-qr-code-for-shop",
+  "title": "How to make a UPI QR code for your shop counter"
+ },
+ {
+  "path": "/guides/fix-invalid-json-errors",
+  "title": "How to fix invalid JSON: seven common errors"
+ },
+ {
+  "path": "/guides/convert-word-to-pdf-with-api",
+  "title": "How to convert Word to PDF automatically with the KnowledgeCrate API"
+ },
+ {
+  "path": "/guides/open-iphone-heic-photos-on-windows",
+  "title": "How to open and convert iPhone HEIC photos"
+ }
+]

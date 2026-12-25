@@ -5,19 +5,22 @@
   "noindex": false
  },
  "/tools": {
-  "title": "All tools",
-  "description": "Browse every KnowledgeCrate tool: PDF, image, JSON, XML, converters, developer and text utilities.",
-  "noindex": false
+  "title": "All 86 Free Online Tools – PDF, Image, JSON, QR and More",
+  "description": "See every KnowledgeCrate tool on one page: PDF, image, JSON, XML, converters, developer tools, archives, QR codes and calculators. Search and start.",
+  "noindex": false,
+  "exact": true
  },
  "/workflows": {
-  "title": "Workflows: chain file tools in one run",
-  "description": "Chain file tools into one run: compress, watermark, add page numbers and protect a PDF, or resize and convert a batch of images, with one download.",
-  "noindex": false
+  "title": "PDF and Image Workflows – Chain Tools in One Run",
+  "description": "Run several file tools in one go: add a watermark, number the pages and lock the PDF, or resize and convert a batch of photos. Free account needed.",
+  "noindex": false,
+  "exact": true
  },
  "/developers": {
-  "title": "KnowledgeCrate API for developers",
-  "description": "Convert, compress and process files from your own programs with a personal API key: Word to PDF, merge, OCR and more.",
-  "noindex": false
+  "title": "File Conversion API – PDF, OCR, Word to PDF | KnowledgeCrate",
+  "description": "Convert, merge, compress and run OCR on files from your own code with a simple REST API. Includes curl and Python examples, webhooks and an API key.",
+  "noindex": false,
+  "exact": true
  },
  "/pricing": {
   "title": "Pricing",
@@ -98,5 +101,82 @@
   "title": "Page not found",
   "description": "This page does not exist.",
   "noindex": true
+ },
+ "/guides": {
+  "title": "Guides – PDF, Photo, QR and JSON Help | KnowledgeCrate",
+  "description": "Short, practical guides: get a PDF under 200 KB, prepare photos for forms, hide private details, make a UPI QR code, fix broken JSON and more.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guides"
+ },
+ "/guides/compress-photo-signature-for-exam-forms": {
+  "title": "How to Compress a Photo and Signature for Exam Forms",
+  "description": "Resize your photo and signature to the pixels and KB an online exam form asks for, step by step, and fix the errors that stop uploads. Free tools.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/compress-pdf-to-200kb": {
+  "title": "How to Compress a PDF to 200 KB or 100 KB for Upload",
+  "description": "Bring a PDF under a form's KB limit without making it unreadable. Steps, settings and what to do when the file won't get any smaller. Free tool.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/combine-certificates-into-one-pdf": {
+  "title": "How to Combine Certificates and Marksheets into One PDF",
+  "description": "Join photos and PDFs of your documents into one clean, ordered file for an admission or job form, then bring it under the size limit. Step by step.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/make-scanned-hindi-pdf-searchable": {
+  "title": "How to Copy Text from a Scanned Hindi PDF (Free OCR)",
+  "description": "Turn a scanned Hindi, Marathi or other Indian-language PDF into text you can search and copy. Steps, tips for better results and how to edit it.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/share-aadhaar-pan-safely": {
+  "title": "How to Hide Aadhaar and PAN Numbers in a PDF Safely",
+  "description": "Black out Aadhaar, PAN, phone and account numbers so that they can't be copied back. Why a drawn black box isn't enough, and how to check your file.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/send-confidential-pdf-to-client": {
+  "title": "How to Send a Confidential PDF: Watermark and Password",
+  "description": "Add a watermark, page numbers and a password to a quotation or report in the right order, or do all three in one run with a free workflow.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/make-upi-qr-code-for-shop": {
+  "title": "How to Make a UPI QR Code for Your Shop (Free)",
+  "description": "Create a printable UPI payment QR code with your UPI ID, test it safely and print it at the right size. Free, with no app and no sign-up needed.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/fix-invalid-json-errors": {
+  "title": "How to Fix Invalid JSON: 7 Common Errors with Examples",
+  "description": "See why JSON fails to parse and how to fix it: trailing commas, single quotes, missing quotes, comments, bad escapes and more, with examples.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/convert-word-to-pdf-with-api": {
+  "title": "Convert Word to PDF with an API: Python and curl Guide",
+  "description": "Convert DOCX files to PDF from your own code in three steps: start a job, check its state and download the PDF. With curl and Python examples.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
+ },
+ "/guides/open-iphone-heic-photos-on-windows": {
+  "title": "How to Open iPhone HEIC Photos on Windows and Android",
+  "description": "Can't open a .heic photo? Convert it to JPG for free, turn several into one PDF, or set your iPhone to save new photos as JPG. Simple steps.",
+  "noindex": false,
+  "exact": true,
+  "kind": "guide"
  }
 }

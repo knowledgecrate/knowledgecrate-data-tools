@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Tool, ToolCategory
 from app.tools.registry import CATEGORIES, TOOLS, TOOLS_BY_SLUG
-from app.tools.seo_text import category_text
+from app.tools.seo_text import category_text, fallback_title
 
 
 def sync_registry(db: Session) -> None:
@@ -38,7 +38,7 @@ def public_catalogue(db: Session, include_hidden: bool = False) -> dict:
                     sort_order=r.sort_order, added_at=r.added_at.isoformat())
         # An admin's rename or new short line wins over the written search title or description
         if r.name != d.name:
-            item["title"] = f"{r.name} – Free Online, No Sign-up"
+            item["title"] = fallback_title(r.name)
         if r.short_description != d.short:
             item["description"] = r.short_description
         tools.append(item)

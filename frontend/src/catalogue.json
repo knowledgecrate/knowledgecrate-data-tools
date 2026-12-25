@@ -3,13 +3,26 @@
   {
    "slug": "pdf",
    "name": "PDF tools",
-   "description": "Merge, split, compress, protect and convert PDFs.",
-   "title": "PDF Tools – Merge, Split, Compress, Sign and Convert",
-   "seo_description": "25 PDF tools: merge, split, compress to a size in KB, sign, protect, OCR and convert to Word or images. Free, no sign-up.",
-   "intro": [
-    "Most PDF jobs fall into four kinds: putting pages in order, changing what is on them, locking or unlocking the file, and turning it into something else. The tools below are grouped that way.",
-    "For an upload form with a size limit, start with Compress PDF and type the limit in KB. If a scanned PDF will not let you search or copy text, run OCR PDF first; PDF to Word gives better results on a PDF that has real text.",
-    "Files go to our own server for processing and are deleted 60 minutes later, or straight away when you press Delete. Sign PDF is the exception: it runs entirely in your browser, so the document never leaves your device."
+   "description": "Merge, split, compress, sign, protect and convert PDFs. Pick a tool to start.",
+   "title": "Free PDF Tools Online – Merge, Compress, Convert, Sign",
+   "seo_description": "25 free PDF tools in one place: merge, split, compress to a set size, sign, redact, lock, run OCR in Indian languages and convert to Word or Excel.",
+   "about": [
+    "Most PDF jobs are small but urgent: a form wants one file under 200 KB, a page is upside down, or a scan has to be searchable. Choose the tool for the job, add your file and download the result. You don't need an account for the single tools, though a daily limit applies to file jobs.",
+    "Not sure where to start? To make a file smaller, use Compress PDF. To put files together, use Merge PDF. To change the wording, use PDF to Word. If you can't select the text in your PDF, it is a scan, so begin with OCR PDF."
+   ],
+   "faqs": [
+    {
+     "q": "Which PDF tools work without uploading my file?",
+     "a": "Sign PDF works entirely in your browser. The others send the file to our own server, where it is processed and then deleted automatically."
+    },
+    {
+     "q": "Why does a tool say my PDF is password-protected?",
+     "a": "Locked files can't be changed. Remove the password with Unlock PDF first, using the password you know."
+    },
+    {
+     "q": "Can I run several PDF tools in one go?",
+     "a": "Yes. A workflow can add a watermark, page numbers and a password in a single run. It needs a free account."
+    }
    ],
    "groups": [
     {
@@ -62,13 +75,26 @@
   {
    "slug": "image",
    "name": "Image tools",
-   "description": "Resize, compress, crop, rotate and convert images.",
-   "title": "Image Tools – Resize, Compress to KB, Crop, Convert",
-   "seo_description": "Resize and compress photos to an exact KB size, crop, convert HEIC or WebP to JPG, remove backgrounds. Free, no sign-up.",
-   "intro": [
-    "Application forms usually ask for two things at once: a size in pixels or centimetres, and a file size in KB. Resize or crop first to get the shape right, then compress to the KB limit. For exam photos and signatures, the exam form resizer does both in one step.",
-    "Convert image opens iPhone HEIC pictures and saves them as JPG, PNG or WebP. Remove background gives you a transparent PNG, or a white one for documents that need it.",
-    "Add text to image and Image dimensions work inside your browser; the others process files on our server and delete them after 60 minutes."
+   "description": "Compress, resize, crop and convert pictures, or remove the background.",
+   "title": "Free Image Tools – Compress, Resize, Convert, Crop",
+   "seo_description": "Compress, resize, crop, rotate and convert photos, remove a background, or make a favicon. Works with JPG, PNG, WebP and iPhone HEIC. Free online.",
+   "about": [
+    "Get a photo ready for a form, a shop listing or a website. Many tools take up to 20 pictures at once, so you can treat a whole batch the same way.",
+    "If a form gives you a size in pixels, start with Crop image and Resize image, then use Compress image to bring down the KB. If a photo won't open at all, Convert image can turn HEIC, AVIF and TIFF into JPG."
+   ],
+   "faqs": [
+    {
+     "q": "In which order should I crop, resize and compress?",
+     "a": "Crop first, resize second and compress last. That way you don't lose quality on parts you were going to remove."
+    },
+    {
+     "q": "Which format should I choose?",
+     "a": "JPG for photos, PNG for logos and transparent pictures, and WebP for your own website."
+    },
+    {
+     "q": "Are my original photos changed?",
+     "a": "No. You always download a new file, and the one on your device stays as it was."
+    }
    ],
    "groups": [
     {
@@ -106,84 +132,154 @@
   {
    "slug": "json",
    "name": "JSON tools",
-   "description": "Format, validate, compare and convert JSON.",
-   "title": "JSON Tools – Format, Validate, Compare and Convert",
-   "seo_description": "Format, validate, minify, compare and convert JSON to CSV or XML. Every JSON tool runs in your browser; nothing is uploaded.",
-   "intro": [
-    "Every JSON tool here runs in your browser, so you can paste API responses or configuration that you would rather not send anywhere.",
-    "If a file will not load somewhere, the validator points to the line and column of the first mistake. The compare tool ignores key order and spacing and shows only what really changed."
+   "description": "Format, check, compare and convert JSON. Everything runs in your browser.",
+   "title": "Free JSON Tools – Format, Validate, Compare, Convert",
+   "seo_description": "Format, check, compare and minify JSON, or convert it to CSV and XML. All JSON tools run in your browser, so the data you paste is never uploaded.",
+   "about": [
+    "These tools help with everyday work on APIs, settings files and data exports. Paste your JSON and see the result at once, with no upload and no daily limit.",
+    "Start with JSON validator if something is broken, JSON formatter if it is hard to read, and JSON compare if it used to work and you want to know what changed."
+   ],
+   "faqs": [
+    {
+     "q": "Is it safe to paste company data?",
+     "a": "The text is processed in your browser and isn't sent to us. Follow your company's own rules, and leave out live passwords and keys."
+    },
+    {
+     "q": "Can I open a large JSON file?",
+     "a": "Yes, within what your browser and device can handle. Very large files may be slow, and a desktop editor suits them better."
+    }
    ],
    "groups": []
   },
   {
    "slug": "xml",
    "name": "XML tools",
-   "description": "Format, validate, query and convert XML safely.",
-   "title": "XML Tools – Format, Validate, XPath and Convert XML Online",
-   "seo_description": "Format, minify, compare and convert XML, run XPath queries and validate against an XSD schema. Free, no sign-up.",
-   "intro": [
-    "The formatter, validator, viewer, compare and XPath tools run in your browser. XSD validation runs on our server, with external entities and network access switched off, and nothing is kept.",
-    "Use the validator to find where a document stops being well formed, and the XSD validator to check that it also follows a schema, such as one for an e-invoice or a data feed."
+   "description": "Format, check, search and convert XML.",
+   "title": "Free XML Tools – Format, Validate, XPath, XSD, Convert",
+   "seo_description": "Format, check and compare XML, test XPath, validate against an XSD schema or convert XML to JSON. Free online tools for feeds, invoices and settings.",
+   "about": [
+    "XML is still behind sitemaps, e-invoices, bank files and many older systems. Use these tools to read it, find what is broken and convert it for newer code.",
+    "All of them run in your browser, except XSD validator. That one checks your XML in memory on our server and doesn't store it."
+   ],
+   "faqs": [
+    {
+     "q": "What is the difference between the XML validator and the XSD validator?",
+     "a": "The XML validator checks that the tags are written correctly. The XSD validator also checks that the document follows the rules in a schema."
+    },
+    {
+     "q": "Why is my sitemap or feed refused?",
+     "a": "Check it with XML validator first. An unescaped & in a web address is a very common cause."
+    }
    ],
    "groups": []
   },
   {
    "slug": "convert",
    "name": "Converters",
-   "description": "Convert Office documents, text and data formats.",
-   "title": "Convert to PDF – Word, Excel, PowerPoint, HTML and Web Pages",
-   "seo_description": "Turn Word, Excel and PowerPoint files, HTML, plain text or a web page link into PDF. Free, no sign-up.",
-   "intro": [
-    "Office files are converted with the fonts installed on our server. A document that uses an unusual font may come out with a similar-looking one; embedding fonts when you save from Word avoids that.",
-    "Web page to PDF works best for articles and other pages that show their content without JavaScript. For spreadsheets, set the print area in Excel first if you only need part of a sheet."
+   "description": "Turn Word, Excel, PowerPoint, HTML and text files into PDF.",
+   "title": "File Converters – Word, Excel, PowerPoint, HTML to PDF",
+   "seo_description": "Convert Word, Excel, PowerPoint, HTML and text files to PDF, or save a web page as a PDF. Free online, with no Office software needed on your device.",
+   "about": [
+    "A PDF looks the same on every device and can't be changed by accident, which is why offices, schools and customers ask for it. Pick the type of file you have and convert it here.",
+    "Need to go the other way? PDF to Word, PDF to Excel and PDF to PowerPoint are with the PDF tools."
+   ],
+   "faqs": [
+    {
+     "q": "Will the PDF look exactly like my document?",
+     "a": "Usually very close. The main difference comes from fonts: if yours isn't on our server, a similar one is used. Common fonts give the best match."
+    },
+    {
+     "q": "Can I convert several files into one PDF?",
+     "a": "Convert each file and join them with Merge PDF, or use the ready-made workflow for Word files with a free account."
+    }
    ],
    "groups": []
   },
   {
    "slug": "developer",
    "name": "Developer tools",
-   "description": "Encoders, hashes, UUIDs and timestamps.",
-   "title": "Developer Tools – Base64, URL Encode, Hash, UUID",
-   "seo_description": "Encode and decode Base64, URLs and HTML, generate UUIDs and hashes, convert Unix timestamps. Runs in your browser.",
-   "intro": [
-    "Small converters for everyday programming jobs. All of them run in your browser, so tokens and test data stay on your machine.",
-    "Base64 and URL encoding are not encryption: anyone can reverse them. For checking that a file has not changed, compare its SHA-256 hash."
+   "description": "Encode, decode, hash and convert, right in your browser.",
+   "title": "Free Developer Tools – Base64, UUID, Hash, Timestamp",
+   "seo_description": "Encode Base64 and URLs, escape HTML, make UUIDs, create SHA hashes and convert Unix timestamps to IST. Free, private and running in your browser.",
+   "about": [
+    "Small jobs that come up all day while you build or fix software. Every tool here works in your browser, so what you paste isn't sent to a server, and there is no daily limit.",
+    "Working with data? See the JSON tools and XML tools. To convert files from your own programs, use the KnowledgeCrate API."
+   ],
+   "faqs": [
+    {
+     "q": "Do I need an account?",
+     "a": "No, not for these tools. You need a free account with a verified email only for an API key."
+    },
+    {
+     "q": "Is Base64 or hashing a kind of encryption?",
+     "a": "No. Base64 can be decoded by anyone, and a hash is a one-way fingerprint. Neither hides information the way encryption does."
+    }
    ],
    "groups": []
   },
   {
    "slug": "archive",
    "name": "Archive & text",
-   "description": "ZIP files and everyday text utilities.",
-   "title": "ZIP and Text Tools – Extract ZIP, 7z, RAR; Compare Text",
-   "seo_description": "Create ZIP files, extract ZIP, 7z and RAR archives safely, compare texts, count words and clean up lists. Free.",
-   "intro": [
-    "Archives are opened in an isolated worker that checks file names and sizes, so a damaged or booby-trapped archive cannot write outside its folder or fill the disk.",
-    "The text tools, from word counting to removing duplicate lines, run in your browser and handle Hindi and other scripts."
+   "description": "Open and create archives, and tidy up text and lists.",
+   "title": "ZIP, RAR, 7z and Text Tools – Free Online",
+   "seo_description": "Create ZIP files, open ZIP, RAR and 7z archives without extra software, count words, compare texts, sort lists and remove duplicates. Free online.",
+   "about": [
+    "Open an archive that your phone or computer can't, or pack several files into one ZIP before you send them.",
+    "The text tools count words, compare two versions, sort lists, remove repeated lines and change capital letters. They run in your browser with no upload."
+   ],
+   "faqs": [
+    {
+     "q": "How do I open a RAR file without WinRAR?",
+     "a": "Use Extract RAR. Add the file and download what you need. Password-protected and multi-part archives aren't supported."
+    },
+    {
+     "q": "Can I create a ZIP with a password?",
+     "a": "Not at the moment. If the contents are private PDFs, lock each one with Protect PDF before you zip them."
+    }
    ],
    "groups": []
   },
   {
    "slug": "codes",
    "name": "QR & barcode tools",
-   "description": "QR codes, password-protected QR codes and barcodes.",
-   "title": "QR Code and Barcode Generator – Free, No Sign-up",
-   "seo_description": "Make QR codes for links, Wi-Fi and UPI, password-protected QR codes and barcodes. Download as PNG or SVG.",
-   "intro": [
-    "Codes are drawn in your browser and do not depend on our server once printed: a plain QR code keeps working even if this site is gone.",
-    "Use SVG for print, since it stays sharp at any size, and test the code with your phone before printing many copies."
+   "description": "Make QR codes and barcodes, and save them as PNG or SVG.",
+   "title": "Free QR Code and Barcode Generator – PNG and SVG",
+   "seo_description": "Make QR codes for links, Wi-Fi, contacts and UPI, protect one with a password, or create EAN, UPC and Code 128 barcodes. Free PNG and SVG downloads.",
+   "about": [
+    "Create codes for a shop counter, menu, visiting card, stock label or carton. They are made in your browser, and the QR codes made with the standard generator don't expire.",
+    "Always test a code on real paper with more than one phone or scanner before you print many copies."
+   ],
+   "faqs": [
+    {
+     "q": "What is the difference between a QR code and a barcode?",
+     "a": "A barcode holds a short number or text, mostly for tills and stock. A QR code holds much more, such as a link or contact card, and any phone camera can read it."
+    },
+    {
+     "q": "PNG or SVG?",
+     "a": "SVG for printing, because it stays sharp at any size. PNG for websites, documents and chat."
+    }
    ],
    "groups": []
   },
   {
    "slug": "calculators",
    "name": "Calculators",
-   "description": "Units, area, CBM/CFT and currency.",
-   "title": "Unit Converter and Calculators – Area, CBM, CFT and Currency",
-   "seo_description": "Convert units including gaj and guntha, work out CBM and CFT for shipping, and convert currencies. Free.",
-   "intro": [
-    "The unit converter covers metric, imperial and common Indian units. Local land units such as bigha differ from state to state, so they are left out rather than given a single value that may be wrong where you are.",
-    "The CBM calculator gives volume in cubic metres and cubic feet for cartons and shipments."
+   "description": "Convert units and currencies, and work out shipping volume and area.",
+   "title": "Unit, CBM and Currency Calculators – Free Online",
+   "seo_description": "Convert units including gaj, guntha and tola, work out CBM, CFT and volumetric weight, or check currency rates for INR and more. Free online.",
+   "about": [
+    "Quick answers for measurements, shipping and money. The unit converter includes units used in India for land, grain and gold.",
+    "The CBM calculator gives volume, CFT and chargeable weight for cartons. The currency converter uses the European Central Bank's daily rates and shows their date."
+   ],
+   "faqs": [
+    {
+     "q": "Are the currency rates live?",
+     "a": "No. They are published once each working day and are for information. Your bank or card will use its own rate."
+    },
+    {
+     "q": "Which divisor should I use for volumetric weight?",
+     "a": "Many couriers use 5000 and air freight often uses 6000. Your carrier's price list has the right number."
+    }
    ],
    "groups": []
   }
@@ -194,7 +290,7 @@
    "category": "pdf",
    "path": "/pdf/merge-pdf",
    "name": "Merge PDF",
-   "short": "Combine multiple PDFs into one document in the order you choose.",
+   "short": "Combine up to 20 PDFs into one file, in the order you choose.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -212,24 +308,20 @@
    ],
    "faqs": [
     {
-     "q": "Can I change the order of the files?",
-     "a": "Yes. Drag the files in the list before you press Merge PDF; the file at the top becomes the first pages. To move single pages around after merging, use Rearrange pages."
+     "q": "Will merging reduce the quality?",
+     "a": "No. Pages are copied across without being compressed again. If the merged file is too big to upload, run it through Compress PDF afterwards."
     },
     {
-     "q": "Why does it say a PDF is password-protected?",
-     "a": "A PDF that needs a password to open cannot be read, so it cannot be merged. Open it with Unlock PDF using its password, then merge the unlocked copy."
+     "q": "Why was one of my PDFs refused?",
+     "a": "It is probably locked with a password. Use Unlock PDF with the password you know, then merge the unlocked copy."
     },
     {
-     "q": "Will the quality drop?",
-     "a": "No. Pages are copied as they are: text stays sharp and pictures are not compressed again. Pages of different sizes keep their own size; use Resize PDF pages afterwards if they should all be A4."
+     "q": "Can I merge photos and PDFs together?",
+     "a": "Not in one step. Turn the photos into a PDF with Images to PDF first, then merge that PDF with the others."
     },
     {
-     "q": "Is anything left out of the merged file?",
-     "a": "The pages, with their text, pictures and links, are kept. The bookmark list (outline) of the original files is not, and fillable form fields may stop working, so fill in and save any forms before merging."
-    },
-    {
-     "q": "How many files can I merge?",
-     "a": "Between 2 and 20 PDFs at a time. Each file must fit within the upload size your plan allows, shown in the drop area. For more than 20, merge in batches and then merge the results."
+     "q": "Are bookmarks kept?",
+     "a": "No. The pages are kept, but the clickable outline that some PDFs show at the side is not carried into the merged file."
     },
     {
      "q": "What happens to my files?",
@@ -246,8 +338,8 @@
     "join pdf"
    ],
    "input": "files",
-   "title": "Merge PDF – Combine PDF Files in Any Order, Free, No Sign-up",
-   "description": "Join several PDFs into one and put the pages in the order you want. Free, no sign-up, files deleted after an hour.",
+   "title": "Merge PDF Files Online – Free, No Sign-up Needed",
+   "description": "Combine up to 20 PDFs into one file in the order you want. Drag to reorder, then download a single PDF. Files are deleted automatically after processing.",
    "workflow": {
     "each": false,
     "makes": [
@@ -267,7 +359,7 @@
    "category": "pdf",
    "path": "/pdf/split-pdf",
    "name": "Split PDF",
-   "short": "Split a PDF into single pages or custom ranges, delivered as a ZIP.",
+   "short": "Split a PDF into single pages or your own page ranges, delivered as one ZIP.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -310,20 +402,16 @@
    ],
    "faqs": [
     {
-     "q": "How do I write the page ranges?",
-     "a": "Separate the PDFs you want with semicolons and the pages inside one PDF with commas: 1-3;4,6;7-10 gives three files. A range must go upwards (3-1 is refused) and a page can appear only once inside a part."
+     "q": "What is the difference between Split PDF and Extract pages?",
+     "a": "Split PDF makes several files from one document. Extract pages makes one new PDF that holds only the pages you pick."
     },
     {
-     "q": "It says a page does not exist. Why?",
-     "a": "The range asks for a page number higher than the number of pages in the PDF. The message tells you how many pages the file has, so you can correct the range."
+     "q": "What do the comma and the semicolon mean?",
+     "a": "A semicolon starts a new file. A comma or a dash keeps pages in the same file, so 1-2,5;3-4 gives one PDF with pages 1, 2 and 5 and another with pages 3 and 4."
     },
     {
-     "q": "Do the parts lose quality?",
-     "a": "No. Pages are copied without being changed, so text and pictures look exactly as they did in the original."
-    },
-    {
-     "q": "I only need a few pages, not a ZIP. Is there a quicker way?",
-     "a": "Use Extract pages: it gives one PDF containing just the pages you list."
+     "q": "Why do I get a ZIP?",
+     "a": "Several files are easier to download as one ZIP. Phones and computers can open it without extra software in most cases, or you can use Extract ZIP."
     },
     {
      "q": "What happens to my files?",
@@ -336,8 +424,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Split PDF – Separate Pages or Ranges, Free, No Sign-up",
-   "description": "Cut a PDF into single pages or ranges like 1-3 and 4-10, downloaded as a ZIP. Free, no sign-up.",
+   "title": "Split PDF Online – Separate Pages or Page Ranges Free",
+   "description": "Split one PDF into single pages or your own page ranges, such as 1-3 and 4-6. Get every part in one ZIP. Free, with no software to install.",
    "workflow": {
     "each": true,
     "makes": [
@@ -357,7 +445,7 @@
    "category": "pdf",
    "path": "/pdf/compress-pdf",
    "name": "Compress PDF",
-   "short": "Reduce PDF file size while keeping it readable, or shrink it to an exact size such as 200 KB.",
+   "short": "Make a PDF smaller for email or upload forms. Pick a level, or type the size you need in KB.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -415,20 +503,24 @@
    ],
    "faqs": [
     {
+     "q": "Why did my PDF hardly get smaller?",
+     "a": "Most of the saving comes from pictures. A PDF that is mainly text is already small, and one that was compressed before has little left to give. If compression doesn't help, the tool keeps your pages as they were."
+    },
+    {
+     "q": "Will the text become blurry?",
+     "a": "Real text stays sharp at every level. In a scan the whole page is a picture, so strong compression softens the words too. Open the result and check small print, stamps and signatures."
+    },
+    {
+     "q": "How many KB are in 1 MB?",
+     "a": "This tool counts 1 MB as 1024 KB, so for a 2 MB limit type 2048, or 2000 to stay safely below it."
+    },
+    {
+     "q": "What else can I do if it still doesn't fit?",
+     "a": "Remove pages you don't need with Delete pages, or scan again in black and white or at a lower resolution, then compress the new file."
+    },
+    {
      "q": "Can I compress to an exact size?",
      "a": "Choose \"Target file size\" and enter the size in KB, for example 200 KB for an upload form. KnowledgeCrate lowers image resolution and quality step by step and keeps the best-looking result that fits. If the PDF is mostly text it may not shrink that far; you then get the smallest readable version and a note saying so."
-    },
-    {
-     "q": "Why did my PDF hardly get smaller?",
-     "a": "Compression shrinks the pictures inside a PDF. A file that is mostly text, fonts or drawings has little to remove; scanned documents and PDFs full of photos shrink the most."
-    },
-    {
-     "q": "Which strength should I choose?",
-     "a": "Recommended (150 dpi) reads well on screen and prints acceptably. Strong (72 dpi) is for screen-only reading and email; small print in scans can become hard to read. Light (300 dpi) keeps print quality and saves less."
-    },
-    {
-     "q": "Can I compress a password-protected PDF?",
-     "a": "Not directly. Remove the password with Unlock PDF first, compress, and protect it again with Protect PDF if you need to."
     },
     {
      "q": "What happens to my files?",
@@ -445,8 +537,8 @@
     "pdf size reducer"
    ],
    "input": "files",
-   "title": "Compress PDF – Reduce PDF Size to 100 KB or 200 KB, Free",
-   "description": "Make a PDF smaller for email or upload forms: pick a strength or type an exact size in KB. Free, no sign-up, deleted after an hour.",
+   "title": "Compress PDF to 100 KB, 200 KB or Any Size – Free",
+   "description": "Make a PDF smaller for email or an online form. Pick a compression level, or type a target size in KB such as 200. Compare old and new size before you download.",
    "workflow": {
     "each": true,
     "makes": [
@@ -466,7 +558,7 @@
    "category": "pdf",
    "path": "/pdf/extract-pages",
    "name": "Extract pages",
-   "short": "Create a new PDF containing only the pages you select.",
+   "short": "Pick the pages you want and save them as one new PDF.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -493,6 +585,14 @@
    ],
    "faqs": [
     {
+     "q": "Do the pages stay in their original order?",
+     "a": "Yes. To change the order as well, use Rearrange pages."
+    },
+    {
+     "q": "Should I type the printed page number?",
+     "a": "Use the position in the file, not the number printed on the page. If a report has a cover and a contents page, its printed page 1 may be page 3 of the PDF."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -503,8 +603,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Extract pages – Free Online, No Sign-up",
-   "description": "Create a new PDF containing only the pages you select.",
+   "title": "Extract Pages from PDF Online – Save Only What You Need",
+   "description": "Pick the pages you want from a PDF and save them as a new file. Click thumbnails or type numbers such as 1-3,5. Your original file stays unchanged.",
    "workflow": {
     "each": true,
     "makes": [
@@ -524,7 +624,7 @@
    "category": "pdf",
    "path": "/pdf/delete-pages",
    "name": "Delete pages",
-   "short": "Remove selected pages from a PDF.",
+   "short": "Remove blank, wrong or unwanted pages from a PDF.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -551,6 +651,14 @@
    ],
    "faqs": [
     {
+     "q": "Can I get a deleted page back?",
+     "a": "Yes, from your own original. The tool makes a new file and doesn't touch the one on your device."
+    },
+    {
+     "q": "Can I delete every page?",
+     "a": "No. At least one page has to stay in the document."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -561,8 +669,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Delete pages – Free Online, No Sign-up",
-   "description": "Remove selected pages from a PDF.",
+   "title": "Delete Pages from PDF Online – Free and Easy",
+   "description": "Remove blank, wrong or private pages from a PDF. Click the bin on a page or type the page numbers, then download the shorter file. No software needed.",
    "workflow": {
     "each": true,
     "makes": [
@@ -609,6 +717,14 @@
    ],
    "faqs": [
     {
+     "q": "Can I type the order instead of dragging?",
+     "a": "Yes. Type the pages in the order you want, such as 3,1,2,4-10. Any page you leave out is removed."
+    },
+    {
+     "q": "Can I use the same page twice?",
+     "a": "No. Each page can appear once. To repeat a page, extract it first and add it back with Insert pages."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -619,8 +735,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Rearrange pages – Free Online, No Sign-up",
-   "description": "Drag PDF pages into a new order and drop the ones you don't need.",
+   "title": "Rearrange PDF Pages Online – Drag, Drop and Reorder",
+   "description": "Put PDF pages in the right order by dragging thumbnails. Bin the pages you don't want, restore them if you change your mind, and download the new PDF.",
    "workflow": {
     "each": true,
     "makes": [
@@ -640,7 +756,7 @@
    "category": "pdf",
    "path": "/pdf/insert-pages",
    "name": "Insert pages",
-   "short": "Insert the pages of a second PDF into the first at a chosen position.",
+   "short": "Add the pages of one PDF into another, exactly where you want them.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -668,6 +784,14 @@
    ],
    "faqs": [
     {
+     "q": "How do I put the new pages at the very beginning?",
+     "a": "Type 0 as the page number. To put them at the end, type the number of the last page of the main PDF."
+    },
+    {
+     "q": "Which file goes first?",
+     "a": "Add the main document first and the PDF you want to insert second."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -678,8 +802,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Insert pages – Free Online, No Sign-up",
-   "description": "Insert the pages of a second PDF into the first at a chosen position.",
+   "title": "Insert Pages into a PDF Online – Free Tool",
+   "description": "Add the pages of one PDF into another at the exact place you choose, such as after page 4 or at the start. Free, online and nothing to install.",
    "popular": false
   },
   {
@@ -687,7 +811,7 @@
    "category": "pdf",
    "path": "/pdf/rotate-pdf",
    "name": "Rotate PDF",
-   "short": "Rotate all or selected PDF pages by 90, 180 or 270 degrees.",
+   "short": "Turn sideways or upside-down PDF pages the right way up, and keep them that way.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -744,6 +868,14 @@
    ],
    "faqs": [
     {
+     "q": "Can I rotate only some pages?",
+     "a": "Yes. Use the arrow on a page's thumbnail, or type a page list such as 2,5-7. A blank list turns every page."
+    },
+    {
+     "q": "Does rotating lower the quality?",
+     "a": "No. Only the direction of the page changes; text and pictures are left alone."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -753,8 +885,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Rotate PDF – Free Online, No Sign-up",
-   "description": "Rotate all or selected PDF pages by 90, 180 or 270 degrees.",
+   "title": "Rotate PDF Online and Save It – One Page or All Pages",
+   "description": "Turn sideways or upside-down PDF pages the right way up and save the change for good. Rotate a single page, a range or the whole file. Free to use.",
    "workflow": {
     "each": true,
     "makes": [
@@ -774,7 +906,7 @@
    "category": "pdf",
    "path": "/pdf/resize-pdf",
    "name": "Resize PDF pages",
-   "short": "Change the page size (A3, A4, A5, Letter, Legal…): scale the content to fit, or keep it the same size and centre it.",
+   "short": "Change a PDF's paper size to A4, A3, A5, Letter, Legal or your own measurements.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -907,6 +1039,10 @@
    ],
    "faqs": [
     {
+     "q": "Does this reduce the file size in KB?",
+     "a": "No. It changes the size of the paper. To make the file smaller for uploading, use Compress PDF."
+    },
+    {
      "q": "Is the text still sharp?",
      "a": "Yes. Pages are placed as vectors, so text and drawings are not turned into images. Links, form fields and comments are not carried over."
     },
@@ -931,8 +1067,8 @@
     "scale pdf"
    ],
    "input": "files",
-   "title": "Resize PDF pages – Free Online, No Sign-up",
-   "description": "Change the page size (A3, A4, A5, Letter, Legal…): scale the content to fit, or keep it the same size and centre it.",
+   "title": "Resize PDF Pages – A3 to A4, Letter to A4 and More",
+   "description": "Change PDF paper size to A3, A4, A5, Letter, Legal or your own size. Scale the content to fit or keep it as it is, and add a margin for printing.",
    "workflow": {
     "each": true,
     "makes": [
@@ -952,7 +1088,7 @@
    "category": "pdf",
    "path": "/pdf/watermark-pdf",
    "name": "Add watermark to PDF",
-   "short": "Stamp text (e.g. CONFIDENTIAL, गोपनीय) or your logo on PDF pages: diagonal, centred, top, bottom or tiled.",
+   "short": "Put text such as CONFIDENTIAL or गोपनीय, or your logo, on PDF pages.",
    "mode": "job",
    "accepts": [
     "application/pdf",
@@ -1141,6 +1277,14 @@
    ],
    "faqs": [
     {
+     "q": "Why can't I see a watermark placed behind the content?",
+     "a": "Scanned pages and coloured backgrounds cover everything behind them. Choose \"On top of the content\" and lower the opacity instead."
+    },
+    {
+     "q": "Can I watermark only some pages?",
+     "a": "Yes. Type the pages you want, such as 1-3,5. Leave the box empty to mark every page."
+    },
+    {
      "q": "Can it be removed?",
      "a": "A watermark is added on top of (or under) the page content as a separate layer. It discourages copying but anyone with a PDF editor can remove it; it is not protection. For that, use Protect PDF."
     },
@@ -1168,8 +1312,8 @@
     "draft watermark"
    ],
    "input": "files",
-   "title": "Add watermark to PDF – Free Online, No Sign-up",
-   "description": "Stamp text (e.g. CONFIDENTIAL, गोपनीय) or your logo on PDF pages: diagonal, centred, top, bottom or tiled.",
+   "title": "Add Watermark to PDF – Text or Logo, Free Online",
+   "description": "Put CONFIDENTIAL, DRAFT, your own words or a logo on every PDF page. Set position, size, colour and strength. Works in Hindi and other Indian scripts.",
    "workflow": {
     "each": true,
     "makes": [
@@ -1189,7 +1333,7 @@
    "category": "pdf",
    "path": "/pdf/sign-pdf",
    "name": "Sign PDF",
-   "short": "Draw, type or upload your signature and place it on any PDF page, with the date if you like. Works in your browser.",
+   "short": "Draw, type or upload your signature and place it on any PDF page. The PDF never leaves your device.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -1202,6 +1346,18 @@
     "Add the date or a line of text if needed, use \"Copy to every page\" for initials, and download the signed PDF."
    ],
    "faqs": [
+    {
+     "q": "Will this signature be accepted everywhere?",
+     "a": "Not always. This is a picture of your signature, like a scan of a signed paper. Some offices, tenders and tax filings ask for a certificate-based digital signature, so check with whoever is asking."
+    },
+    {
+     "q": "How do I get a clean signature from a photo?",
+     "a": "Sign in dark ink on plain white paper, take the photo in good light and crop it closely. Remove image background can make the paper transparent first."
+    },
+    {
+     "q": "Can I sign on my phone?",
+     "a": "Yes. The tool works in a phone browser, and you can draw with your finger."
+    },
     {
      "q": "Is this a digital signature?",
      "a": "No. It puts a picture of your signature on the page, like signing a printout and scanning it. A digital certificate signature (with a DSC or Aadhaar eSign) is a different thing that this tool does not make."
@@ -1217,10 +1373,6 @@
     {
      "q": "Why does it say existing signatures stop being valid?",
      "a": "A PDF that was already signed with a digital certificate is sealed. Adding anything to it, even a picture, changes the file, so PDF readers then show the earlier certificate signature as broken."
-    },
-    {
-     "q": "Is my data uploaded?",
-     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
    ],
    "related": [
@@ -1235,8 +1387,8 @@
     "put signature on pdf"
    ],
    "input": "files",
-   "title": "Sign PDF – Draw, Type or Upload Your Signature, Free",
-   "description": "Put your signature, a date or text on any page of a PDF, right in your browser. Nothing is uploaded. Free, no sign-up.",
+   "title": "Sign PDF Online Free – Draw, Type or Upload Signature",
+   "description": "Add your signature to a PDF without uploading it. Draw, type or use a photo of your signature, place it on any page, add the date and download.",
    "popular": true
   },
   {
@@ -1244,7 +1396,7 @@
    "category": "pdf",
    "path": "/pdf/stamp-pdf",
    "name": "Stamp PDF",
-   "short": "Put a rubber stamp such as APPROVED, PAID or RECEIVED, with an optional date, on PDF pages.",
+   "short": "Put a stamp such as APPROVED, PAID or RECEIVED on a PDF, with the date if you like.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -1502,6 +1654,14 @@
    ],
    "faqs": [
     {
+     "q": "Can I use my own words?",
+     "a": "Yes. Choose custom text and type up to 40 characters in any language."
+    },
+    {
+     "q": "Is a stamp proof that something was approved?",
+     "a": "No. It is a visible note that anyone could add. Keep the approval email or signed copy if you may need proof later."
+    },
+    {
      "q": "How is a stamp different from a watermark?",
      "a": "A watermark is a faint mark across the page that discourages copying. A stamp is a bold, framed mark in a corner that records a status, such as PAID or RECEIVED, usually with a date."
     },
@@ -1530,8 +1690,8 @@
     "rubber stamp pdf"
    ],
    "input": "files",
-   "title": "Stamp PDF – Free Online, No Sign-up",
-   "description": "Put a rubber stamp such as APPROVED, PAID or RECEIVED, with an optional date, on PDF pages.",
+   "title": "Stamp PDF Online – PAID, APPROVED, RECEIVED with Date",
+   "description": "Add a rubber-stamp mark such as PAID, APPROVED or RECEIVED to a PDF, with today's date or your own. Choose the corner, colour, size and pages. Free.",
    "workflow": {
     "each": true,
     "makes": [
@@ -1551,7 +1711,7 @@
    "category": "pdf",
    "path": "/pdf/redact-pdf",
    "name": "Redact PDF",
-   "short": "Black out text and areas in a PDF for good: what's under the boxes is removed from the file, not just covered.",
+   "short": "Black out private details in a PDF for good. What's under the box is removed, not just covered.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -1607,6 +1767,14 @@
    ],
    "faqs": [
     {
+     "q": "How can I check that the redaction worked?",
+     "a": "Open the new PDF, search for a word you hid, and try to select and copy the blacked-out area. Nothing from under the box should appear."
+    },
+    {
+     "q": "Can I undo it later?",
+     "a": "No, and that is the point. Keep your original in a safe place and share only the redacted copy."
+    },
+    {
      "q": "Is the text really gone?",
      "a": "Yes. Text, drawings and image pixels under each box are removed from the file before it is saved, so they can't be copied, searched or uncovered by moving the box. The document's details (author, title) and any attached files are removed too."
     },
@@ -1635,8 +1803,8 @@
     "hide aadhaar number pdf"
    ],
    "input": "files",
-   "title": "Redact PDF – Free Online, No Sign-up",
-   "description": "Black out text and areas in a PDF for good: what's under the boxes is removed from the file, not just covered.",
+   "title": "Redact PDF Free – Hide Aadhaar, PAN and Private Details",
+   "description": "Black out names, phone numbers, PAN, Aadhaar and card numbers in a PDF. What is under the box is removed from the file, not just covered. Free online.",
    "workflow": {
     "each": true,
     "makes": [
@@ -1656,7 +1824,7 @@
    "category": "pdf",
    "path": "/pdf/page-numbers-pdf",
    "name": "Add page numbers to PDF",
-   "short": "Number the pages of a PDF: position, style (1, Page 1 of 10…), start number, skip the cover.",
+   "short": "Number the pages of a PDF. Choose the place, the style and the first number, and skip the cover if you like.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -1771,6 +1939,14 @@
    ],
    "faqs": [
     {
+     "q": "How do I start from a number other than 1?",
+     "a": "Type it in \"First number\". This helps when the document continues from an earlier part."
+    },
+    {
+     "q": "My PDF already has page numbers. Will they be replaced?",
+     "a": "No. New numbers are added on top of the page as it is. Choose a different corner so the two don't overlap."
+    },
+    {
      "q": "Does it change my pages?",
      "a": "No. The numbers are added as text on each page; the existing content stays as it is."
     },
@@ -1789,8 +1965,8 @@
     "pdf pagination"
    ],
    "input": "files",
-   "title": "Add page numbers to PDF – Free Online, No Sign-up",
-   "description": "Number the pages of a PDF: position, style (1, Page 1 of 10…), start number, skip the cover.",
+   "title": "Add Page Numbers to PDF – Free Online Tool",
+   "description": "Number the pages of a PDF as 1, Page 1 or Page 1 of 10. Choose the position, text size and first number, and skip the cover page. Free online.",
    "workflow": {
     "each": true,
     "makes": [
@@ -1810,7 +1986,7 @@
    "category": "pdf",
    "path": "/pdf/pdf-to-text",
    "name": "PDF to text",
-   "short": "Extract the text of a PDF into a plain .txt file (UTF-8, all languages).",
+   "short": "Take the text out of a PDF and save it as a plain .txt file, in any language.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -1844,6 +2020,10 @@
    ],
    "faqs": [
     {
+     "q": "Why are the letters jumbled in my file?",
+     "a": "Some older PDFs store letters in a private font code, which is common with older Hindi fonts. Run OCR PDF in the right language and extract the text from that copy."
+    },
+    {
      "q": "My PDF is scanned. Why is the result empty?",
      "a": "Scanned pages are pictures with no text inside. Run OCR PDF first to add a text layer, then extract the text."
     },
@@ -1866,8 +2046,8 @@
     "copy text from pdf"
    ],
    "input": "files",
-   "title": "PDF to text – Free Online, No Sign-up",
-   "description": "Extract the text of a PDF into a plain .txt file (UTF-8, all languages).",
+   "title": "PDF to Text – Extract Text from a PDF Free Online",
+   "description": "Copy all the text out of a PDF into a plain .txt file. Works with every language, including Hindi. Pick pages or take the whole document. Free.",
    "workflow": {
     "each": true,
     "makes": [
@@ -1887,7 +2067,7 @@
    "category": "pdf",
    "path": "/pdf/protect-pdf",
    "name": "Protect PDF",
-   "short": "Encrypt a PDF with a password (AES-256).",
+   "short": "Lock a PDF with a password, so only people who know it can open the file.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -1914,6 +2094,18 @@
    ],
    "faqs": [
     {
+     "q": "What if I forget the password?",
+     "a": "We can't recover it, because we don't keep it. Save an unlocked original somewhere safe before you share the protected copy."
+    },
+    {
+     "q": "Will it open on phones?",
+     "a": "Current versions of the common PDF apps support this encryption. A very old PDF reader may refuse the file even with the right password."
+    },
+    {
+     "q": "Can I stop people from copying or printing?",
+     "a": "This tool sets a password for opening the file. Someone who has the password can read it and may copy or print it, so share it only with people you trust."
+    },
+    {
      "q": "Do you keep my password?",
      "a": "No. The password is used once to encrypt the file and is removed from the job record when processing finishes."
     },
@@ -1927,8 +2119,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Protect PDF – Free Online, No Sign-up",
-   "description": "Encrypt a PDF with a password (AES-256).",
+   "title": "Password Protect a PDF Online – Free AES-256 Lock",
+   "description": "Lock a PDF with a password so that only people who know it can open the file. Strong AES-256 encryption, free online. We don't keep your password.",
    "workflow": {
     "each": true,
     "makes": [
@@ -1948,7 +2140,7 @@
    "category": "pdf",
    "path": "/pdf/unlock-pdf",
    "name": "Unlock PDF",
-   "short": "Remove password protection from a PDF you have the password for.",
+   "short": "Remove the password from a PDF you can already open.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -1974,6 +2166,18 @@
    ],
    "faqs": [
     {
+     "q": "What is the password of my bank statement?",
+     "a": "Your bank decides that, and the email that came with the statement usually explains the pattern. We can't find or reset it for you."
+    },
+    {
+     "q": "Is it safe to keep the unlocked copy?",
+     "a": "Anyone who gets the file can open it. Keep it in a private folder, or lock it again with Protect PDF before you send it."
+    },
+    {
+     "q": "Why does it say \"Incorrect password\"?",
+     "a": "Check capital letters and extra spaces, especially if you copied the password. If the file opens in your PDF reader with a password, use exactly the same one here."
+    },
+    {
      "q": "Can you crack a PDF password?",
      "a": "No. You must supply the correct password. KnowledgeCrate does not attempt to break encryption."
     },
@@ -1987,8 +2191,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Unlock PDF – Free Online, No Sign-up",
-   "description": "Remove password protection from a PDF you have the password for.",
+   "title": "Unlock PDF – Remove a Password You Know, Free Online",
+   "description": "Tired of typing a password every time? Enter the PDF's password once and download a copy that opens without it. Works for statements and payslips.",
    "workflow": {
     "each": true,
     "makes": [
@@ -2008,7 +2212,7 @@
    "category": "pdf",
    "path": "/pdf/pdf-to-images",
    "name": "PDF to images",
-   "short": "Render each PDF page as a JPG or PNG image.",
+   "short": "Turn each PDF page into a JPG or PNG picture.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -2065,6 +2269,18 @@
    ],
    "faqs": [
     {
+     "q": "How do I convert only one page?",
+     "a": "Pick that page with Extract pages first, then convert the small PDF. You will get a single picture instead of a ZIP."
+    },
+    {
+     "q": "Does this pull out the photos inside the PDF?",
+     "a": "No. It takes a picture of the whole page, including text and margins."
+    },
+    {
+     "q": "Which is better, JPG or PNG?",
+     "a": "JPG files are usually smaller. PNG keeps the edges of letters and lines crisp."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -2075,8 +2291,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "PDF to JPG – Save PDF Pages as Images, Free, No Sign-up",
-   "description": "Turn every page of a PDF into a JPG or PNG picture at the resolution you choose. Free, no sign-up.",
+   "title": "PDF to JPG or PNG – Convert Pages to Images Free",
+   "description": "Turn every PDF page into a JPG or PNG picture at 72, 150 or 300 dpi. One page downloads as an image, several come in a ZIP. Up to 200 pages, free.",
    "workflow": {
     "each": true,
     "makes": [
@@ -2097,7 +2313,7 @@
    "category": "pdf",
    "path": "/pdf/images-to-pdf",
    "name": "Images to PDF",
-   "short": "Combine any images (JPG, PNG, WebP, HEIC, AVIF, SVG, TIFF, GIF, BMP, ICO) into one PDF.",
+   "short": "Put up to 20 pictures of any common format into one PDF, in the order you choose.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -2158,16 +2374,20 @@
    ],
    "faqs": [
     {
+     "q": "The PDF is too big to upload. What should I do?",
+     "a": "Run it through Compress PDF and type the size you need. Phone photos are large, so they usually shrink well."
+    },
+    {
+     "q": "Can I search the text in the PDF?",
+     "a": "Not yet, because each page is a picture. Run OCR PDF to add text you can search and copy."
+    },
+    {
+     "q": "How can I make photos of paper look better?",
+     "a": "Take them straight from above in even light, and crop away the table with Crop image before you make the PDF."
+    },
+    {
      "q": "Can I convert iPhone photos (HEIC)?",
      "a": "Yes. HEIC/HEIF, AVIF and SVG are supported along with the usual formats. SVGs stay sharp (vector) in the PDF; they must be self-contained, without links to outside files."
-    },
-    {
-     "q": "Can I mix different picture formats?",
-     "a": "Yes. JPG, PNG, WebP, HEIC and the other listed formats can go into the same PDF, up to 20 pictures at a time."
-    },
-    {
-     "q": "Which page size should I pick?",
-     "a": "A4 suits documents that will be printed or uploaded to forms. \"Fit image\" makes every page the exact size of its picture, with no white border, which suits photos and slides."
     },
     {
      "q": "What happens to my files?",
@@ -2186,8 +2406,8 @@
     "any image to pdf"
    ],
    "input": "files",
-   "title": "JPG to PDF – Put Photos and Scans into One PDF, Free",
-   "description": "Combine photos or scanned pages into a single PDF, in your order, on A4, Letter or the picture's own size. Free, no sign-up.",
+   "title": "Images to PDF – Combine JPG, PNG and HEIC Photos Free",
+   "description": "Put up to 20 pictures into one PDF. Mix JPG, PNG, WebP, HEIC and more, drag them into order, and choose A4, Letter or the picture's own size. Free.",
    "workflow": {
     "each": false,
     "makes": [
@@ -2228,7 +2448,7 @@
    "category": "pdf",
    "path": "/pdf/jpg-to-pdf",
    "name": "JPG to PDF",
-   "short": "Convert JPG photos into a PDF.",
+   "short": "Turn up to 20 JPG photos into one PDF.",
    "mode": "job",
    "accepts": [
     "image/jpeg"
@@ -2269,6 +2489,18 @@
    ],
    "faqs": [
     {
+     "q": "How do I turn one JPG into a PDF?",
+     "a": "Add just that photo and press the button. The PDF gets the same name as the picture."
+    },
+    {
+     "q": "My photos are HEIC, not JPG. Will they work here?",
+     "a": "This page takes JPG only. Use Images to PDF, which accepts HEIC, PNG, WebP and other formats together."
+    },
+    {
+     "q": "Do you add a watermark or logo?",
+     "a": "No. The PDF holds only your pictures."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -2279,8 +2511,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JPG to PDF – Free Online, No Sign-up",
-   "description": "Convert JPG photos into a PDF.",
+   "title": "JPG to PDF – Convert Photos to PDF Free Online",
+   "description": "Turn JPG photos into a PDF in seconds. Add up to 20, set the order and choose A4, Letter or full-photo pages. Free, with no watermark on your pages.",
    "workflow": {
     "each": false,
     "makes": [
@@ -2301,7 +2533,7 @@
    "category": "pdf",
    "path": "/pdf/png-to-pdf",
    "name": "PNG to PDF",
-   "short": "Convert PNG images into a PDF.",
+   "short": "Turn PNG screenshots and drawings into one PDF.",
    "mode": "job",
    "accepts": [
     "image/png"
@@ -2341,6 +2573,14 @@
    ],
    "faqs": [
     {
+     "q": "What happens to transparent areas?",
+     "a": "They turn white, because a PDF page made here has a white background."
+    },
+    {
+     "q": "Why does a phone screenshot leave white space on A4?",
+     "a": "A phone screen is taller and narrower than A4 paper. Choose \"Fit image\" to make each page match the screenshot."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -2351,8 +2591,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "PNG to PDF – Free Online, No Sign-up",
-   "description": "Convert PNG images into a PDF.",
+   "title": "PNG to PDF – Turn Screenshots into One PDF Free",
+   "description": "Convert PNG screenshots and drawings into a PDF. Add up to 20, sort them and keep each page the size of its picture, or choose A4 or Letter. Free.",
    "workflow": {
     "each": false,
     "makes": [
@@ -2372,7 +2612,7 @@
    "category": "pdf",
    "path": "/pdf/ocr-pdf",
    "name": "OCR PDF",
-   "short": "Make scanned PDFs searchable and copyable in 18 languages, including Hindi and 9 more Indian languages.",
+   "short": "Turn a scanned PDF into one you can search and copy from, in 18 languages including Hindi.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -2484,6 +2724,22 @@
    ],
    "faqs": [
     {
+     "q": "How accurate is it?",
+     "a": "Clean, straight, printed pages work best. Faded photocopies, tilted photos and small print cause mistakes, so check names, dates and amounts against the original."
+    },
+    {
+     "q": "Can it read handwriting?",
+     "a": "Not reliably. It is made for printed text."
+    },
+    {
+     "q": "How do I edit the text afterwards?",
+     "a": "Download the searchable PDF, then use PDF to Word or PDF to text on that copy."
+    },
+    {
+     "q": "What if my file has more than 30 pages?",
+     "a": "Split it into parts of up to 30 pages with Split PDF, run OCR on each part, then join them with Merge PDF."
+    },
+    {
      "q": "Which languages are supported?",
      "a": "English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Chinese (simplified and traditional), Spanish, Arabic, French, Portuguese and Russian."
     },
@@ -2501,8 +2757,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "OCR PDF – Make Scanned PDFs Searchable, Hindi and English",
-   "description": "Recognise the text in scanned PDFs so you can search and copy it: English, Hindi, Bengali, Tamil, Telugu and more. Free.",
+   "title": "OCR PDF Online – Hindi, Tamil, Bengali and 15 More",
+   "description": "Make a scanned PDF searchable. Reads English, Hindi, Tamil, Telugu, Marathi, Bengali, Gujarati and more, so you can search and copy the text. Free online.",
    "workflow": {
     "each": true,
     "makes": [
@@ -2522,7 +2778,7 @@
    "category": "pdf",
    "path": "/pdf/pdf-to-word",
    "name": "PDF to Word",
-   "short": "Extract PDF text and paragraphs into an editable DOCX.",
+   "short": "Turn the text of a PDF into a Word document you can edit.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -2540,6 +2796,18 @@
    ],
    "faqs": [
     {
+     "q": "Why does it say no text was found?",
+     "a": "The PDF is probably a scan, which is a picture of a page. Run OCR PDF in the right language, then convert that copy."
+    },
+    {
+     "q": "My PDF is mostly tables. Is this the right tool?",
+     "a": "Try PDF to Excel instead. It puts each table it finds on its own sheet."
+    },
+    {
+     "q": "Can I convert it back to PDF after editing?",
+     "a": "Yes. Save the document and use Word to PDF."
+    },
+    {
      "q": "Will the layout be identical?",
      "a": "No. Text and paragraph order are kept; complex layouts, columns and images are simplified. Scanned PDFs need OCR first."
     },
@@ -2554,8 +2822,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "PDF to Word – Convert PDF to Editable DOCX, Free",
-   "description": "Get the text and paragraphs of a PDF into a Word document you can edit. Free, no sign-up, files deleted after an hour.",
+   "title": "PDF to Word – Convert PDF to Editable DOCX Free",
+   "description": "Turn a PDF into a Word file you can edit. Keeps text, paragraph order, font size, bold and italic. Free online, with clear notes on what won't carry over.",
    "workflow": {
     "each": true,
     "makes": [
@@ -2575,7 +2843,7 @@
    "category": "pdf",
    "path": "/pdf/pdf-to-excel",
    "name": "PDF to Excel",
-   "short": "Extract tables from a PDF into an XLSX workbook.",
+   "short": "Pull the tables out of a PDF and into an Excel workbook.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -2593,6 +2861,18 @@
    ],
    "faqs": [
     {
+     "q": "Can it read a scanned statement?",
+     "a": "Not directly. Run OCR PDF first. Scanned tables may still need more correcting than tables from a digital PDF."
+    },
+    {
+     "q": "Why are some numbers treated as text?",
+     "a": "PDFs store what a number looks like, including commas and currency signs. In Excel, remove the symbols or use \"Convert to Number\" before you add them up."
+    },
+    {
+     "q": "Can I convert just a few pages?",
+     "a": "Yes. Pick them with Extract pages first, then convert the shorter PDF."
+    },
+    {
      "q": "What if no tables are detected?",
      "a": "Each page's text lines are placed in rows of a sheet instead, so nothing is lost."
     },
@@ -2607,8 +2887,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "PDF to Excel – Free Online, No Sign-up",
-   "description": "Extract tables from a PDF into an XLSX workbook.",
+   "title": "PDF to Excel – Extract Tables to XLSX Free Online",
+   "description": "Pull tables out of a PDF into an Excel file, one sheet per table. Works on price lists, statements and reports of up to 100 pages. Free, no typing.",
    "workflow": {
     "each": true,
     "makes": [
@@ -2628,7 +2908,7 @@
    "category": "pdf",
    "path": "/pdf/pdf-to-powerpoint",
    "name": "PDF to PowerPoint",
-   "short": "Turn each PDF page into a PowerPoint slide.",
+   "short": "Turn each PDF page into a picture on its own PowerPoint slide.",
    "mode": "job",
    "accepts": [
     "application/pdf"
@@ -2646,6 +2926,14 @@
    ],
    "faqs": [
     {
+     "q": "How can I get text that I can edit?",
+     "a": "Use PDF to Word to get the wording, then paste it into your own slides. The slides made here are pictures."
+    },
+    {
+     "q": "Why do some pages look stretched?",
+     "a": "All slides take the shape of the first page, and every page is stretched to fill its slide. If your PDF mixes page shapes, give them all the same size with Resize PDF pages first."
+    },
+    {
      "q": "Is the slide text editable?",
      "a": "No. Each slide contains a high-resolution image of the page."
     },
@@ -2659,8 +2947,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "PDF to PowerPoint – Free Online, No Sign-up",
-   "description": "Turn each PDF page into a PowerPoint slide.",
+   "title": "PDF to PowerPoint – Turn Pages into PPTX Slides Free",
+   "description": "Turn each PDF page into a PowerPoint slide that looks exactly like the page. Add notes and shapes on top, then present. Up to 100 pages, free.",
    "workflow": {
     "each": true,
     "makes": [
@@ -2680,7 +2968,7 @@
    "category": "image",
    "path": "/image/resize-image",
    "name": "Resize image",
-   "short": "Change image width and height in pixels or by percentage.",
+   "short": "Make a picture larger or smaller, in pixels or by percentage. Do up to 20 at once.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -2744,16 +3032,16 @@
    ],
    "faqs": [
     {
-     "q": "Will making a small picture bigger make it sharper?",
-     "a": "No. Enlarging spreads the same detail over more pixels, so it looks softer. Start from the largest original you have. The limit is 10,000 pixels on a side or 400%."
+     "q": "How do I get an exact size without stretching the picture?",
+     "a": "Crop it to the right shape first with Crop image, then resize. If you switch off \"Keep aspect ratio\" and type both numbers, the picture may look stretched."
     },
     {
-     "q": "Why are my width and height not exactly what I typed?",
-     "a": "With \"Keep aspect ratio\" on, the picture is fitted inside your width and height without stretching, so one side can come out smaller. Turn it off for exact numbers, or use Crop image to cut to the shape first."
+     "q": "Can I resize in centimetres?",
+     "a": "Convert to pixels first: pixels = centimetres ÷ 2.54 × dpi. At 300 dpi, 3.5 cm is about 413 pixels."
     },
     {
-     "q": "Does resizing change the file format?",
-     "a": "No. A JPG stays a JPG and a PNG stays a PNG. Camera details and GPS location are not copied to the resized file."
+     "q": "How do I bring the file down to a certain KB?",
+     "a": "Resize it to the pixels you need, then use Compress image."
     },
     {
      "q": "What happens to my files?",
@@ -2766,8 +3054,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Resize Image – Change Photo Size in Pixels or Percent, Free",
-   "description": "Make pictures smaller or larger by width, height or percentage, keeping their shape. JPG, PNG, WebP. Free, no sign-up.",
+   "title": "Resize Image Online in Pixels or Percent – Free",
+   "description": "Change the width and height of JPG, PNG and WebP pictures. Type pixels or a percentage, keep the shape, and resize up to 20 at once. Free online tool.",
    "workflow": {
     "each": true,
     "makes": [
@@ -2800,7 +3088,7 @@
    "category": "image",
    "path": "/image/compress-image",
    "name": "Compress image",
-   "short": "Shrink JPG, PNG and WebP files by quality, or to an exact size in KB for upload forms.",
+   "short": "Make a photo smaller. Type the size you need in KB, or choose the quality yourself.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -2885,20 +3173,16 @@
    ],
    "faqs": [
     {
-     "q": "Can I compress a photo to an exact size like 20 KB or 50 KB?",
-     "a": "Choose \"Target file size\" and type the size in KB. KnowledgeCrate tries the highest quality that fits first and only makes the picture smaller in width and height if quality alone can't get there; the result tells you which happened. Very small targets for large photos can look soft, so crop to the face or document first if you can."
+     "q": "How do I compress a photo to 20 KB?",
+     "a": "Choose the target size and type 20. If the photo looks rough, first reduce its width to the number of pixels the form asks for, then compress the resized picture."
     },
     {
-     "q": "Why did my PNG lose its transparent background?",
-     "a": "With Target file size and \"Save as JPG\" on, the picture is saved as JPG, which has no transparency, so transparent areas become white. Turn \"Save as JPG\" off to keep the PNG format, but expect a larger file."
+     "q": "Why does the form say my file is too small?",
+     "a": "Some forms also have a lower limit. Type a target close to the upper limit, or start from a larger picture."
     },
     {
-     "q": "Does compressing remove the photo's location and camera details?",
-     "a": "Yes. Camera details and GPS location stored in the photo are not copied to the compressed file. The picture is turned the right way up first, so it doesn't end up sideways."
-    },
-    {
-     "q": "What sizes can I aim for?",
-     "a": "Any target from 5 KB to 10 MB. Quality runs from 10 to 95; 75 is a good start for photos you will look at on a phone."
+     "q": "Which KB limit applies to my exam?",
+     "a": "Check the official notification for your exam and year. Limits differ between exams and can change."
     },
     {
      "q": "What happens to my files?",
@@ -2912,8 +3196,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Compress Image – Reduce JPG and PNG Size to Any KB, Free",
-   "description": "Shrink photos by quality, or to an exact size such as 20, 50 or 100 KB for application forms. Free, no sign-up.",
+   "title": "Compress Image to 20 KB, 50 KB or Any Size – Free",
+   "description": "Reduce a photo or signature to the KB a form asks for, such as 20 KB or 50 KB, or set the quality yourself. Up to 20 JPG, PNG or WebP files at once.",
    "workflow": {
     "each": true,
     "makes": [
@@ -3117,7 +3401,7 @@
    "category": "image",
    "path": "/image/crop-image",
    "name": "Crop image",
-   "short": "Crop an image to an exact pixel rectangle.",
+   "short": "Cut a picture down to the part you need, by dragging or by exact pixels.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -3183,6 +3467,18 @@
    ],
    "faqs": [
     {
+     "q": "Does cropping lower the quality?",
+     "a": "It removes pixels outside the box, so the picture has fewer of them. The part you keep isn't enlarged or blurred, though JPG files are saved again."
+    },
+    {
+     "q": "What do Left and Top mean?",
+     "a": "They say how far the box starts from the left edge and the top edge of the picture, in pixels."
+    },
+    {
+     "q": "Can I crop a circle?",
+     "a": "No. The tool cuts rectangles and squares."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -3193,8 +3489,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Crop image – Free Online, No Sign-up",
-   "description": "Crop an image to an exact pixel rectangle.",
+   "title": "Crop Image Online – Drag or Type Exact Pixels Free",
+   "description": "Cut a photo down to the part you need. Drag the box over the picture or type exact pixel values, then download it in the same format. Free to use.",
    "workflow": {
     "each": true,
     "makes": [
@@ -3227,7 +3523,7 @@
    "category": "image",
    "path": "/image/rotate-image",
    "name": "Rotate image",
-   "short": "Rotate or flip images.",
+   "short": "Turn sideways photos upright, or flip them like a mirror.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -3286,6 +3582,14 @@
    ],
    "faqs": [
     {
+     "q": "Why does my photo look upright on my phone but sideways elsewhere?",
+     "a": "Phones save a note that says how to turn the picture, and some programs ignore it. The downloaded copy has the turn saved in the picture itself."
+    },
+    {
+     "q": "Can I turn a photo by a few degrees?",
+     "a": "Not here. This tool does quarter turns, half turns and flips."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -3295,8 +3599,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Rotate image – Free Online, No Sign-up",
-   "description": "Rotate or flip images.",
+   "title": "Rotate or Flip Image Online – Fix Sideways Photos",
+   "description": "Turn photos by 90 or 180 degrees, or flip them left to right or top to bottom. Fix up to 20 JPG, PNG or WebP pictures in one go. Free online tool.",
    "workflow": {
     "each": true,
     "makes": [
@@ -3329,7 +3633,7 @@
    "category": "image",
    "path": "/image/convert-image",
    "name": "Convert image",
-   "short": "Convert any image (incl. HEIC, AVIF, TIFF) to JPG, PNG or WebP; batch up to 20 files.",
+   "short": "Change HEIC, AVIF, TIFF, WebP and other pictures to JPG, PNG or WebP.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -3388,6 +3692,18 @@
    ],
    "faqs": [
     {
+     "q": "How do I convert HEIC to JPG?",
+     "a": "Add the HEIC photos and choose JPG as the output. You don't need to change any setting on your phone."
+    },
+    {
+     "q": "Will I lose quality?",
+     "a": "JPG and WebP leave out a little detail to save space. PNG doesn't, but its files are usually larger for photos."
+    },
+    {
+     "q": "What happens to a transparent background in JPG?",
+     "a": "It turns white, because JPG can't store transparency. Choose PNG or WebP to keep it."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -3401,8 +3717,8 @@
     "batch image conversion"
    ],
    "input": "files",
-   "title": "Image Converter – HEIC, WebP, PNG to JPG and More, Free",
-   "description": "Convert pictures between JPG, PNG and WebP, including iPhone HEIC photos. Free, no sign-up.",
+   "title": "Image Converter – HEIC, AVIF, TIFF to JPG, PNG, WebP",
+   "description": "Convert up to 20 pictures to JPG, PNG or WebP at once. Opens HEIC from iPhone, AVIF, TIFF, BMP, GIF and more. Free, with no app to install.",
    "workflow": {
     "each": true,
     "makes": [
@@ -3443,7 +3759,7 @@
    "category": "image",
    "path": "/image/jpg-to-png",
    "name": "JPG to PNG",
-   "short": "Convert JPG photos to lossless PNG.",
+   "short": "Change JPG photos to PNG, up to 20 at once.",
    "mode": "job",
    "accepts": [
     "image/jpeg"
@@ -3462,6 +3778,18 @@
    ],
    "faqs": [
     {
+     "q": "Will the background become transparent?",
+     "a": "No. Use Remove image background to cut out the subject and get a transparent PNG."
+    },
+    {
+     "q": "Why is my PNG bigger than the JPG?",
+     "a": "PNG stores every pixel exactly, while JPG throws some detail away to save space. For photos, that makes PNG files much larger."
+    },
+    {
+     "q": "Should I use PNG for photos on a website?",
+     "a": "Usually not. JPG or WebP will load faster."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -3472,8 +3800,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JPG to PNG – Free Online, No Sign-up",
-   "description": "Convert JPG photos to lossless PNG.",
+   "title": "JPG to PNG Converter – Free Online, 20 Files at Once",
+   "description": "Change JPG photos to PNG without further quality loss. Convert up to 20 files in one go. Useful for editing, design work and sites that ask for PNG.",
    "workflow": {
     "each": true,
     "makes": [
@@ -3496,7 +3824,7 @@
    "category": "image",
    "path": "/image/png-to-jpg",
    "name": "PNG to JPG",
-   "short": "Convert PNG images to smaller JPG files.",
+   "short": "Change PNG pictures to JPG, which is usually much smaller for photos.",
    "mode": "job",
    "accepts": [
     "image/png"
@@ -3514,6 +3842,18 @@
    ],
    "faqs": [
     {
+     "q": "Can I simply rename .png to .jpg?",
+     "a": "No. That changes the name, not the format, and some sites will refuse the file."
+    },
+    {
+     "q": "What colour replaces the transparent parts?",
+     "a": "White. For another colour, use Remove image background and choose your own background first."
+    },
+    {
+     "q": "Can I make the JPG smaller still?",
+     "a": "Yes. Use Compress image and lower the quality, or reduce the width with Resize image."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -3524,8 +3864,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "PNG to JPG – Free Online, No Sign-up",
-   "description": "Convert PNG images to smaller JPG files.",
+   "title": "PNG to JPG Converter – Smaller Files, Free Online",
+   "description": "Change PNG pictures to JPG for smaller files that open everywhere. Convert up to 20 at once. Transparent areas turn white. Free, with no sign-up needed.",
    "workflow": {
     "each": true,
     "makes": [
@@ -3547,7 +3887,7 @@
    "category": "image",
    "path": "/image/webp-converter",
    "name": "WebP converter",
-   "short": "Convert images to or from WebP.",
+   "short": "Turn WebP into JPG or PNG, or make WebP files for a faster website.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -3598,6 +3938,14 @@
    ],
    "faqs": [
     {
+     "q": "Is WebP better than JPG?",
+     "a": "For websites, usually yes, because files of similar quality tend to be smaller. For sending and printing, JPG is still accepted in more places."
+    },
+    {
+     "q": "Do transparent areas survive?",
+     "a": "Yes, between PNG and WebP. If you choose JPG they turn white."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -3607,8 +3955,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "WebP converter – Free Online, No Sign-up",
-   "description": "Convert images to or from WebP.",
+   "title": "WebP Converter – WebP to JPG or PNG, and Back Free",
+   "description": "Convert WebP pictures to JPG or PNG, or turn JPG and PNG into WebP for a faster website. Up to 20 files at once. Free online, nothing to install.",
    "workflow": {
     "each": true,
     "makes": [
@@ -3641,7 +3989,7 @@
    "category": "image",
    "path": "/image/remove-background",
    "name": "Remove image background",
-   "short": "Cut out the main subject of a photo and get it on a transparent, white or coloured background.",
+   "short": "Cut out the person or product in a photo and get a transparent, white or coloured background.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -3720,6 +4068,18 @@
    ],
    "faqs": [
     {
+     "q": "Can I use it for a passport or ID photo?",
+     "a": "Only if the rules allow edited photos. Many authorities ask for an unedited picture taken against a plain background, so read their instructions first."
+    },
+    {
+     "q": "Why was part of my subject removed?",
+     "a": "The tool may mix up a subject with a background of a similar colour. Try a photo with more contrast, or crop closer to the subject first."
+    },
+    {
+     "q": "Is there a size limit?",
+     "a": "Pictures of up to 40 megapixels can be processed, which covers most phone photos."
+    },
+    {
      "q": "How does it work?",
      "a": "An AI model trained to find the main subject runs on our own server, in the same isolated worker as the other tools. Your photo isn't sent to any other service and is deleted with the job."
     },
@@ -3748,8 +4108,8 @@
     "passport photo white background"
    ],
    "input": "files",
-   "title": "Remove Background from Image – Transparent PNG, Free",
-   "description": "Cut the person or product out of a photo and get a transparent, white or coloured background. Free, no sign-up.",
+   "title": "Remove Image Background Free – Transparent PNG Online",
+   "description": "Cut out a person or product from a photo automatically. Get a transparent, white or coloured background. Up to 10 photos at once, processed on our server.",
    "workflow": {
     "each": true,
     "makes": [
@@ -3788,7 +4148,7 @@
    "category": "image",
    "path": "/image/add-text-to-image",
    "name": "Add text to image",
-   "short": "Put text, a stamp such as APPROVED or a logo on a photo; move, turn and fade each one. Works in your browser.",
+   "short": "Put text, a stamp or a logo on a photo. It stays in your browser.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -3802,6 +4162,14 @@
    ],
    "faqs": [
     {
+     "q": "Should I download PNG or JPG?",
+     "a": "Choose PNG when the text must stay very crisp, and JPG when you need a smaller file to send."
+    },
+    {
+     "q": "How do I make text easy to read on a busy photo?",
+     "a": "Use large letters and a strong contrast, such as white on a dark area. Place them over a plain part of the picture."
+    },
+    {
      "q": "Is my image uploaded?",
      "a": "No. The image opens in your browser and the new picture is made there."
     },
@@ -3812,10 +4180,6 @@
     {
      "q": "Can I write in Hindi or another language?",
      "a": "Yes. Text uses the fonts on your device, so any language your device can show will work. The handwriting fonts cover English letters only."
-    },
-    {
-     "q": "Is my data uploaded?",
-     "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
    ],
    "related": [
@@ -3830,8 +4194,8 @@
     "add logo to photo"
    ],
    "input": "files",
-   "title": "Add text to image – Free Online, No Sign-up",
-   "description": "Put text, a stamp such as APPROVED or a logo on a photo; move, turn and fade each one. Works in your browser.",
+   "title": "Add Text to Image Online – Free, No Upload Needed",
+   "description": "Write on a photo in English, Hindi or any language your device shows. Add a stamp or logo, turn it, fade it and download. The photo stays on your device.",
    "popular": false
   },
   {
@@ -3839,7 +4203,7 @@
    "category": "image",
    "path": "/image/image-dimensions",
    "name": "Image dimensions",
-   "short": "See an image's width, height, type and size instantly.",
+   "short": "See a picture's width, height, type and size in KB. Nothing is uploaded.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -3852,6 +4216,14 @@
    ],
    "faqs": [
     {
+     "q": "What is the difference between pixels and KB?",
+     "a": "Pixels tell you how wide and tall the picture is. KB tells you how much space the file takes. A form may set a limit for both."
+    },
+    {
+     "q": "Is my picture large enough to print?",
+     "a": "Divide the width in pixels by 300 to get the width in inches for a sharp print. A picture 1800 pixels wide prints well at about 6 inches."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -3862,8 +4234,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Image dimensions – Free Online, No Sign-up",
-   "description": "See an image's width, height, type and size instantly.",
+   "title": "Check Image Size – Width, Height, KB Online Free",
+   "description": "See the width and height of a picture in pixels, its type, its size in KB and its shape. Check up to 20 at once. Nothing is uploaded from your device.",
    "popular": false
   },
   {
@@ -3871,7 +4243,7 @@
    "category": "image",
    "path": "/image/ico-generator",
    "name": "ICO file generator",
-   "short": "Turn any image into a Windows .ico icon with all standard sizes.",
+   "short": "Turn any picture into a Windows .ico icon.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -3949,6 +4321,14 @@
    ],
    "faqs": [
     {
+     "q": "Why does my icon look unclear at small sizes?",
+     "a": "At 16 pixels there is no room for detail. Use a simple shape with strong contrast and leave out small text."
+    },
+    {
+     "q": "Do I need an ICO for my website?",
+     "a": "It covers older browsers. For a complete set with phone icons, use Favicon generator."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -3963,8 +4343,8 @@
     "icon converter"
    ],
    "input": "files",
-   "title": "ICO file generator – Free Online, No Sign-up",
-   "description": "Turn any image into a Windows .ico icon with all standard sizes.",
+   "title": "ICO Converter – Make a Windows Icon from PNG or JPG",
+   "description": "Turn a PNG, JPG or SVG into a Windows .ico file with every standard size from 16 to 256 pixels. Pad or crop pictures that aren't square. Free online.",
    "workflow": {
     "each": true,
     "makes": [
@@ -4005,7 +4385,7 @@
    "category": "image",
    "path": "/image/favicon-generator",
    "name": "Favicon generator",
-   "short": "Create a complete favicon set (ICO, PNGs, Apple touch icon, web manifest) from any image.",
+   "short": "Make every icon file your website needs from one logo.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -4078,6 +4458,14 @@
    ],
    "faqs": [
     {
+     "q": "I added the icon but still see the old one. Why?",
+     "a": "Browsers hold on to favicons for a long time. Try a private window, or clear the cache for your site."
+    },
+    {
+     "q": "What makes a good favicon?",
+     "a": "A simple mark or one letter in strong colours. A full logo with words can't be read at 16 pixels."
+    },
+    {
      "q": "What do I get?",
      "a": "A ZIP with favicon.ico (16/32/48 px), 16 and 32 px PNGs, a 180 px Apple touch icon, 192 and 512 px Android icons, site.webmanifest and the HTML tags to paste into your page's <head>."
     },
@@ -4096,8 +4484,8 @@
     "apple touch icon"
    ],
    "input": "files",
-   "title": "Favicon generator – Free Online, No Sign-up",
-   "description": "Create a complete favicon set (ICO, PNGs, Apple touch icon, web manifest) from any image.",
+   "title": "Favicon Generator – ICO, PNG and Apple Icon Free",
+   "description": "Create a full favicon set from one logo: favicon.ico, PNG icons, Apple touch icon, web manifest and the HTML tags to paste. Free, ready to upload.",
    "workflow": {
     "each": true,
     "makes": [
@@ -4138,7 +4526,7 @@
    "category": "image",
    "path": "/image/image-to-pdf",
    "name": "Image to PDF",
-   "short": "Put one or more images into a PDF.",
+   "short": "Put one or more pictures into a PDF.",
    "mode": "job",
    "accepts": [
     "image/jpeg",
@@ -4208,8 +4596,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Image to PDF – Free Online, No Sign-up",
-   "description": "Put one or more images into a PDF.",
+   "title": "Image to PDF – Put One or More Pictures in a PDF",
+   "description": "Turn one picture or up to 20 into a PDF. Accepts JPG, PNG, HEIC, WebP and more, on A4, Letter or a page that matches the picture. Free online tool.",
    "canonical": "/pdf/images-to-pdf",
    "workflow": {
     "each": false,
@@ -4251,7 +4639,7 @@
    "category": "json",
    "path": "/json/json-formatter",
    "name": "JSON formatter & beautifier",
-   "short": "Pretty-print JSON with your choice of indentation.",
+   "short": "Make JSON easy to read, with the indentation you prefer.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4264,6 +4652,18 @@
     "Copy the result or save it as formatted.json. If the JSON is broken, you see the line and column instead."
    ],
    "faqs": [
+    {
+     "q": "Why does it say my JSON is invalid?",
+     "a": "Common causes are a comma after the last item, single quotes instead of double quotes, keys without quotes, and comments. None of these are allowed in standard JSON."
+    },
+    {
+     "q": "Does formatting change my data?",
+     "a": "No values are edited on purpose. But whole numbers longer than about 15 digits can lose accuracy in JavaScript, so keep long IDs as text in quotes."
+    },
+    {
+     "q": "Is it safe to paste private data?",
+     "a": "The formatter runs in your browser and doesn't send the text anywhere. Even so, leave out live passwords and keys whenever you can."
+    },
     {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
@@ -4279,8 +4679,8 @@
     "pretty print json"
    ],
    "input": "files",
-   "title": "JSON Formatter and Beautifier – Indent JSON Online",
-   "description": "Make JSON readable with proper indentation and spot errors, right in your browser. Nothing is uploaded.",
+   "title": "JSON Formatter and Beautifier – Free, Runs in Browser",
+   "description": "Paste messy JSON and get clean, indented JSON at once. See the line and column of any error. Your data stays in your browser and is never uploaded.",
    "popular": true
   },
   {
@@ -4288,7 +4688,7 @@
    "category": "json",
    "path": "/json/json-minifier",
    "name": "JSON minifier",
-   "short": "Remove whitespace to make JSON compact.",
+   "short": "Take the extra spaces out of JSON to make it smaller.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4302,6 +4702,10 @@
    ],
    "faqs": [
     {
+     "q": "Will minifying speed up my API?",
+     "a": "A little, for large responses. Turning on gzip or Brotli on the server usually saves far more."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4311,8 +4715,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JSON minifier – Free Online, No Sign-up",
-   "description": "Remove whitespace to make JSON compact.",
+   "title": "JSON Minifier – Compress JSON Online, No Upload",
+   "description": "Remove spaces and line breaks from JSON to make it smaller. See how many characters you saved, then copy or download. Runs in your browser, free.",
    "popular": false
   },
   {
@@ -4320,7 +4724,7 @@
    "category": "json",
    "path": "/json/json-validator",
    "name": "JSON validator",
-   "short": "Check JSON syntax and see the exact error position.",
+   "short": "Check JSON and see exactly where the mistake is.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4333,6 +4737,14 @@
    ],
    "faqs": [
     {
+     "q": "The error points to a line that looks fine. Why?",
+     "a": "The real mistake is often just before that point, such as a missing comma or quote at the end of the line above."
+    },
+    {
+     "q": "Does it check against a JSON Schema?",
+     "a": "No. It checks whether the JSON itself is written correctly, not whether it has the right fields."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4342,8 +4754,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JSON Validator – Check JSON and Find the Error Line",
-   "description": "Paste JSON and see at once whether it is valid, with the line and column of the first error. Runs in your browser.",
+   "title": "JSON Validator – Find JSON Errors by Line and Column",
+   "description": "Check JSON as you type and see exactly where it breaks, with line and column. Catches extra commas, missing quotes and more. Free, nothing is uploaded.",
    "popular": true
   },
   {
@@ -4351,7 +4763,7 @@
    "category": "json",
    "path": "/json/json-compare",
    "name": "JSON compare",
-   "short": "Find the differences between two JSON documents.",
+   "short": "See what was added, removed or changed between two JSON documents.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4365,6 +4777,10 @@
    ],
    "faqs": [
     {
+     "q": "Why do two lists with the same items show differences?",
+     "a": "The order inside a list counts in JSON, so [1,2] and [2,1] aren't equal. Sort the lists first if the order doesn't matter to you."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4374,8 +4790,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JSON compare – Free Online, No Sign-up",
-   "description": "Find the differences between two JSON documents.",
+   "title": "JSON Compare – Find Differences Between Two JSON Files",
+   "description": "Compare two JSON documents and see what was added, removed or changed, with the exact path. Key order is ignored. Free, and it runs in your browser.",
    "popular": false
   },
   {
@@ -4383,7 +4799,7 @@
    "category": "json",
    "path": "/json/json-sort-keys",
    "name": "Sort JSON keys",
-   "short": "Sort object keys alphabetically, recursively.",
+   "short": "Put JSON keys in A to Z order, at every level.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4397,6 +4813,10 @@
    ],
    "faqs": [
     {
+     "q": "Can sorting keys break my app?",
+     "a": "Standard JSON gives key order no meaning, so most programs won't notice. Be careful if yours signs or hashes the exact text."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4406,8 +4826,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Sort JSON keys – Free Online, No Sign-up",
-   "description": "Sort object keys alphabetically, recursively.",
+   "title": "Sort JSON Keys Alphabetically Online – Free Tool",
+   "description": "Put JSON keys in A to Z order at every level, while lists keep their order. Makes Git changes easier to read. Runs in your browser, free to use.",
    "popular": false
   },
   {
@@ -4415,7 +4835,7 @@
    "category": "json",
    "path": "/json/json-escape",
    "name": "JSON escape / unescape",
-   "short": "Escape text into a JSON string literal, or reverse it.",
+   "short": "Make text safe to use inside a JSON string, or turn it back.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4429,6 +4849,10 @@
    ],
    "faqs": [
     {
+     "q": "When do I need this?",
+     "a": "When you type JSON by hand or place one piece of JSON inside another as text. Code that uses a JSON library does it for you."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4438,8 +4862,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JSON escape / unescape – Free Online, No Sign-up",
-   "description": "Escape text into a JSON string literal, or reverse it.",
+   "title": "JSON Escape and Unescape Online – Free String Tool",
+   "description": "Turn text with quotes, line breaks and backslashes into a safe JSON string, or change an escaped string back to normal text. Free, runs in your browser.",
    "popular": false
   },
   {
@@ -4447,7 +4871,7 @@
    "category": "json",
    "path": "/json/json-to-csv",
    "name": "JSON to CSV",
-   "short": "Convert an array of JSON objects to CSV.",
+   "short": "Turn a list of JSON objects into a CSV file for Excel or Google Sheets.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4461,6 +4885,10 @@
    ],
    "faqs": [
     {
+     "q": "Why does everything land in one column in Excel?",
+     "a": "Your Excel expects a different separator. Convert again with a semicolon, or import the file through Excel's Data menu and choose the comma."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4470,8 +4898,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JSON to CSV – Free Online, No Sign-up",
-   "description": "Convert an array of JSON objects to CSV.",
+   "title": "JSON to CSV Converter – Open JSON in Excel Free",
+   "description": "Turn a list of JSON objects into a CSV file for Excel or Google Sheets. Nested values get their own columns. Free, and your data isn't uploaded.",
    "popular": false
   },
   {
@@ -4479,7 +4907,7 @@
    "category": "json",
    "path": "/json/csv-to-json",
    "name": "CSV to JSON",
-   "short": "Convert CSV with a header row into JSON.",
+   "short": "Turn a CSV with a heading row into JSON.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4493,6 +4921,14 @@
    ],
    "faqs": [
     {
+     "q": "How do I convert an Excel file?",
+     "a": "In Excel, save the sheet as CSV first. Then paste its contents here."
+    },
+    {
+     "q": "How can I keep the zeros at the start of a PIN code or phone number?",
+     "a": "The converter reads them as numbers and drops the zeros. Keep a copy of the CSV and check such columns, or handle them as text in your own code."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4502,8 +4938,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "CSV to JSON – Free Online, No Sign-up",
-   "description": "Convert CSV with a header row into JSON.",
+   "title": "CSV to JSON Converter – Free Online, No Upload",
+   "description": "Turn a CSV or Excel export into JSON. The first row becomes the keys, and numbers and true/false become real values. Free, and it runs in your browser.",
    "popular": false
   },
   {
@@ -4525,6 +4961,10 @@
    ],
    "faqs": [
     {
+     "q": "Will the XML match my partner's format?",
+     "a": "It will be well-formed, but it won't automatically follow a particular schema. Check it with the XSD validator if you were given an .xsd file."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4534,8 +4974,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JSON to XML – Free Online, No Sign-up",
-   "description": "Convert JSON into well-formed XML.",
+   "title": "JSON to XML Converter – Free Online, Runs in Browser",
+   "description": "Convert JSON into well-formed XML and name the root element yourself. Free online tool that runs in your browser, so your data isn't uploaded.",
    "popular": false
   },
   {
@@ -4543,7 +4983,7 @@
    "category": "json",
    "path": "/json/json-viewer",
    "name": "JSON viewer",
-   "short": "Explore JSON as a collapsible tree.",
+   "short": "Explore JSON as a tree you can open and close.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4556,6 +4996,10 @@
    ],
    "faqs": [
     {
+     "q": "Viewer or formatter: which one do I need?",
+     "a": "Use the viewer to explore and understand the data. Use JSON formatter when you want tidy text to copy or save."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4565,8 +5009,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "JSON viewer – Free Online, No Sign-up",
-   "description": "Explore JSON as a collapsible tree.",
+   "title": "JSON Viewer – Explore JSON as a Tree Online Free",
+   "description": "Open large or nested JSON as a tree you can expand and collapse. See how many items each part holds. Runs in your browser with no upload. Free.",
    "popular": false
   },
   {
@@ -4574,7 +5018,7 @@
    "category": "xml",
    "path": "/xml/xml-formatter",
    "name": "XML formatter & beautifier",
-   "short": "Indent and pretty-print XML.",
+   "short": "Indent XML so that it is easy to read.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4588,6 +5032,10 @@
    ],
    "faqs": [
     {
+     "q": "Does formatting change the meaning?",
+     "a": "For most data files, no. In documents where spaces between tags matter, such as text with inline tags, keep the original too."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4600,8 +5048,8 @@
     "xml beautifier"
    ],
    "input": "files",
-   "title": "XML Formatter – Indent and Beautify XML Online",
-   "description": "Format XML with clean indentation and check that it is well formed, in your browser. Nothing is uploaded.",
+   "title": "XML Formatter and Beautifier – Free Online Tool",
+   "description": "Indent messy XML so that you can read it. Paste it, see it formatted at once, then copy or download. Runs in your browser, so nothing is uploaded.",
    "popular": true
   },
   {
@@ -4609,7 +5057,7 @@
    "category": "xml",
    "path": "/xml/xml-minifier",
    "name": "XML minifier",
-   "short": "Strip insignificant whitespace from XML.",
+   "short": "Take blank space and comments out of XML.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4623,6 +5071,10 @@
    ],
    "faqs": [
     {
+     "q": "Can I get the comments back?",
+     "a": "Not from the small version. Keep the original file if the comments matter."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4632,8 +5084,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "XML minifier – Free Online, No Sign-up",
-   "description": "Strip insignificant whitespace from XML.",
+   "title": "XML Minifier – Remove Spaces and Comments Free Online",
+   "description": "Make XML smaller by removing blank space between tags and all comments. Copy the result or save the file. Free, and it runs in your browser.",
    "popular": false
   },
   {
@@ -4641,7 +5093,7 @@
    "category": "xml",
    "path": "/xml/xml-validator",
    "name": "XML validator",
-   "short": "Check that XML is well-formed and see where it breaks.",
+   "short": "Check that XML is written correctly, and see where it breaks.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4655,6 +5107,10 @@
    ],
    "faqs": [
     {
+     "q": "What are the most common mistakes?",
+     "a": "A tag that is never closed, a plain & instead of &amp;, attribute values without quotes, and more than one root element."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4664,8 +5120,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "XML validator – Free Online, No Sign-up",
-   "description": "Check that XML is well-formed and see where it breaks.",
+   "title": "XML Validator – Check XML Syntax Online Free",
+   "description": "Check whether your XML is well-formed and see where it breaks: missing closing tags, stray & signs and more. Free, and your XML isn't uploaded.",
    "popular": false
   },
   {
@@ -4687,6 +5143,10 @@
    ],
    "faqs": [
     {
+     "q": "Why is one item not a list?",
+     "a": "A tag that appears once can't be told apart from a single value. Your code should accept both a single value and a list."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4696,8 +5156,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "XML to JSON – Free Online, No Sign-up",
-   "description": "Convert XML into JSON.",
+   "title": "XML to JSON Converter – Free Online, No Upload",
+   "description": "Convert XML to JSON for use in JavaScript or an API. Attributes start with @ and repeated tags become lists. Free, and it runs in your browser.",
    "popular": false
   },
   {
@@ -4705,7 +5165,7 @@
    "category": "xml",
    "path": "/xml/xml-compare",
    "name": "XML compare",
-   "short": "Compare two XML documents after normalising formatting.",
+   "short": "See what changed between two XML documents, ignoring spacing.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4719,6 +5179,10 @@
    ],
    "faqs": [
     {
+     "q": "Does the order of tags matter?",
+     "a": "Yes. If the same tags appear in another order, they are shown as changes."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4728,8 +5192,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "XML compare – Free Online, No Sign-up",
-   "description": "Compare two XML documents after normalising formatting.",
+   "title": "XML Compare – Find Differences Between Two XML Files",
+   "description": "Compare two XML documents line by line. Spacing is evened out first, so you see only real changes. Free online tool that runs in your browser.",
    "popular": false
   },
   {
@@ -4737,7 +5201,7 @@
    "category": "xml",
    "path": "/xml/xml-escape",
    "name": "XML escape / unescape",
-   "short": "Escape or unescape XML special characters.",
+   "short": "Make special characters safe inside XML, or turn them back.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4751,6 +5215,10 @@
    ],
    "faqs": [
     {
+     "q": "Should I escape a whole XML file?",
+     "a": "No. Escape only the text that goes between the tags, or the tags themselves will stop working."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4760,8 +5228,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "XML escape / unescape – Free Online, No Sign-up",
-   "description": "Escape or unescape XML special characters.",
+   "title": "XML Escape and Unescape Online – Free Tool",
+   "description": "Make &, <, > and quotes safe to use inside XML, or change codes such as &amp; back to normal characters. Free, and it runs in your browser.",
    "popular": false
   },
   {
@@ -4769,7 +5237,7 @@
    "category": "xml",
    "path": "/xml/xml-viewer",
    "name": "XML viewer",
-   "short": "Explore XML as a collapsible tree with attributes, counts and search.",
+   "short": "Explore XML as a tree, with attributes, counts and search.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4782,6 +5250,10 @@
     "Use Expand all for small files. The line below shows the number of elements and the depth."
    ],
    "faqs": [
+    {
+     "q": "How do I open an XML file from my computer?",
+     "a": "Open it in a text editor, copy everything and paste it here. The text stays in your browser."
+    },
     {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
@@ -4796,8 +5268,8 @@
     "view xml online"
    ],
    "input": "files",
-   "title": "XML viewer – Free Online, No Sign-up",
-   "description": "Explore XML as a collapsible tree with attributes, counts and search.",
+   "title": "XML Viewer – Open XML as a Tree Online Free",
+   "description": "View XML as a tree with attributes, counts and search. Expand only what you need and find a tag or value fast. Free, with nothing uploaded.",
    "popular": false
   },
   {
@@ -4805,7 +5277,7 @@
    "category": "xml",
    "path": "/xml/xpath-query",
    "name": "XPath query",
-   "short": "Run XPath 1.0 expressions against XML.",
+   "short": "Try an XPath 1.0 expression on your XML and see what it matches.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -4819,6 +5291,10 @@
    ],
    "faqs": [
     {
+     "q": "Why does my expression find nothing?",
+     "a": "Check spelling and capital letters first. If the XML uses a namespace (an xmlns attribute), a plain name such as //item may not match; try //*[local-name()='item']."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -4828,8 +5304,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "XPath query – Free Online, No Sign-up",
-   "description": "Run XPath 1.0 expressions against XML.",
+   "title": "XPath Tester – Run XPath Queries on XML Online Free",
+   "description": "Test an XPath 1.0 expression on your own XML and see every match with a count. Good for scraping, testing and integration work. Runs in your browser.",
    "popular": false
   },
   {
@@ -4837,7 +5313,7 @@
    "category": "xml",
    "path": "/xml/xsd-validator",
    "name": "XSD validator",
-   "short": "Validate XML against an XML Schema (XSD).",
+   "short": "Check XML against an XSD schema and see every error.",
    "mode": "api",
    "accepts": [],
    "extensions": [],
@@ -4850,6 +5326,10 @@
     "Fix the errors listed by line and column, then validate again."
    ],
    "faqs": [
+    {
+     "q": "My schema imports another file. Will that work?",
+     "a": "Remote imports and includes are switched off for safety. Put the definitions you need into one schema and paste that."
+    },
     {
      "q": "Are external schemas or entities loaded?",
      "a": "No. External entities, DTDs, network access and xs:import/xs:include of remote files are disabled for security."
@@ -4864,8 +5344,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "XSD validator – Free Online, No Sign-up",
-   "description": "Validate XML against an XML Schema (XSD).",
+   "title": "XSD Validator – Validate XML Against a Schema Free",
+   "description": "Check XML against an XSD schema and get each error with its line and column. Checked in memory and not stored. Free online tool, no sign-up needed.",
    "popular": false
   },
   {
@@ -4873,7 +5353,7 @@
    "category": "convert",
    "path": "/convert/word-to-pdf",
    "name": "Word to PDF",
-   "short": "Convert DOCX, DOC, ODT and RTF documents to PDF that looks the same on every device.",
+   "short": "Turn Word and other text documents into PDF. Works with DOCX, DOC, ODT and RTF.",
    "mode": "job",
    "accepts": [
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -4897,6 +5377,18 @@
    ],
    "faqs": [
     {
+     "q": "Why does the PDF look a little different from Word?",
+     "a": "Usually because of a missing font. Use common fonts such as Arial or Times New Roman, or embed fonts when you save the document in Word."
+    },
+    {
+     "q": "Can I convert several documents into one PDF?",
+     "a": "Yes, in two steps: convert each file, then join them with Merge PDF. The workflow \"Word files to one PDF\" does both, with a free account."
+    },
+    {
+     "q": "Can I convert a document that has a password?",
+     "a": "Remove the password in Word first and save a copy. Locked documents can't be opened here."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -4907,8 +5399,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Word to PDF – Convert DOCX and DOC to PDF, Free",
-   "description": "Turn Word, ODT or RTF documents into a PDF that looks the same everywhere. Free, no sign-up.",
+   "title": "Word to PDF – Convert DOCX and DOC to PDF Free",
+   "description": "Turn a Word document into a PDF that is ready to send or print. Works with DOCX, DOC, ODT and RTF files. Free online, with no Word licence needed.",
    "workflow": {
     "each": true,
     "makes": [
@@ -4934,7 +5426,7 @@
    "category": "convert",
    "path": "/convert/excel-to-pdf",
    "name": "Excel to PDF",
-   "short": "Convert XLSX, XLS and ODS spreadsheets to PDF.",
+   "short": "Turn Excel sheets into PDF. Works with XLSX, XLS and ODS.",
    "mode": "job",
    "accepts": [
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -4956,6 +5448,18 @@
    ],
    "faqs": [
     {
+     "q": "Why are my columns cut across pages?",
+     "a": "The sheet is wider than the paper. Set Width to 1 page in Excel's Page Layout tab, save, and convert again."
+    },
+    {
+     "q": "Can I convert only part of a sheet?",
+     "a": "Yes. Select the cells in Excel, set them as the print area, save the file and convert it."
+    },
+    {
+     "q": "Will the formulas be visible?",
+     "a": "No. The PDF shows the results, just as a printed page would."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -4965,8 +5469,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Excel to PDF – Free Online, No Sign-up",
-   "description": "Convert XLSX, XLS and ODS spreadsheets to PDF.",
+   "title": "Excel to PDF – Convert XLSX and XLS to PDF Free",
+   "description": "Turn an Excel sheet into a PDF for sharing or printing. Works with XLSX, XLS and ODS. Includes tips to stop columns running onto extra pages. Free.",
    "workflow": {
     "each": true,
     "makes": [
@@ -4990,7 +5494,7 @@
    "category": "convert",
    "path": "/convert/powerpoint-to-pdf",
    "name": "PowerPoint to PDF",
-   "short": "Convert PPTX, PPT and ODP presentations to PDF.",
+   "short": "Turn PowerPoint slides into a PDF, one slide per page. Works with PPTX, PPT and ODP.",
    "mode": "job",
    "accepts": [
     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
@@ -5012,6 +5516,18 @@
    ],
    "faqs": [
     {
+     "q": "The PDF is too big to email. What can I do?",
+     "a": "Slides full of photos make large files. Run the PDF through Compress PDF and choose Recommended or a target size."
+    },
+    {
+     "q": "Why did some text move?",
+     "a": "A font in your slides may not be on our server. Use common fonts, or embed the fonts when you save in PowerPoint."
+    },
+    {
+     "q": "Are speaker notes included?",
+     "a": "Expect the slides only. If you need the notes as well, print the notes pages to PDF from PowerPoint."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -5021,8 +5537,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "PowerPoint to PDF – Free Online, No Sign-up",
-   "description": "Convert PPTX, PPT and ODP presentations to PDF.",
+   "title": "PowerPoint to PDF – Convert PPTX and PPT Free Online",
+   "description": "Turn slides into a PDF that opens on any phone or computer, one slide per page. Works with PPTX, PPT and ODP. Free, with no PowerPoint needed.",
    "workflow": {
     "each": true,
     "makes": [
@@ -5046,7 +5562,7 @@
    "category": "convert",
    "path": "/convert/html-to-pdf",
    "name": "HTML to PDF",
-   "short": "Convert an HTML file into a PDF, with its CSS styling and print rules.",
+   "short": "Turn an HTML file into a PDF, with its styles and print rules.",
    "mode": "job",
    "accepts": [
     "text/html"
@@ -5125,6 +5641,10 @@
    ],
    "faqs": [
     {
+     "q": "Why is my picture missing?",
+     "a": "Only pictures stored inside the HTML file are shown. Turn them into data: addresses first, for example with a Base64 tool that accepts files."
+    },
+    {
      "q": "Are images and stylesheets loaded?",
      "a": "Only what is inside the file: inline <style> and images embedded as data: URIs. Nothing is fetched from your computer or the internet, and JavaScript is not run. To convert a live page, use Web page to PDF."
     },
@@ -5146,8 +5666,8 @@
     "convert html to pdf"
    ],
    "input": "files",
-   "title": "HTML to PDF – Free Online, No Sign-up",
-   "description": "Convert an HTML file into a PDF, with its CSS styling and print rules.",
+   "title": "HTML to PDF – Convert an HTML File with CSS Free",
+   "description": "Convert an HTML file to PDF with its styles and print rules. Choose paper size, orientation and margins. Good for invoices and reports. Free online.",
    "workflow": {
     "each": true,
     "makes": [
@@ -5168,7 +5688,7 @@
    "category": "convert",
    "path": "/convert/weblink-to-pdf",
    "name": "Web page to PDF",
-   "short": "Save a web page (link) as a PDF. Works best for articles and other pages that don't need JavaScript.",
+   "short": "Save a public web page as a PDF. Best for articles and other simple pages.",
    "mode": "job",
    "accepts": [
     "application/zip"
@@ -5244,6 +5764,10 @@
    ],
    "faqs": [
     {
+     "q": "What can I do if the PDF is empty?",
+     "a": "The page probably builds its content with JavaScript, which isn't run here. Open it in your browser and use Print, then Save as PDF."
+    },
+    {
      "q": "Why does a page look incomplete?",
      "a": "KnowledgeCrate downloads the page's HTML, stylesheets and images, but does not run JavaScript. Pages that build their content with scripts, or that need a login, can come out empty or partial."
     },
@@ -5270,8 +5794,8 @@
     "link to pdf"
    ],
    "input": "url",
-   "title": "Web page to PDF – Free Online, No Sign-up",
-   "description": "Save a web page (link) as a PDF. Works best for articles and other pages that don't need JavaScript.",
+   "title": "Web Page to PDF – Save Any Public Link as PDF",
+   "description": "Paste a link and save the web page as a PDF. Best for articles, notices and recipes. Choose paper size and margins. Free with a verified account.",
    "popular": false
   },
   {
@@ -5279,7 +5803,7 @@
    "category": "convert",
    "path": "/convert/text-to-pdf",
    "name": "Text to PDF",
-   "short": "Turn a plain-text file into a clean A4 PDF.",
+   "short": "Turn a plain .txt file into a clean A4 PDF, in any language.",
    "mode": "job",
    "accepts": [
     "text/plain"
@@ -5297,6 +5821,10 @@
    ],
    "faqs": [
     {
+     "q": "Can I choose the font or add headings?",
+     "a": "No. This tool keeps things plain. For styled documents, write in Word or HTML and convert that."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -5306,8 +5834,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Text to PDF – Free Online, No Sign-up",
-   "description": "Turn a plain-text file into a clean A4 PDF.",
+   "title": "Text to PDF – Convert TXT Files to PDF Free Online",
+   "description": "Turn a plain .txt file into a clean A4 PDF. Long lines are wrapped, and Hindi, Tamil, Arabic, Chinese and other scripts are supported. Free to use.",
    "workflow": {
     "each": true,
     "makes": [
@@ -5327,7 +5855,7 @@
    "category": "developer",
    "path": "/developer/base64-encoder",
    "name": "Base64 encode / decode",
-   "short": "Encode text to Base64 or decode it back (UTF-8).",
+   "short": "Turn text into Base64, or decode it back.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5341,6 +5869,14 @@
    ],
    "faqs": [
     {
+     "q": "Does Base64 keep my text secret?",
+     "a": "No. Anyone can decode it in a second. Use encryption if the text must stay private."
+    },
+    {
+     "q": "What do the = signs at the end mean?",
+     "a": "They fill up the last group of characters. Keep them, because some decoders fail without them."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -5350,8 +5886,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Base64 Encode and Decode Online – Free, in Your Browser",
-   "description": "Convert text to Base64 and back, in your browser. Handles Unicode such as Hindi correctly.",
+   "title": "Base64 Encode and Decode Online – Free, UTF-8 Safe",
+   "description": "Encode text to Base64 or decode it back. Works with Hindi, accents and emoji. Free, and it runs in your browser, so nothing you paste is uploaded.",
    "popular": true
   },
   {
@@ -5359,7 +5895,7 @@
    "category": "developer",
    "path": "/developer/url-encoder",
    "name": "URL encode / decode",
-   "short": "Percent-encode or decode URL components.",
+   "short": "Make text safe for a web address, or decode it back.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5373,6 +5909,10 @@
    ],
    "faqs": [
     {
+     "q": "Why do I sometimes see + instead of %20?",
+     "a": "Older web forms write a space as +. Both appear in the part of an address after the question mark; elsewhere use %20."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -5382,8 +5922,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "URL encode / decode – Free Online, No Sign-up",
-   "description": "Percent-encode or decode URL components.",
+   "title": "URL Encode and Decode Online – Free Tool",
+   "description": "Make text safe to put in a web address, or turn %20 and other codes back into normal characters. Free, and it runs in your browser with no upload.",
    "popular": false
   },
   {
@@ -5391,7 +5931,7 @@
    "category": "developer",
    "path": "/developer/html-escape",
    "name": "HTML escape / unescape",
-   "short": "Escape HTML special characters or reverse it.",
+   "short": "Show HTML code as text on a page, or turn entities back into characters.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5405,6 +5945,10 @@
    ],
    "faqs": [
     {
+     "q": "Does this protect my site from attacks?",
+     "a": "Escaping is part of the answer, but do it in your own code each time you show text from users. Pasting text here can't protect a live site."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -5414,8 +5958,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "HTML escape / unescape – Free Online, No Sign-up",
-   "description": "Escape HTML special characters or reverse it.",
+   "title": "HTML Escape and Unescape Online – Free Tool",
+   "description": "Turn <, >, & and quotes into HTML entities so that code shows as text on a page, or change entities back. Free, and it runs in your browser.",
    "popular": false
   },
   {
@@ -5423,7 +5967,7 @@
    "category": "developer",
    "path": "/developer/uuid-generator",
    "name": "UUID generator",
-   "short": "Generate random version 4 UUIDs in bulk.",
+   "short": "Make random version 4 UUIDs, up to 1,000 at a time.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5437,6 +5981,10 @@
    ],
    "faqs": [
     {
+     "q": "Can two UUIDs be the same?",
+     "a": "In theory, yes, but a version 4 UUID has 122 random bits, so the chance is too small to matter in practice."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -5446,8 +5994,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "UUID generator – Free Online, No Sign-up",
-   "description": "Generate random version 4 UUIDs in bulk.",
+   "title": "UUID Generator – Create Up to 1,000 v4 UUIDs Free",
+   "description": "Generate random version 4 UUIDs in bulk, up to 1,000 at a time. Copy the list or save a text file. Free, made in your browser and never stored.",
    "popular": false
   },
   {
@@ -5455,7 +6003,7 @@
    "category": "developer",
    "path": "/developer/hash-generator",
    "name": "Hash generator",
-   "short": "SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text.",
+   "short": "Get the SHA-1, SHA-256, SHA-384 and SHA-512 hash of any text.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5469,6 +6017,14 @@
    ],
    "faqs": [
     {
+     "q": "Can a hash be turned back into the text?",
+     "a": "Not directly. But short or common texts can be guessed by trying many of them, so a plain hash isn't a safe way to store passwords."
+    },
+    {
+     "q": "Why doesn't my hash match someone else's?",
+     "a": "Look for an extra space or a line break at the end. Even one invisible character changes the whole hash."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -5478,8 +6034,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Hash generator – Free Online, No Sign-up",
-   "description": "SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text.",
+   "title": "SHA-256 Hash Generator – SHA-1, SHA-384, SHA-512 Free",
+   "description": "Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text as you type. Free, and it runs in your browser, so the text is never uploaded.",
    "popular": false
   },
   {
@@ -5487,7 +6043,7 @@
    "category": "developer",
    "path": "/developer/timestamp-converter",
    "name": "Timestamp converter",
-   "short": "Convert Unix timestamps to dates and back (UTC and IST).",
+   "short": "Turn a Unix timestamp into a date in IST and UTC, or go the other way.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5501,6 +6057,10 @@
    ],
    "faqs": [
     {
+     "q": "How do I know if my number is in seconds or milliseconds?",
+     "a": "Current times have 10 digits in seconds and 13 digits in milliseconds. The tool works it out from the length."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -5510,8 +6070,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Timestamp converter – Free Online, No Sign-up",
-   "description": "Convert Unix timestamps to dates and back (UTC and IST).",
+   "title": "Unix Timestamp Converter – IST, UTC and ISO 8601",
+   "description": "Convert a Unix timestamp to a date in IST, UTC and your own time zone, or turn a date into a timestamp. Reads seconds and milliseconds. Free online.",
    "popular": false
   },
   {
@@ -5519,7 +6079,7 @@
    "category": "codes",
    "path": "/codes/qr-code-generator",
    "name": "QR code generator",
-   "short": "QR codes for links, text, Wi-Fi, contact cards, email, phone and UPI payments. PNG or SVG.",
+   "short": "Make a QR code for a link, Wi-Fi, contact card, UPI payment and more. Save it as PNG or SVG.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5532,6 +6092,18 @@
     "Scan the preview with your phone, then save it as SVG for print or PNG for screens."
    ],
    "faqs": [
+    {
+     "q": "How do I make a UPI QR code?",
+     "a": "Choose UPI payment, enter the UPI ID and payee name, and add an amount if it is fixed. Scan it with your own UPI app and check the name before you print it."
+    },
+    {
+     "q": "How big should I print it?",
+     "a": "A common rule of thumb is one tenth of the scanning distance: about 3 cm wide for a scan from 30 cm. Test it on paper before you print many copies."
+    },
+    {
+     "q": "Why won't my phone read the code?",
+     "a": "The usual reasons are low contrast, a missing white border or too much text in the code. Use dark on light and keep the content short."
+    },
     {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
@@ -5548,8 +6120,8 @@
     "vcard qr"
    ],
    "input": "files",
-   "title": "QR Code Generator – Free, No Sign-up, No Expiry",
-   "description": "Make a QR code for a link, text, Wi-Fi or UPI and download it as PNG or SVG. It never expires.",
+   "title": "Free QR Code Generator – Link, Wi-Fi, UPI, Contact",
+   "description": "Make a QR code for a link, Wi-Fi, contact card, email, phone or UPI payment. Download it as PNG or SVG for print. Free, and made in your browser.",
    "popular": true
   },
   {
@@ -5557,7 +6129,7 @@
    "category": "codes",
    "path": "/codes/secure-qr-code",
    "name": "Password-protected QR code",
-   "short": "A QR code whose message can only be read with a password. Encrypted on your device; nothing is stored.",
+   "short": "Make a QR code whose message opens only with a password.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5570,6 +6142,10 @@
     "Save the code, and give the password to the reader some other way, not next to the code."
    ],
    "faqs": [
+    {
+     "q": "What should I not put in it?",
+     "a": "Avoid anything that would cause real harm if the password were guessed, such as bank logins. Anyone who photographs the code can keep trying passwords."
+    },
     {
      "q": "How does it work?",
      "a": "Your message is encrypted in your browser (AES-256-GCM, key from your password with PBKDF2, 600,000 rounds) and the encrypted text is put inside the QR code as a knowledgecrate.in link. Scanning it opens a page that asks for the password and decrypts on the phone. The encrypted part is after the # in the link, so it is never sent to the server, and nothing is stored."
@@ -5596,8 +6172,8 @@
     "qr code with password"
    ],
    "input": "files",
-   "title": "Password-protected QR code – Free Online, No Sign-up",
-   "description": "A QR code whose message can only be read with a password. Encrypted on your device; nothing is stored.",
+   "title": "Password-Protected QR Code Generator – Free Online",
+   "description": "Make a QR code that shows its message only after the right password. Encrypted on your own device with AES-256. Free, and nothing is stored.",
    "popular": false
   },
   {
@@ -5605,7 +6181,7 @@
    "category": "codes",
    "path": "/codes/barcode-generator",
    "name": "Barcode generator",
-   "short": "1D barcodes: Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, Codabar, MSI and more. PNG or SVG.",
+   "short": "Make EAN-13, UPC-A, Code 128, ITF-14 and other barcodes, as PNG or SVG.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5618,6 +6194,14 @@
     "Adjust bar height and width, then save as SVG or PNG. This draws the bars; numbers for shop products come from GS1."
    ],
    "faqs": [
+    {
+     "q": "Can I invent an EAN number for my product?",
+     "a": "Not for products sold through shops or marketplaces. Those numbers come from GS1. For stock labels inside your own business, use Code 128 with your own numbers."
+    },
+    {
+     "q": "Which file should I give to a printer?",
+     "a": "SVG, because it stays sharp at any size. Don't squeeze or stretch the barcode, and leave white space on both sides."
+    },
     {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
@@ -5633,8 +6217,8 @@
     "1d barcode"
    ],
    "input": "files",
-   "title": "Barcode generator – Free Online, No Sign-up",
-   "description": "1D barcodes: Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, Codabar, MSI and more. PNG or SVG.",
+   "title": "Barcode Generator – EAN-13, UPC, Code 128 Free Online",
+   "description": "Create EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF-14 and other barcodes. The check digit is worked out for you. Save as PNG or SVG for print, free.",
    "popular": false
   },
   {
@@ -5642,7 +6226,7 @@
    "category": "calculators",
    "path": "/calculators/unit-converter",
    "name": "Unit converter",
-   "short": "Length, area, volume, weight, temperature, speed and data units, including Indian units.",
+   "short": "Convert length, area, weight, temperature and more, including Indian units such as gaj, guntha and tola.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5654,6 +6238,10 @@
     "Type a value and pick the two units. The result changes as you type, and the arrows swap the units."
    ],
    "faqs": [
+    {
+     "q": "Why isn't bigha included?",
+     "a": "The size of a bigha changes from state to state, so one number would be wrong for many people. Check your local value and convert it from square feet or square yards."
+    },
     {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
@@ -5671,8 +6259,8 @@
     "sq ft to sq m"
    ],
    "input": "files",
-   "title": "Unit Converter – Length, Weight, Area, Temperature and More",
-   "description": "Convert between metric, imperial and Indian units such as gaj, guntha and cent. Free, in your browser.",
+   "title": "Unit Converter – Length, Area, Weight, Gaj, Tola, Guntha",
+   "description": "Convert cm to inches, sq ft to sq m, kg to pounds, °C to °F and more. Includes Indian units such as gaj, guntha, cent, quintal and tola. Free online.",
    "popular": true
   },
   {
@@ -5680,7 +6268,7 @@
    "category": "calculators",
    "path": "/calculators/cbm-calculator",
    "name": "Area, CBM & CFT calculator",
-   "short": "Area of a floor or plot, and CBM/CFT volume and courier volumetric weight for boxes and shipments.",
+   "short": "Work out CBM, CFT and volumetric weight for cartons, and the area of a room or plot.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5693,6 +6281,14 @@
     "Read CBM, CFT and the chargeable weight. For rooms and plots, use the area section below."
    ],
    "faqs": [
+    {
+     "q": "How is CBM calculated?",
+     "a": "Multiply length, width and height in metres, then multiply by the number of boxes. One CBM is about 35.31 CFT."
+    },
+    {
+     "q": "What is chargeable weight?",
+     "a": "The higher of the actual weight and the volumetric weight. Ask your carrier which divisor it uses, because that changes the result."
+    },
     {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
@@ -5709,8 +6305,8 @@
     "area calculator"
    ],
    "input": "files",
-   "title": "Area, CBM & CFT calculator – Free Online, No Sign-up",
-   "description": "Area of a floor or plot, and CBM/CFT volume and courier volumetric weight for boxes and shipments.",
+   "title": "CBM Calculator – CFT, Volumetric Weight and Area Free",
+   "description": "Work out CBM, CFT and chargeable weight for cartons in cm, mm, inches or feet. Set the courier divisor to 5000 or 6000. Also finds floor and plot area.",
    "popular": false
   },
   {
@@ -5718,7 +6314,7 @@
    "category": "calculators",
    "path": "/calculators/currency-converter",
    "name": "Currency converter",
-   "short": "Convert between about 30 currencies, including INR, at the European Central Bank's daily reference rates.",
+   "short": "Convert rupees and about 30 other currencies at the European Central Bank's daily rates.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -5731,6 +6327,14 @@
     "Expect your bank or card to give a slightly different rate."
    ],
    "faqs": [
+    {
+     "q": "Why does my bank give me less?",
+     "a": "Banks and cards add their own margin and fees to the market rate. Ask for the final amount before you agree to a transfer."
+    },
+    {
+     "q": "Do the rates change during the day?",
+     "a": "No. They are published once each working day, so weekends and holidays show the last published rate."
+    },
     {
      "q": "Where do the rates come from?",
      "a": "The European Central Bank's euro foreign exchange reference rates, published once each working day around 16:00 CET. They are for information only, not the rate your bank or card will give you."
@@ -5749,8 +6353,8 @@
     "exchange rate"
    ],
    "input": "files",
-   "title": "Currency converter – Free Online, No Sign-up",
-   "description": "Convert between about 30 currencies, including INR, at the European Central Bank's daily reference rates.",
+   "title": "Currency Converter – INR to USD, EUR and 30 Currencies",
+   "description": "Convert rupees, dollars, euros, pounds and about 30 currencies at the European Central Bank's daily rates. See the rate and its date. Free online.",
    "popular": false
   },
   {
@@ -5758,7 +6362,7 @@
    "category": "archive",
    "path": "/archive/create-zip",
    "name": "Create ZIP",
-   "short": "Bundle up to 20 files into a ZIP archive.",
+   "short": "Put up to 20 files into one ZIP.",
    "mode": "job",
    "accepts": [
     "application/pdf",
@@ -5797,6 +6401,10 @@
    ],
    "faqs": [
     {
+     "q": "Will the ZIP be much smaller than my files?",
+     "a": "Text files shrink well. Photos and PDFs are already compressed, so they hardly change. Use Compress image or Compress PDF for those."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them."
     }
@@ -5806,8 +6414,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Create ZIP – Free Online, No Sign-up",
-   "description": "Bundle up to 20 files into a ZIP archive.",
+   "title": "Create ZIP File Online – Combine 20 Files Free",
+   "description": "Put up to 20 files into one ZIP that is easy to email or upload. Works with PDFs, photos, Office files and text. Free, with nothing to install.",
    "workflow": {
     "each": false,
     "makes": [
@@ -5848,7 +6456,7 @@
    "category": "archive",
    "path": "/archive/extract-zip",
    "name": "Extract ZIP",
-   "short": "Safely extract files from a ZIP archive and download them.",
+   "short": "Open a ZIP and download the files you need.",
    "mode": "job",
    "accepts": [
     "application/zip"
@@ -5865,6 +6473,10 @@
     "Download only the files you need from the list."
    ],
    "faqs": [
+    {
+     "q": "Is it safe to open a ZIP from an unknown sender?",
+     "a": "Be careful. Uploads are scanned for malware, but no scanner catches everything. If you didn't expect the file, ask the sender before you open what is inside."
+    },
     {
      "q": "Are there limits?",
      "a": "Up to 200 entries and 200 MB uncompressed. Nested archives are not expanded and suspicious archives are rejected."
@@ -5884,8 +6496,8 @@
     "open zip file"
    ],
    "input": "files",
-   "title": "Extract ZIP – Free Online, No Sign-up",
-   "description": "Safely extract files from a ZIP archive and download them.",
+   "title": "Extract ZIP Online – Open ZIP Files Free",
+   "description": "Open a ZIP file in your browser and download just the files you need. Handy on phones and shared computers. Up to 200 files, free to use.",
    "workflow": {
     "each": true,
     "makes": [
@@ -5928,7 +6540,7 @@
    "category": "archive",
    "path": "/archive/extract-7z",
    "name": "Extract 7z",
-   "short": "Safely extract files from a 7-Zip (.7z) archive and download them.",
+   "short": "Open a .7z archive without installing 7-Zip.",
    "mode": "job",
    "accepts": [
     "application/x-7z-compressed"
@@ -5945,6 +6557,10 @@
     "Pick your files from the list. A file in a folder shows the folder in its name: docs/a.txt becomes docs_a.txt."
    ],
    "faqs": [
+    {
+     "q": "Why was my archive refused?",
+     "a": "It may be password-protected, damaged, or over the limit of 200 files or 200 MB unpacked. Open those with 7-Zip on a computer."
+    },
     {
      "q": "Are there limits?",
      "a": "Up to 200 files and 200 MB unpacked. Folders are flattened into file names, links are skipped and nested archives are not expanded."
@@ -5968,8 +6584,8 @@
     "unzip 7z"
    ],
    "input": "files",
-   "title": "Extract 7z – Free Online, No Sign-up",
-   "description": "Safely extract files from a 7-Zip (.7z) archive and download them.",
+   "title": "Extract 7z Files Online – No 7-Zip Needed, Free",
+   "description": "Open a .7z archive online and download its files without installing 7-Zip. Works on phones and computers. Up to 200 files and 200 MB unpacked. Free.",
    "workflow": {
     "each": true,
     "makes": [
@@ -6012,7 +6628,7 @@
    "category": "archive",
    "path": "/archive/extract-rar",
    "name": "Extract RAR",
-   "short": "Safely extract files from a RAR archive (RAR4 and RAR5) and download them.",
+   "short": "Open a RAR file without WinRAR. Works with RAR4 and RAR5.",
    "mode": "job",
    "accepts": [
     "application/vnd.rar"
@@ -6029,6 +6645,10 @@
     "Download the files one by one from the list."
    ],
    "faqs": [
+    {
+     "q": "My file ends in .part1.rar. Will it work?",
+     "a": "No. That is one piece of a set, and all the pieces are needed together. Join them with WinRAR or 7-Zip on a computer."
+    },
     {
      "q": "Are there limits?",
      "a": "Up to 200 files and 200 MB unpacked. Folders are flattened into file names, links are skipped and nested archives are not expanded."
@@ -6052,8 +6672,8 @@
     "unrar online"
    ],
    "input": "files",
-   "title": "Extract RAR – Free Online, No Sign-up",
-   "description": "Safely extract files from a RAR archive (RAR4 and RAR5) and download them.",
+   "title": "Extract RAR Files Online – No WinRAR Needed, Free",
+   "description": "Open RAR4 and RAR5 archives online and download the files inside. No WinRAR and nothing to install. Up to 200 files and 200 MB unpacked. Free.",
    "workflow": {
     "each": true,
     "makes": [
@@ -6096,7 +6716,7 @@
    "category": "archive",
    "path": "/archive/text-compare",
    "name": "Text compare",
-   "short": "Compare two texts line by line and highlight changes.",
+   "short": "Compare two texts and see which lines changed.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -6110,6 +6730,14 @@
    ],
    "faqs": [
     {
+     "q": "Can I compare two Word or PDF files?",
+     "a": "Copy the text out of each file and paste it here. For PDFs, PDF to text gives you clean text to copy."
+    },
+    {
+     "q": "Why is a whole line marked when I changed one word?",
+     "a": "The tool compares line by line, so an edited line shows once as removed and once as added."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -6120,8 +6748,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Text Compare – Find the Difference Between Two Texts",
-   "description": "Paste two versions and see what was added, removed or changed, line by line. Runs in your browser.",
+   "title": "Text Compare – Find Differences Between Two Texts Free",
+   "description": "Compare two versions of a text line by line, with additions in green and deletions in red. Free, and it runs in your browser with no upload needed.",
    "popular": true
   },
   {
@@ -6129,7 +6757,7 @@
    "category": "archive",
    "path": "/archive/word-counter",
    "name": "Word & character counter",
-   "short": "Count words, characters, lines and reading time.",
+   "short": "Count words, characters, sentences and reading time as you type.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -6143,6 +6771,14 @@
    ],
    "faqs": [
     {
+     "q": "Do spaces count as characters?",
+     "a": "Some forms count them and some don't. Both numbers are shown, so you can use the one that your form asks for."
+    },
+    {
+     "q": "Why is my count different from Word?",
+     "a": "Programs treat hyphens, symbols and numbers in slightly different ways. If the limit is strict, stay a few words below it."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -6154,8 +6790,8 @@
     "character counter"
    ],
    "input": "files",
-   "title": "Word & character counter – Free Online, No Sign-up",
-   "description": "Count words, characters, lines and reading time.",
+   "title": "Word Counter – Count Words and Characters Free Online",
+   "description": "Count words, characters, sentences, paragraphs and reading time as you type. Good for essays, SOPs and posts. Free, and your text isn't uploaded.",
    "popular": false
   },
   {
@@ -6163,7 +6799,7 @@
    "category": "archive",
    "path": "/archive/line-sorter",
    "name": "Sort lines",
-   "short": "Sort lines alphabetically, numerically or in reverse.",
+   "short": "Sort a list alphabetically, by number or by length.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -6177,6 +6813,10 @@
    ],
    "faqs": [
     {
+     "q": "How do I sort and remove repeats?",
+     "a": "Sort the list here, then paste it into Remove duplicate lines."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -6186,8 +6826,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Sort lines – Free Online, No Sign-up",
-   "description": "Sort lines alphabetically, numerically or in reverse.",
+   "title": "Sort Lines Alphabetically Online – Free List Sorter",
+   "description": "Sort a list from A to Z, Z to A, by number or by length, or reverse it. Paste, sort and copy. Free, and it runs in your browser with no upload.",
    "popular": false
   },
   {
@@ -6195,7 +6835,7 @@
    "category": "archive",
    "path": "/archive/remove-duplicate-lines",
    "name": "Remove duplicate lines",
-   "short": "Delete repeated lines while keeping order.",
+   "short": "Delete repeated lines from a list and keep the first of each.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -6209,6 +6849,10 @@
    ],
    "faqs": [
     {
+     "q": "Why are two lines that look the same both kept?",
+     "a": "One may have different capital letters or an invisible character. Switch on Ignore case and try again."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -6218,8 +6862,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Remove duplicate lines – Free Online, No Sign-up",
-   "description": "Delete repeated lines while keeping order.",
+   "title": "Remove Duplicate Lines Online – Free List Cleaner",
+   "description": "Delete repeated lines from a list and keep the first of each. Ignore capital letters if you like, and see how many were removed. Free, no upload.",
    "popular": false
   },
   {
@@ -6227,7 +6871,7 @@
    "category": "archive",
    "path": "/archive/case-converter",
    "name": "Text case converter",
-   "short": "UPPER, lower, Title, sentence, camelCase, snake_case and more.",
+   "short": "Change text to UPPERCASE, lowercase, Title Case, camelCase and more.",
    "mode": "client",
    "accepts": [],
    "extensions": [],
@@ -6241,6 +6885,10 @@
    ],
    "faqs": [
     {
+     "q": "Why did \"PDF\" turn into \"Pdf\"?",
+     "a": "Title Case puts every letter in lower case first and then raises the first one. Correct short forms and brand names by hand."
+    },
+    {
      "q": "Is my data uploaded?",
      "a": "No. This tool runs entirely in your browser; the content never leaves your device."
     }
@@ -6250,8 +6898,8 @@
    ],
    "keywords": [],
    "input": "files",
-   "title": "Text case converter – Free Online, No Sign-up",
-   "description": "UPPER, lower, Title, sentence, camelCase, snake_case and more.",
+   "title": "Case Converter – UPPERCASE, lowercase, Title Case Free",
+   "description": "Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, instant and done entirely in your browser.",
    "popular": false
   }
  ],

@@ -85,13 +85,15 @@ def test_validation_error_does_not_echo_input(client):
 def test_catalogue_json_is_fresh():
     import json
     import pathlib
-    from scripts.export_catalogue import build
+    from scripts.export_catalogue import build, content_files
     p = pathlib.Path(__file__).resolve().parents[2] / "frontend" / "src" / "catalogue.json"
     if not p.exists():
         pytest.skip("frontend not mounted")
     assert json.loads(p.read_text()) == json.loads(json.dumps(build())), "run backend/scripts/export_catalogue.py"
     from app.tools.pages import PAGES
     assert json.loads(p.with_name("seo-pages.json").read_text()) == PAGES, "run backend/scripts/export_catalogue.py"
+    for name, data in content_files().items():
+        assert json.loads((p.parent / "content" / name).read_text()) == json.loads(json.dumps(data)), f"run export_catalogue.py ({name})"
 
 
 def test_preset_pages_fit_their_tools():
@@ -112,14 +114,15 @@ def test_preset_pages_fit_their_tools():
 
 
 def test_category_groups_name_every_tool_once():
+    from app import content
     from app.tools.registry import CATEGORIES, TOOLS
-    from app.tools.seo_text import CATEGORY_TEXT
-    assert set(CATEGORY_TEXT) == {c["slug"] for c in CATEGORIES}
-    for slug, text in CATEGORY_TEXT.items():
-        assert len(text["description"]) <= 170 and len(text["title"]) <= 60, slug
-        if "groups" in text:
-            named = [s for _, tools in text["groups"] for s in tools]
-            assert sorted(named) == sorted(t.slug for t in TOOLS if t.category == slug), slug
+    from app.tools.seo_text import GROUPS
+    assert set(content.CATEGORIES) == {c["slug"] for c in CATEGORIES}
+    for slug, text in content.CATEGORIES.items():
+        assert len(text["seo_description"]) <= 170 and len(text["seo_title"]) <= 60, slug
+    for slug, groups in GROUPS.items():
+        named = [s for _, tools in groups for s in tools]
+        assert sorted(named) == sorted(t.slug for t in TOOLS if t.category == slug), slug
 
 
 def test_search_titles_skip_program_names():
@@ -127,8 +130,30 @@ def test_search_titles_skip_program_names():
     for t in TOOLS:
         d = t.public()
         text = " ".join((d["title"], d["description"], t.short)).lower()
-        assert not any(w in text for w in ("ghostscript", "tesseract", "libreoffice", "free online tool")), t.slug
+        assert not any(w in text for w in ("ghostscript", "tesseract", "libreoffice")), t.slug
         assert len(d["description"]) <= 170 and len(d["title"]) <= 60, t.slug
+
+
+def test_no_two_indexable_pages_share_a_title_or_description():
+    from app.services import seo
+    built = seo._built_in()
+    live = {p: e for p, e in built.items() if not e[2] and e[3] == p}
+    titles = [e[0] for e in live.values()]
+    descriptions = [e[1] for e in live.values()]
+    assert len(set(titles)) == len(titles), sorted(t for t in titles if titles.count(t) > 1)
+    assert len(set(descriptions)) == len(descriptions), sorted(d for d in descriptions if descriptions.count(d) > 1)
+
+
+def test_content_pack_is_used_as_written():
+    """Every tool and category of the pack gets its search title unchanged; corrections still apply (else import fails)."""
+    from app import content
+    from app.tools.registry import CATEGORIES, TOOLS_BY_SLUG
+    from app.tools.seo_text import category_text
+    for slug, text in content.TOOLS.items():
+        d = TOOLS_BY_SLUG[slug].public()
+        assert (d["title"], d["description"], d["short"]) == (text["seo_title"], text["seo_description"], text["short"]), slug
+    for c in CATEGORIES:
+        assert category_text(c["slug"], c["name"], c["description"])["title"] == content.CATEGORIES[c["slug"]]["seo_title"]
 
 
 def test_every_tool_has_its_own_steps():
@@ -139,3 +164,35 @@ def test_every_tool_has_its_own_steps():
     assert all(len(t.steps) >= 2 for t in TOOLS)
     assert len({t.steps for t in TOOLS}) == len(TOOLS)
     assert len({t.short for t in TOOLS}) == len(TOOLS)
+
+
+def test_links_in_guides_go_to_real_pages():
+    import re
+    from app.content import GUIDES
+    from app.tools.pages import PAGES
+    from app.tools.registry import CATEGORIES, TOOLS
+    known = set(PAGES) | {t.path for t in TOOLS} | {f"/{c['slug']}" for c in CATEGORIES}
+    assert len(GUIDES) == 10
+    for g in GUIDES:
+        assert g["path"] in PAGES and set(g["tools"]) <= {t.slug for t in TOOLS}, g["slug"]
+        for href in re.findall(r"\]\(([^)\s]+)\)", g["body_markdown"]):
+            assert href.split("#")[0] in known, (g["slug"], href)
+
+
+def test_hindi_pages_wait_for_review_and_carry_hreflang():
+    from app import content
+    from app.services import seo
+    from app.tools.pages import ALTERNATES, PAGES
+    from app.tools.registry import TOOLS
+    if not content.HINDI_REVIEWED:  # held: no Hindi page, link or hreflang may be published
+        assert not content.HINDI and not ALTERNATES and not any(p == "/hi" or p.startswith("/hi/") for p in PAGES)
+    # every Hindi page in the pack names a real English tool, and its steps use that tool's own button names
+    tools = {t.slug: t for t in TOOLS}
+    for slug, h in content.CONTENT["hindi"].items():
+        assert h["english_path"] == tools[slug].path and h["path"] == f"/hi{tools[slug].path}", slug
+    head = seo._render(("T", "D", False, "/hi/pdf/merge-pdf",
+                        (("en", "/pdf/merge-pdf"), ("hi", "/hi/pdf/merge-pdf"), ("x-default", "/pdf/merge-pdf"))))
+    assert '<link rel="canonical" href="https://knowledgecrate.in/hi/pdf/merge-pdf" />' in head
+    assert '<link rel="alternate" hreflang="hi" href="https://knowledgecrate.in/hi/pdf/merge-pdf" />' in head
+    assert '<link rel="alternate" hreflang="x-default" href="https://knowledgecrate.in/pdf/merge-pdf" />' in head
+    assert "hreflang" not in seo._render(("T", "D", True, "/x", (("en", "/x"),)))  # hidden pages name no alternates

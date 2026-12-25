@@ -1,0 +1,168 @@
+{
+ "index": {
+  "seo_title": "Guides – PDF, Photo, QR and JSON Help | KnowledgeCrate",
+  "h1": "Guides",
+  "seo_description": "Short, practical guides: get a PDF under 200 KB, prepare photos for forms, hide private details, make a UPI QR code, fix broken JSON and more.",
+  "short": "Short, step-by-step help for everyday file jobs. Each guide uses free tools on this site."
+ },
+ "guides": [
+  {
+   "slug": "compress-photo-signature-for-exam-forms",
+   "path": "/guides/compress-photo-signature-for-exam-forms",
+   "h1": "How to get your photo and signature to the right KB for an exam form",
+   "seo_title": "How to Compress a Photo and Signature for Exam Forms",
+   "seo_description": "Resize your photo and signature to the pixels and KB an online exam form asks for, step by step, and fix the errors that stop uploads. Free tools.",
+   "tools": [
+    "crop-image",
+    "resize-image",
+    "compress-image",
+    "png-to-jpg",
+    "image-dimensions"
+   ],
+   "body_markdown": "Exam and job portals refuse a photo when its file is too big, too small or the wrong type. You can fix all three in a few minutes.\n\n## Before you start\n\nOpen the official notification for your exam and write down five things: file type, photo size in KB, signature size in KB, width and height, and any rule about background or date. Limits differ between exams and change from year to year, so don't rely on numbers from an old video or another website.\n\n## Prepare the photo\n\n1. Start with the original photo, not one that was forwarded on a chat app. Chat apps shrink pictures, and that detail can't be brought back.\n2. Open [Crop image](/image/crop-image) and cut the photo to the shape the form asks for.\n3. Open [Resize image](/image/resize-image) and type the width in pixels. Leave the height at 0 so the face isn't stretched.\n4. Open [Compress image](/image/compress-image), choose the target size and type the upper limit in KB.\n5. Check that the photo is still clear, then upload it.\n\nIf the form gives the size in centimetres, use this sum: pixels = centimetres ÷ 2.54 × dpi. A width of 3.5 cm at 200 dpi is about 276 pixels.\n\n## Prepare the signature\n\n1. Sign with a dark pen on plain white paper.\n2. Take the photo from straight above, in daylight, without a shadow.\n3. Crop close to the signature, so that no pixels are wasted on empty paper.\n4. Resize it, then compress it to the limit for signatures, which is often lower than the one for photos.\n\n## If the form still refuses the file\n\n- **\"Invalid file type\":** many forms accept only .jpg. Convert the picture with [PNG to JPG](/image/png-to-jpg). Renaming the file isn't enough.\n- **\"File too small\":** some forms also have a lower limit. Use a larger width or a higher quality.\n- **\"Invalid dimensions\":** check the real width and height with [Image dimensions](/image/image-dimensions).\n- **The photo looks blurred:** go back to the original and compress it once. Compressing the same file again and again makes it worse.\n\nKeep the final photo and signature in a folder until the exam process is over. You may need the same files for a correction window or the next stage.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "compress-pdf-to-200kb",
+   "path": "/guides/compress-pdf-to-200kb",
+   "h1": "How to compress a PDF to 200 KB, 100 KB or any limit",
+   "seo_title": "How to Compress a PDF to 200 KB or 100 KB for Upload",
+   "seo_description": "Bring a PDF under a form's KB limit without making it unreadable. Steps, settings and what to do when the file won't get any smaller. Free tool.",
+   "tools": [
+    "compress-pdf",
+    "delete-pages",
+    "jpg-to-pdf",
+    "split-pdf"
+   ],
+   "body_markdown": "Many admission, job and government forms set a limit such as 100 KB, 200 KB or 2 MB for each document. Here is how to get under it and keep the document readable.\n\n## The quick way\n\n1. Open [Compress PDF](/pdf/compress-pdf) and add your file.\n2. Under Compression, choose **Target file size**.\n3. Type the limit in KB. For 2 MB, type 2000 to stay safely below it.\n4. Press Compress PDF and read the note under the result. It shows the new size and how far the pictures were reduced.\n5. Open the file and check names, numbers, stamps and signatures before you upload it.\n\n## Why some PDFs hardly shrink\n\nPictures take up most of the space in a large PDF, so a scan or a file full of photos can shrink a lot. A document that is mostly text is already small. If the target can't be reached, you get the smallest readable version and a note that says so.\n\n## When it is still too big\n\n- **Remove pages you don't need.** Blank backs of scanned pages add up. Use [Delete pages](/pdf/delete-pages).\n- **Scan again with lighter settings.** Choose greyscale or black and white and 150 dpi. Colour scans at 600 dpi are far larger than a form needs.\n- **Crop photos before you make the PDF.** A picture of a certificate shouldn't include the table around it. Make the PDF again with [JPG to PDF](/pdf/jpg-to-pdf).\n- **Send it in parts.** If the form allows several files, use [Split PDF](/pdf/split-pdf).\n\n## Which setting should I choose?\n\n| Your need | Setting |\n|---|---|\n| A form gives a limit in KB | Target file size |\n| Email or reading on a screen | Recommended (150 dpi) |\n| The smallest file, and pictures don't matter | Strong (72 dpi) |\n| The PDF will be printed | Light (300 dpi) |\n\nOne last tip: always compress from the original. If you compress a file that was already compressed, you lose quality twice and save very little.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "combine-certificates-into-one-pdf",
+   "path": "/guides/combine-certificates-into-one-pdf",
+   "h1": "How to combine certificates and marksheets into one PDF",
+   "seo_title": "How to Combine Certificates and Marksheets into One PDF",
+   "seo_description": "Join photos and PDFs of your documents into one clean, ordered file for an admission or job form, then bring it under the size limit. Step by step.",
+   "tools": [
+    "images-to-pdf",
+    "merge-pdf",
+    "rotate-pdf",
+    "page-numbers-pdf",
+    "compress-pdf"
+   ],
+   "body_markdown": "Colleges and employers often ask for all your documents in one PDF. If some of yours are photos and others are already PDFs, follow this order.\n\n## 1. Photograph the paper documents well\n\nLay the paper flat near a window and hold the phone straight above it. Keep all four corners in the picture and avoid shadows. Then cut away the table with [Crop image](/image/crop-image).\n\n## 2. Turn the photos into a PDF\n\nOpen [Images to PDF](/pdf/images-to-pdf), add up to 20 pictures and drag them into order. Choose A4 so that every page has the same size. iPhone photos in HEIC format work too.\n\n## 3. Join it with your other PDFs\n\nOpen [Merge PDF](/pdf/merge-pdf) and add the new PDF along with the ones you already had. The file at the top of the list comes first. If the form gives an order, follow it. If it doesn't, this one is easy for the reader:\n\n1. Identity proof\n2. Class 10 marksheet and certificate\n3. Class 12 marksheet and certificate\n4. Degree or diploma\n5. Experience letters and other certificates\n\nIf a file is refused because it has a password, remove the password first with [Unlock PDF](/pdf/unlock-pdf).\n\n## 4. Tidy up\n\n- Fix sideways pages with [Rotate PDF](/pdf/rotate-pdf).\n- For a long file, add numbers with [Add page numbers to PDF](/pdf/page-numbers-pdf), so you can write \"see page 6\" in your form.\n\n## 5. Bring it under the limit\n\nDo this last. Open [Compress PDF](/pdf/compress-pdf), choose **Target file size** and type the limit from the form.\n\n## Before you upload\n\nOpen the final file and go through every page. Check that names and marks are readable, nothing is missing, and there is no document in it that you weren't asked for. Use a clear file name, such as Asha-Rao-documents.pdf, unless the form tells you what to call it.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "make-scanned-hindi-pdf-searchable",
+   "path": "/guides/make-scanned-hindi-pdf-searchable",
+   "h1": "How to copy and search text in a scanned Hindi PDF",
+   "seo_title": "How to Copy Text from a Scanned Hindi PDF (Free OCR)",
+   "seo_description": "Turn a scanned Hindi, Marathi or other Indian-language PDF into text you can search and copy. Steps, tips for better results and how to edit it.",
+   "tools": [
+    "ocr-pdf",
+    "pdf-to-text",
+    "pdf-to-word",
+    "split-pdf"
+   ],
+   "body_markdown": "If you can't select any words in a PDF, it is probably a scan: each page is just a photo. OCR reads the letters in that photo and adds real text to the page.\n\n## Steps\n\n1. Open [OCR PDF](/pdf/ocr-pdf) and add the scanned file.\n2. Choose the language of the document, such as Hindi. Marathi, Bengali, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and Malayalam are on the list too.\n3. Leave \"also contains English\" on if the page has English words, dates or reference numbers.\n4. Download the new PDF. It looks the same, but now you can search it and copy from it.\n\nThe free limit is 30 pages per file. For a longer document, cut it into parts with [Split PDF](/pdf/split-pdf) first.\n\n## Get the text out\n\n- For plain text to quote or translate, use [PDF to text](/pdf/pdf-to-text) on the new PDF.\n- To edit the document, use [PDF to Word](/pdf/pdf-to-word). You will need to arrange the layout again.\n\n## How to get better results\n\n- **Scan at 300 dpi.** Small matras are easily lost at lower settings.\n- **Keep the page straight.** Even a slight tilt causes mistakes.\n- **Use the first copy you can find.** A photocopy of a photocopy is hard for anyone to read.\n- **Choose the right language.** Hindi and Marathi share a script, but the tool uses the language to decide between similar words.\n\n## What OCR can't do\n\nIt doesn't read handwriting reliably, and it can confuse similar letters and digits. Compare every name, date, amount and case number with the original before you use the text in an application or legal paper.\n\n## If you can select the text but it pastes as nonsense\n\nSome older Hindi documents use fonts that store letters under the wrong codes. They look fine on the page but turn into random letters when you copy them. Save the pages as pictures with [PDF to images](/pdf/pdf-to-images), turn them back into a PDF with [Images to PDF](/pdf/images-to-pdf), and run OCR on that copy.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "share-aadhaar-pan-safely",
+   "path": "/guides/share-aadhaar-pan-safely",
+   "h1": "How to hide Aadhaar, PAN and bank details before you share a PDF",
+   "seo_title": "How to Hide Aadhaar and PAN Numbers in a PDF Safely",
+   "seo_description": "Black out Aadhaar, PAN, phone and account numbers so that they can't be copied back. Why a drawn black box isn't enough, and how to check your file.",
+   "tools": [
+    "redact-pdf",
+    "protect-pdf",
+    "watermark-pdf",
+    "ocr-pdf"
+   ],
+   "body_markdown": "A rent agreement, bank statement or ID copy often shows more than the other person needs. Here is how to remove the extra details for good.\n\n## Why a black box isn't always enough\n\nIf you draw a black shape over a number in an ordinary editor, the number may still be in the file underneath. Anyone can select it, copy it and paste it somewhere else. Proper redaction deletes what is under the box.\n\n## Steps\n\n1. Keep your original PDF in a safe place. Redaction can't be undone.\n2. Open [Redact PDF](/pdf/redact-pdf) and add a copy.\n3. Tick **PAN, Aadhaar and card numbers** and, if needed, **Phone numbers** and **Email addresses**.\n4. Type any other words to hide, such as an account number or a house address. Separate them with commas.\n5. Drag boxes over photos, signatures and QR codes. An ID card's QR code can hold personal details too.\n6. Download the new file.\n\nIf the document is a scan, the search finds nothing because the page is a picture. Draw the boxes by hand, or run [OCR PDF](/pdf/ocr-pdf) first.\n\n## Check the result\n\n- Search the new PDF for the last four digits of the number you hid.\n- Try to select and copy the blacked-out area.\n- Read every page. Numbers printed in an unusual way may have been missed.\n\n## More ways to stay safe\n\n- **Share less.** Ask whether they need the whole document or just one page.\n- **Say what the copy is for.** Add a line such as \"Only for rent agreement, June 2027\" with [Add watermark to PDF](/pdf/watermark-pdf). It discourages misuse, though it can be removed.\n- **Lock the file.** Use [Protect PDF](/pdf/protect-pdf) and send the password separately.\n- **Use a masked Aadhaar.** UIDAI, which issues Aadhaar, offers a version that hides the first eight digits. Ask whether it will be accepted.\n\nIf a document is so sensitive that it shouldn't be uploaded to any website, redact it with software on your own computer instead.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "send-confidential-pdf-to-client",
+   "path": "/guides/send-confidential-pdf-to-client",
+   "h1": "How to prepare a confidential PDF before you send it to a client",
+   "seo_title": "How to Send a Confidential PDF: Watermark and Password",
+   "seo_description": "Add a watermark, page numbers and a password to a quotation or report in the right order, or do all three in one run with a free workflow.",
+   "tools": [
+    "watermark-pdf",
+    "page-numbers-pdf",
+    "protect-pdf",
+    "stamp-pdf"
+   ],
+   "body_markdown": "A quotation or report looks more professional, and travels more safely, with three small additions: a watermark, page numbers and a password. The order matters, because a locked PDF can't be edited.\n\n## Do it step by step\n\n1. **Watermark.** Open [Add watermark to PDF](/pdf/watermark-pdf) and type CONFIDENTIAL or the client's name. An opacity of 20 to 40% keeps the page readable.\n2. **Page numbers.** Open [Add page numbers to PDF](/pdf/page-numbers-pdf) and choose \"Page 1 of 10\". The client can then see that no page is missing. Switch on \"Don't number the first page\" if there is a cover.\n3. **Password.** Open [Protect PDF](/pdf/protect-pdf) last and choose a long password.\n\n## Do it in one run\n\nWith a free account you can use the ready-made [workflow](/workflows) called \"Send to a client\". It adds the watermark, numbers the pages and locks the file, and you download it once. You type the password at each run, because it is never saved.\n\n## Send it the right way\n\n- Send the file and its password by different routes: the PDF by email and the password by phone or message.\n- Don't use a password that is easy to guess, such as the client's company name with 123.\n- Put the date or version in the file name, such as quotation-v2.pdf, so nobody works from an old copy.\n\n## What this protects, and what it doesn't\n\nThe password stops people who don't have it from opening the file. It doesn't stop the client from printing or forwarding the document once it is open. A watermark shows where a copy came from, but someone with a PDF editor can remove it.\n\nFor information that would cause serious harm if it leaked, agree on a secure way to share files and, if needed, a written confidentiality agreement.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "make-upi-qr-code-for-shop",
+   "path": "/guides/make-upi-qr-code-for-shop",
+   "h1": "How to make a UPI QR code for your shop counter",
+   "seo_title": "How to Make a UPI QR Code for Your Shop (Free)",
+   "seo_description": "Create a printable UPI payment QR code with your UPI ID, test it safely and print it at the right size. Free, with no app and no sign-up needed.",
+   "tools": [
+    "qr-code-generator",
+    "barcode-generator"
+   ],
+   "body_markdown": "With a QR code on the counter, customers can pay by UPI without typing your UPI ID. You can make one yourself in a few minutes.\n\n## What you need\n\n- Your UPI ID, for example yourshop@bank. You will find it in the profile section of your UPI app.\n- The name that customers should see.\n- A printer, or a print shop that accepts SVG or PNG files.\n\n## Steps\n\n1. Open the [QR code generator](/codes/qr-code-generator) and choose **UPI payment**.\n2. Type the UPI ID and the payee name. Check every letter.\n3. Leave the amount empty if the customer should enter it. Fill it in only for a fixed price, such as an entry ticket.\n4. Choose high error correction if the code will stay on a counter, where it can get scratched or dirty.\n5. Download the SVG for a print shop, or the PNG for your own printer.\n\n## Test it before you print\n\nScan the code on your screen with a UPI app that belongs to someone else. Check the name it shows, pay ₹1 and make sure the money arrives in your account. Money sent to a wrong UPI ID is hard to get back, so don't skip this step.\n\n## Print it well\n\n- Use dark squares on a white background and leave a white border all around.\n- For a counter, make the code at least 3 to 4 cm wide. For a wall poster, make it larger: about one tenth of the distance people scan from.\n- Avoid shiny lamination under bright lights, because the reflection hides the code.\n- Print your shop name above the code so customers can compare it with the name in their app.\n\n## Stay safe\n\n- Look at the code every day. Fraudsters sometimes stick their own code over a shop's.\n- Check that the payment has arrived in your own app or bank message. Don't trust a screenshot.\n- You never need to scan a code or enter your UPI PIN to receive money.\n\nThis code belongs to you and doesn't expire, but it can't be edited. If your UPI ID changes, make and print a new one. For a sound box, business reports or higher limits, ask your bank or payment app about a merchant account.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "fix-invalid-json-errors",
+   "path": "/guides/fix-invalid-json-errors",
+   "h1": "How to fix invalid JSON: seven common errors",
+   "seo_title": "How to Fix Invalid JSON: 7 Common Errors with Examples",
+   "seo_description": "See why JSON fails to parse and how to fix it: trailing commas, single quotes, missing quotes, comments, bad escapes and more, with examples.",
+   "tools": [
+    "json-validator",
+    "json-formatter",
+    "json-escape",
+    "json-compare"
+   ],
+   "body_markdown": "JSON is strict. A mistake that JavaScript or Python would forgive can stop an app from starting. Paste your text into the [JSON validator](/json/json-validator) to get the line and column, then compare it with this list.\n\n## 1. A comma after the last item\n\n```\n{\"name\": \"Asha\", \"age\": 30,}\n```\n\nRemove the last comma: `{\"name\": \"Asha\", \"age\": 30}`\n\n## 2. Single quotes\n\n```\n{'name': 'Asha'}\n```\n\nJSON accepts only double quotes: `{\"name\": \"Asha\"}`. You often see this when a Python dictionary is printed. Use `json.dumps(data)` instead of `str(data)`.\n\n## 3. Keys without quotes\n\n```\n{name: \"Asha\"}\n```\n\nThis works in JavaScript but not in JSON. Write `{\"name\": \"Asha\"}`.\n\n## 4. Comments\n\n```\n{\"port\": 8080 // web server\n}\n```\n\nStandard JSON has no comments. Remove them, or use a format such as JSONC only where your program supports it.\n\n## 5. True, None and other words from Python\n\n```\n{\"active\": True, \"note\": None}\n```\n\nJSON uses lower case and null: `{\"active\": true, \"note\": null}`. Values such as NaN and undefined aren't allowed either.\n\n## 6. Quotes and backslashes inside text\n\n```\n{\"path\": \"C:\\new\\file\"}\n```\n\nA backslash starts a special code, so write it twice: `{\"path\": \"C:\\\\new\\\\file\"}`. This one is sneaky, because `\\n` and `\\f` are valid codes: the JSON loads, but the path is wrong. [JSON escape](/json/json-escape) does the work for you.\n\n## 7. It isn't JSON at all\n\nIf the error is at line 1, column 1 and the text starts with `<`, your program received an HTML page, often an error or login page. Check the address, the login and the status code of the request before you look at the JSON.\n\n## When the error seems to be in the wrong place\n\nThe validator reports where reading failed, which can be just after the real mistake. If the line looks fine, look at the end of the line above for a missing comma, quote or bracket.\n\n## Avoid the problem next time\n\n- Let a library write the JSON. Don't build it by joining pieces of text.\n- Check JSON files automatically before you publish them.\n- After a fix, use [JSON compare](/json/json-compare) to make sure that nothing else changed.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "convert-word-to-pdf-with-api",
+   "path": "/guides/convert-word-to-pdf-with-api",
+   "h1": "How to convert Word to PDF automatically with the KnowledgeCrate API",
+   "seo_title": "Convert Word to PDF with an API: Python and curl Guide",
+   "seo_description": "Convert DOCX files to PDF from your own code in three steps: start a job, check its state and download the PDF. With curl and Python examples.",
+   "tools": [
+    "word-to-pdf",
+    "merge-pdf",
+    "compress-pdf"
+   ],
+   "body_markdown": "If your program makes invoices or letters as Word files, it can turn them into PDFs without anyone opening a browser. This guide shows the whole process.\n\n## Get an API key\n\nCreate a free account, verify your email and make a key on your [account page](/account#api). The key is shown once. Keep it on your server in an environment variable, and never put it in a web page or public code.\n\n## The three steps\n\n1. Send the file and the tool name. You get a job with an id.\n2. Ask for the job until its state is COMPLETED or FAILED.\n3. Download the result.\n\n## With curl\n\n```\ncurl -s https://knowledgecrate.in/api/v1/jobs \\\n  -H \"Authorization: Bearer $KC_API_KEY\" \\\n  -F tool=word-to-pdf -F 'options={}' -F files=@invoice.docx\n\ncurl -s https://knowledgecrate.in/api/v1/jobs/JOB_ID \\\n  -H \"Authorization: Bearer $KC_API_KEY\"\n\ncurl -s -o invoice.pdf https://knowledgecrate.in/api/v1/jobs/JOB_ID/files/FILE_ID \\\n  -H \"Authorization: Bearer $KC_API_KEY\"\n```\n\n## With Python\n\n```\nimport os, time, requests\n\nAPI = \"https://knowledgecrate.in/api/v1\"\nHEADERS = {\"Authorization\": f\"Bearer {os.environ['KC_API_KEY']}\"}\n\ndef word_to_pdf(source, target, timeout=120):\n    with open(source, \"rb\") as f:\n        r = requests.post(f\"{API}/jobs\", headers=HEADERS,\n                          data={\"tool\": \"word-to-pdf\", \"options\": \"{}\"},\n                          files=[(\"files\", (os.path.basename(source), f))])\n    r.raise_for_status()\n    job = r.json()[\"job\"]\n    deadline = time.time() + timeout\n    while job[\"state\"] not in (\"COMPLETED\", \"FAILED\", \"CANCELLED\", \"EXPIRED\"):\n        if time.time() > deadline:\n            raise TimeoutError(\"The conversion took too long\")\n        time.sleep(2)\n        r = requests.get(f\"{API}/jobs/{job['id']}\", headers=HEADERS)\n        r.raise_for_status()\n        job = r.json()\n    if job[\"state\"] != \"COMPLETED\":\n        raise RuntimeError(job[\"error\"])\n    file_id = job[\"outputs\"][0][\"id\"]\n    r = requests.get(f\"{API}/jobs/{job['id']}/files/{file_id}\", headers=HEADERS)\n    r.raise_for_status()\n    with open(target, \"wb\") as out:\n        out.write(r.content)\n\nword_to_pdf(\"invoice.docx\", \"invoice.pdf\")\n```\n\n## Things to plan for\n\n- **Daily limit.** Each account has a number of API jobs per day. `GET /api/v1/quota` shows what is left.\n- **Error 429.** You reached a limit. If the response has a `Retry-After` header, wait that long. The daily limit resets at midnight IST.\n- **Download soon.** Results are deleted automatically, so save the PDF as soon as the job is done.\n- **Fonts.** Use common fonts in your template so that lines break where you expect.\n\n## Go further\n\nTo merge or compress the PDF afterwards, build a [workflow](/workflows) and run it as one job. On paid plans, a webhook can tell your program when a job is finished, so it doesn't have to keep asking. The [API page](/developers) lists every tool and option.",
+   "published": "2026-12-25",
+   "updated": null
+  },
+  {
+   "slug": "open-iphone-heic-photos-on-windows",
+   "path": "/guides/open-iphone-heic-photos-on-windows",
+   "h1": "How to open and convert iPhone HEIC photos",
+   "seo_title": "How to Open iPhone HEIC Photos on Windows and Android",
+   "seo_description": "Can't open a .heic photo? Convert it to JPG for free, turn several into one PDF, or set your iPhone to save new photos as JPG. Simple steps.",
+   "tools": [
+    "convert-image",
+    "images-to-pdf",
+    "compress-image"
+   ],
+   "body_markdown": "iPhones save photos in a format called HEIC. It keeps good quality in a small file, but some computers, websites and forms can't open it.\n\n## Convert HEIC to JPG\n\n1. Copy the photos to your computer, or stay on your phone.\n2. Open [Convert image](/image/convert-image) and add up to 20 photos.\n3. Choose **JPG** and start.\n4. Download the result. Several photos come together in one ZIP file.\n\nJPG opens almost everywhere. Choose PNG only if a website asks for it, because photos saved as PNG are much larger.\n\n## Put several photos into one PDF\n\nIf you photographed a document, you don't need to convert it first. Open [Images to PDF](/pdf/images-to-pdf), add the HEIC photos, put them in order and choose A4.\n\n## Make your iPhone save JPG from now on\n\nOn the iPhone, open **Settings**, then **Camera**, then **Formats**, and choose **Most Compatible**. New photos will be saved as JPG. They take up more space, and photos you already have don't change.\n\n## Common questions\n\n**Do I lose quality?** A little, but you will rarely see it at normal size. Keep the HEIC originals if the photos matter to you.\n\n**Why is the JPG larger than the HEIC file?** HEIC stores pictures more efficiently. If the JPG is too big for a form, reduce it with [Compress image](/image/compress-image).\n\n**What happens to a Live Photo?** You get the still picture. The short video part isn't included.\n\n**Does the new file keep the place where the photo was taken?** No. The converted copy is saved without the camera's extra data, such as GPS position. That is good for privacy, but keep the original if you sort photos by date or place.",
+   "published": "2026-12-25",
+   "updated": null
+  }
+ ]
+}

@@ -10,7 +10,7 @@ import { page, type Page } from "@/lib/page";
 
 // Each page is its own download; scripts/prerender.mjs preloads the one a page needs.
 const def = <M extends { default: ComponentType }>(m: M) => m.default;
-const auth = () => import("@/pages/Auth"), legal = () => import("@/pages/Legal");
+const auth = () => import("@/pages/Auth"), legal = () => import("@/pages/Legal"), guides = () => import("@/pages/Guides");
 export const ROUTES: { path: string; page: Page }[] = [
   { path: "/", page: page(() => import("@/pages/Home"), def) },
   { path: "/tools", page: page(() => import("@/pages/AllTools"), def) },
@@ -31,6 +31,10 @@ export const ROUTES: { path: string; page: Page }[] = [
   { path: "/q", page: page(() => import("@/pages/SecureQrOpen"), def) },
   { path: "/developers", page: page(() => import("@/pages/Developers"), def) },
   { path: "/workflows", page: page(() => import("@/pages/Workflows"), def) },
+  { path: "/guides", page: page(guides, (m) => m.GuidesIndex) }, // before /:category, which would take it
+  { path: "/guides/:slug", page: page(guides, (m) => m.GuidePage) },
+  { path: "/hi", page: page(() => import("@/pages/Hindi"), (m) => m.HindiIndex) },
+  { path: "/hi/:category/:slug", page: page(() => import("@/pages/ToolPage"), (m) => m.HindiToolPage) },
   { path: "/:category", page: page(() => import("@/pages/Category"), def) },
   { path: "/:category/:slug", page: page(() => import("@/pages/ToolPage"), def) },
 ];

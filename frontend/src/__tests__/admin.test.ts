@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import appSource from "../App.tsx?raw";
 import pages from "../seo-pages.json";
+import hindi from "../content/hindi.json";
 import { setPageSeo, setSeo, setSeoOverrides } from "@/lib/seo";
 import { api, ApiError } from "@/lib/api";
 
@@ -22,7 +23,22 @@ describe("page titles", () => {
   it("knows every route of the app (nginx answers 404 for a route without an entry)", () => {
     const routes = [...appSource.matchAll(/\{ path: "(\/[^":]*)"/g)].map((m) => m[1]);
     expect(routes.length).toBeGreaterThan(15);
-    for (const r of routes) expect(Object.keys(pages), r).toContain(r);
+    for (const r of routes) if (r !== "/hi" || hindi.index) expect(Object.keys(pages), r).toContain(r); // /hi waits for the Hindi review
+  });
+  it("names the Hindi version of a tool page and switches the page language", () => {
+    const pairs = Object.entries(pages as Record<string, { english?: string }>).filter(([, m]) => m.english);
+    expect(pairs.length).toBe(Object.keys(hindi.pages).length);
+    for (const [hiPath, m] of pairs) {
+      setSeo("x", "y", hiPath, false, hiPath, true);
+      expect(document.documentElement.lang).toBe("hi");
+      expect([...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"]')].map((l) => `${l.hreflang} ${l.href}`))
+        .toEqual([`en https://knowledgecrate.in${m.english}`, `hi https://knowledgecrate.in${hiPath}`, `x-default https://knowledgecrate.in${m.english}`]);
+      setSeo("x", "y", m.english!, false, m.english!, true);
+      expect(document.documentElement.lang).toBe("en");
+    }
+    setPageSeo("/terms");
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.querySelectorAll('link[rel="alternate"]').length).toBe(0);
   });
   it("sets a page's own canonical link, or the main address of a duplicate", () => {
     const canonical = () => document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;

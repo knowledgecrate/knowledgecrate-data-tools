@@ -1,6 +1,12 @@
 import pages from "../seo-pages.json";
 
 const ORIGIN = "https://knowledgecrate.in";
+// hreflang: an English tool page and its Hindi version (pages marked "english" in seo-pages.json) name each other
+const ALT: Record<string, [string, string]> = {};
+for (const [p, m] of Object.entries(pages as Record<string, { english?: string }>))
+  if (m.english) ALT[m.english] = ALT[p] = [m.english, p];
+export const hindiOf = (path: string) => (ALT[path]?.[0] === path ? ALT[path][1] : undefined);
+export const isHindi = (path: string) => path === "/hi" || path.startsWith("/hi/");
 function meta(name: string, content: string, attr = "name") {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`);
   if (!el) {
@@ -14,29 +20,30 @@ function meta(name: string, content: string, attr = "name") {
 // crawlers read gets the same text on the server (backend/app/services/seo.py through nginx).
 type Override = { title: string; description: string; noindex: boolean };
 let overrides: Record<string, Override> = {};
-let last: [string, string, string, boolean, string] | null = null;
+let last: [string, string, string, boolean, string, boolean] | null = null;
 
 export function setSeoOverrides(o: Record<string, Override> | undefined) {
   overrides = o ?? {};
   if (last) apply(...last);
 }
 
-/** canonical: the main address when the same page exists at two addresses. */
-export function setSeo(title: string, description: string, path: string, noindex = false, canonical = path) {
-  last = [title, description, path, noindex, canonical];
+/** canonical: the main address when the same page exists at two addresses.
+ *  exact: the title is final (written search titles); otherwise " | KnowledgeCrate" is added. */
+export function setSeo(title: string, description: string, path: string, noindex = false, canonical = path, exact = false) {
+  last = [title, description, path, noindex, canonical, exact];
   apply(...last);
 }
 
 /** Title and description of one of the site's own pages (backend/app/tools/pages.py). */
 export function setPageSeo(path: keyof typeof pages) {
-  const p = pages[path];
-  setSeo(p.title, p.description, path, p.noindex);
+  const p: { title: string; description: string; noindex: boolean; exact?: boolean } = pages[path];
+  setSeo(p.title, p.description, path, p.noindex, path, !!p.exact);
 }
 
-function apply(title: string, description: string, path: string, noindex: boolean, canonical: string) {
+function apply(title: string, description: string, path: string, noindex: boolean, canonical: string, exact: boolean) {
   const o = overrides[path.replace(/\/$/, "") || "/"];
-  if (o) { title = o.title; description = o.description; noindex = noindex || o.noindex; }
-  document.title = title.includes("KnowledgeCrate") ? title : `${title} | KnowledgeCrate`;
+  if (o) { title = o.title; description = o.description; noindex = noindex || o.noindex; exact = false; }
+  document.title = exact || title.includes("KnowledgeCrate") ? title : `${title} | KnowledgeCrate`;
   meta("description", description);
   meta("og:title", document.title, "property");
   meta("og:description", description, "property");
@@ -49,4 +56,12 @@ function apply(title: string, description: string, path: string, noindex: boolea
   }
   link.href = ORIGIN + canonical;
   meta("og:url", link.href, "property");
+  document.documentElement.lang = isHindi(path) ? "hi" : "en";
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((e) => e.remove());
+  const a = noindex ? undefined : ALT[path];
+  if (a) for (const [lang, p] of [["en", a[0]], ["hi", a[1]], ["x-default", a[0]]]) {
+    const l = document.createElement("link");
+    l.rel = "alternate"; l.hreflang = lang; l.href = ORIGIN + p;
+    document.head.appendChild(l);
+  }
 }

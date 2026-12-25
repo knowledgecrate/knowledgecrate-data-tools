@@ -21,4 +21,5 @@ docker run --rm --network knowledgecrate_processing \
   -e KC_TRUSTED_PROXIES="" -e PYTHONDONTWRITEBYTECODE=1 \
   -v "$SRC/frontend/src/catalogue.json:/frontend/src/catalogue.json:ro" \
   -v "$SRC/frontend/src/seo-pages.json:/frontend/src/seo-pages.json:ro" \
+  -v "$SRC/frontend/src/content:/frontend/src/content:ro" \
   knowledgecrate/test:local pytest -q -p no:cacheprovider "$@"

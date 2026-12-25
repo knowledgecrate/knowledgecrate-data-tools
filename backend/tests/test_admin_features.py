@@ -436,8 +436,14 @@ def test_sitemap_lists_only_indexable_pages(client, db):
     xml = client.get("/api/v1/seo/sitemap.xml").text
     assert "<loc>https://knowledgecrate.in/</loc>" in xml and "/pdf/images-to-pdf<" in xml and "/terms<" in xml
     assert "/image/ssc-signature-resize<" in xml and "/pdf/compress-pdf-to-200kb<" in xml  # pages for specific needs
-    for gone in ("/pdf/unlock-pdf<", "/image/image-to-pdf<", "/pricing<", "/login<", "/admin<", "/404<", "lastmod"):
+    for gone in ("/pdf/unlock-pdf<", "/image/image-to-pdf<", "/pricing<", "/login<", "/admin<", "/404<"):
         assert gone not in xml, gone
+    # <lastmod> only for pages whose text records when it changed (app/content), never a build date
+    from app.content import CONTENT_UPDATED
+    assert f"<loc>https://knowledgecrate.in/pdf/merge-pdf</loc><lastmod>{CONTENT_UPDATED}</lastmod>" in xml
+    assert f"/guides/compress-pdf-to-200kb</loc><lastmod>{CONTENT_UPDATED}</lastmod>" in xml
+    assert "<loc>https://knowledgecrate.in/terms</loc></url>" in xml and "<loc>https://knowledgecrate.in/</loc></url>" in xml
+    assert "/pdf/compress-pdf-to-200kb</loc></url>" in xml  # preset pages: their text isn't from the pack
     db.get(Tool, "ocr-pdf").visible = False  # its preset page goes with it
     db.commit()
     assert "/pdf/hindi-ocr-pdf<" not in client.get("/api/v1/seo/sitemap.xml").text

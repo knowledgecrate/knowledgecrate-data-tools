@@ -23,7 +23,7 @@ class Preset:
     slug: str
     tool: str  # parent tool slug: its processor, options and limits
     name: str  # page heading
-    title: str  # <title> without the site name
+    title: str  # search title, used exactly as written (no site name added), at most 60 characters
     description: str  # meta description
     intro: str
     defaults: dict

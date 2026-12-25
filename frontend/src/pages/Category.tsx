@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { useApp } from "@/lib/app-context";
 import { ToolCard } from "@/components/ToolCard";
 import { setSeo } from "@/lib/seo";
+import { Faq } from "@/components/Faq";
 import type { ToolInfo } from "@/lib/types";
 import NotFound from "./NotFound";
 
@@ -15,7 +16,7 @@ export default function Category() {
   const { catalogue } = useApp();
   const cat = catalogue.categories.find((c) => c.slug === category);
   useEffect(() => {
-    if (cat) setSeo(cat.title ?? `${cat.name} – Free Online Tools, No Sign-up`, cat.seo_description ?? cat.description, `/${cat.slug}`);
+    if (cat) setSeo(cat.title ?? `${cat.name} – Free Online Tools, No Sign-up | KnowledgeCrate`, cat.seo_description ?? cat.description, `/${cat.slug}`, false, `/${cat.slug}`, true);
   }, [cat]);
   if (!cat) return <NotFound />;
   const tools = catalogue.tools.filter((t) => t.category === cat.slug);
@@ -39,11 +40,21 @@ export default function Category() {
       ) : (
         <div className="mt-10"><Grid tools={tools} heading="h2" /></div>
       )}
-      {(cat.intro ?? []).length > 0 && (
-        <section aria-labelledby="choosing" className="mt-14 max-w-3xl">
-          <h2 id="choosing" className="font-display text-2xl font-bold">Choosing the right tool</h2>
-          {cat.intro!.map((p) => <p key={p} className="mt-3 leading-relaxed text-zinc-400">{p}</p>)}
-        </section>
+      {((cat.about ?? []).length > 0 || (cat.faqs ?? []).length > 0) && (
+        <div className="mt-16 grid gap-10 lg:grid-cols-2">
+          {(cat.about ?? []).length > 0 && (
+            <section aria-labelledby="about">
+              <h2 id="about" className="font-display text-2xl font-bold">About {cat.name}</h2>
+              {cat.about!.map((p) => <p key={p} className="mt-3 leading-relaxed text-zinc-300">{p}</p>)}
+            </section>
+          )}
+          {(cat.faqs ?? []).length > 0 && (
+            <section aria-labelledby="cfaq">
+              <h2 id="cfaq" className="mb-4 font-display text-2xl font-bold">Questions</h2>
+              <Faq items={cat.faqs!} />
+            </section>
+          )}
+        </div>
       )}
     </div>
   );

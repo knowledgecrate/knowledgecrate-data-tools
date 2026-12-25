@@ -1,0 +1,2350 @@
+{
+ "version": "2026-12-25",
+ "site_pages": {
+  "/tools": {
+   "about": [],
+   "faqs": [],
+   "steps": [],
+   "seo_title": "All 85 Free Online Tools – PDF, Image, JSON, QR and More",
+   "seo_description": "See every KnowledgeCrate tool on one page: PDF, image, JSON, XML, converters, developer tools, archives, QR codes and calculators. Search and start."
+  },
+  "/workflows": {
+   "about": [],
+   "faqs": [],
+   "steps": [],
+   "seo_title": "PDF and Image Workflows – Chain Tools in One Run",
+   "seo_description": "Run several file tools in one go: add a watermark, number the pages and lock the PDF, or resize and convert a batch of photos. Free account needed."
+  },
+  "/developers": {
+   "about": [],
+   "faqs": [],
+   "steps": [],
+   "seo_title": "File Conversion API – PDF, OCR, Word to PDF | KnowledgeCrate",
+   "seo_description": "Convert, merge, compress and run OCR on files from your own code with a simple REST API. Includes curl and Python examples, webhooks and an API key."
+  }
+ },
+ "categories": {
+  "pdf": {
+   "about": [
+    "Most PDF jobs are small but urgent: a form wants one file under 200 KB, a page is upside down, or a scan has to be searchable. Choose the tool for the job, add your file and download the result. You don't need an account for the single tools, though a daily limit applies to file jobs.",
+    "Not sure where to start? To make a file smaller, use Compress PDF. To put files together, use Merge PDF. To change the wording, use PDF to Word. If you can't select the text in your PDF, it is a scan, so begin with OCR PDF."
+   ],
+   "faqs": [
+    {
+     "q": "Which PDF tools work without uploading my file?",
+     "a": "Sign PDF works entirely in your browser. The others send the file to our own server, where it is processed and then deleted automatically."
+    },
+    {
+     "q": "Why does a tool say my PDF is password-protected?",
+     "a": "Locked files can't be changed. Remove the password with Unlock PDF first, using the password you know."
+    },
+    {
+     "q": "Can I run several PDF tools in one go?",
+     "a": "Yes. A workflow can add a watermark, page numbers and a password in a single run. It needs a free account."
+    }
+   ],
+   "steps": [],
+   "seo_title": "Free PDF Tools Online – Merge, Compress, Convert, Sign",
+   "seo_description": "25 free PDF tools in one place: merge, split, compress to a set size, sign, redact, lock, run OCR in Indian languages and convert to Word or Excel.",
+   "short": "Merge, split, compress, sign, protect and convert PDFs. Pick a tool to start."
+  },
+  "image": {
+   "about": [
+    "Get a photo ready for a form, a shop listing or a website. Many tools take up to 20 pictures at once, so you can treat a whole batch the same way.",
+    "If a form gives you a size in pixels, start with Crop image and Resize image, then use Compress image to bring down the KB. If a photo won't open at all, Convert image can turn HEIC, AVIF and TIFF into JPG."
+   ],
+   "faqs": [
+    {
+     "q": "In which order should I crop, resize and compress?",
+     "a": "Crop first, resize second and compress last. That way you don't lose quality on parts you were going to remove."
+    },
+    {
+     "q": "Which format should I choose?",
+     "a": "JPG for photos, PNG for logos and transparent pictures, and WebP for your own website."
+    },
+    {
+     "q": "Are my original photos changed?",
+     "a": "No. You always download a new file, and the one on your device stays as it was."
+    }
+   ],
+   "steps": [],
+   "seo_title": "Free Image Tools – Compress, Resize, Convert, Crop",
+   "seo_description": "Compress, resize, crop, rotate and convert photos, remove a background, or make a favicon. Works with JPG, PNG, WebP and iPhone HEIC. Free online.",
+   "short": "Compress, resize, crop and convert pictures, or remove the background."
+  },
+  "json": {
+   "about": [
+    "These tools help with everyday work on APIs, settings files and data exports. Paste your JSON and see the result at once, with no upload and no daily limit.",
+    "Start with JSON validator if something is broken, JSON formatter if it is hard to read, and JSON compare if it used to work and you want to know what changed."
+   ],
+   "faqs": [
+    {
+     "q": "Is it safe to paste company data?",
+     "a": "The text is processed in your browser and isn't sent to us. Follow your company's own rules, and leave out live passwords and keys."
+    },
+    {
+     "q": "Can I open a large JSON file?",
+     "a": "Yes, within what your browser and device can handle. Very large files may be slow, and a desktop editor suits them better."
+    }
+   ],
+   "steps": [],
+   "seo_title": "Free JSON Tools – Format, Validate, Compare, Convert",
+   "seo_description": "Format, check, compare and minify JSON, or convert it to CSV and XML. All JSON tools run in your browser, so the data you paste is never uploaded.",
+   "short": "Format, check, compare and convert JSON. Everything runs in your browser."
+  },
+  "xml": {
+   "about": [
+    "XML is still behind sitemaps, e-invoices, bank files and many older systems. Use these tools to read it, find what is broken and convert it for newer code.",
+    "All of them run in your browser, except XSD validator. That one checks your XML in memory on our server and doesn't store it."
+   ],
+   "faqs": [
+    {
+     "q": "What is the difference between the XML validator and the XSD validator?",
+     "a": "The XML validator checks that the tags are written correctly. The XSD validator also checks that the document follows the rules in a schema."
+    },
+    {
+     "q": "Why is my sitemap or feed refused?",
+     "a": "Check it with XML validator first. An unescaped & in a web address is a very common cause."
+    }
+   ],
+   "steps": [],
+   "seo_title": "Free XML Tools – Format, Validate, XPath, XSD, Convert",
+   "seo_description": "Format, check and compare XML, test XPath, validate against an XSD schema or convert XML to JSON. Free online tools for feeds, invoices and settings.",
+   "short": "Format, check, search and convert XML."
+  },
+  "convert": {
+   "about": [
+    "A PDF looks the same on every device and can't be changed by accident, which is why offices, schools and customers ask for it. Pick the type of file you have and convert it here.",
+    "Need to go the other way? PDF to Word, PDF to Excel and PDF to PowerPoint are with the PDF tools."
+   ],
+   "faqs": [
+    {
+     "q": "Will the PDF look exactly like my document?",
+     "a": "Usually very close. The main difference comes from fonts: if yours isn't on our server, a similar one is used. Common fonts give the best match."
+    },
+    {
+     "q": "Can I convert several files into one PDF?",
+     "a": "Convert each file and join them with Merge PDF, or use the ready-made workflow for Word files with a free account."
+    }
+   ],
+   "steps": [],
+   "seo_title": "File Converters – Word, Excel, PowerPoint, HTML to PDF",
+   "seo_description": "Convert Word, Excel, PowerPoint, HTML and text files to PDF, or save a web page as a PDF. Free online, with no Office software needed on your device.",
+   "short": "Turn Word, Excel, PowerPoint, HTML and text files into PDF."
+  },
+  "developer": {
+   "about": [
+    "Small jobs that come up all day while you build or fix software. Every tool here works in your browser, so what you paste isn't sent to a server, and there is no daily limit.",
+    "Working with data? See the JSON tools and XML tools. To convert files from your own programs, use the KnowledgeCrate API."
+   ],
+   "faqs": [
+    {
+     "q": "Do I need an account?",
+     "a": "No, not for these tools. You need a free account with a verified email only for an API key."
+    },
+    {
+     "q": "Is Base64 or hashing a kind of encryption?",
+     "a": "No. Base64 can be decoded by anyone, and a hash is a one-way fingerprint. Neither hides information the way encryption does."
+    }
+   ],
+   "steps": [],
+   "seo_title": "Free Developer Tools – Base64, UUID, Hash, Timestamp",
+   "seo_description": "Encode Base64 and URLs, escape HTML, make UUIDs, create SHA hashes and convert Unix timestamps to IST. Free, private and running in your browser.",
+   "short": "Encode, decode, hash and convert, right in your browser."
+  },
+  "archive": {
+   "about": [
+    "Open an archive that your phone or computer can't, or pack several files into one ZIP before you send them.",
+    "The text tools count words, compare two versions, sort lists, remove repeated lines and change capital letters. They run in your browser with no upload."
+   ],
+   "faqs": [
+    {
+     "q": "How do I open a RAR file without WinRAR?",
+     "a": "Use Extract RAR. Add the file and download what you need. Password-protected and multi-part archives aren't supported."
+    },
+    {
+     "q": "Can I create a ZIP with a password?",
+     "a": "Not at the moment. If the contents are private PDFs, lock each one with Protect PDF before you zip them."
+    }
+   ],
+   "steps": [],
+   "seo_title": "ZIP, RAR, 7z and Text Tools – Free Online",
+   "seo_description": "Create ZIP files, open ZIP, RAR and 7z archives without extra software, count words, compare texts, sort lists and remove duplicates. Free online.",
+   "short": "Open and create archives, and tidy up text and lists."
+  },
+  "codes": {
+   "about": [
+    "Create codes for a shop counter, menu, visiting card, stock label or carton. They are made in your browser, and the QR codes made with the standard generator don't expire.",
+    "Always test a code on real paper with more than one phone or scanner before you print many copies."
+   ],
+   "faqs": [
+    {
+     "q": "What is the difference between a QR code and a barcode?",
+     "a": "A barcode holds a short number or text, mostly for tills and stock. A QR code holds much more, such as a link or contact card, and any phone camera can read it."
+    },
+    {
+     "q": "PNG or SVG?",
+     "a": "SVG for printing, because it stays sharp at any size. PNG for websites, documents and chat."
+    }
+   ],
+   "steps": [],
+   "seo_title": "Free QR Code and Barcode Generator – PNG and SVG",
+   "seo_description": "Make QR codes for links, Wi-Fi, contacts and UPI, protect one with a password, or create EAN, UPC and Code 128 barcodes. Free PNG and SVG downloads.",
+   "short": "Make QR codes and barcodes, and save them as PNG or SVG."
+  },
+  "calculators": {
+   "about": [
+    "Quick answers for measurements, shipping and money. The unit converter includes units used in India for land, grain and gold.",
+    "The CBM calculator gives volume, CFT and chargeable weight for cartons. The currency converter uses the European Central Bank's daily rates and shows their date."
+   ],
+   "faqs": [
+    {
+     "q": "Are the currency rates live?",
+     "a": "No. They are published once each working day and are for information. Your bank or card will use its own rate."
+    },
+    {
+     "q": "Which divisor should I use for volumetric weight?",
+     "a": "Many couriers use 5000 and air freight often uses 6000. Your carrier's price list has the right number."
+    }
+   ],
+   "steps": [],
+   "seo_title": "Unit, CBM and Currency Calculators – Free Online",
+   "seo_description": "Convert units including gaj, guntha and tola, work out CBM, CFT and volumetric weight, or check currency rates for INR and more. Free online.",
+   "short": "Convert units and currencies, and work out shipping volume and area."
+  }
+ },
+ "tools": {
+  "merge-pdf": {
+   "path": "/pdf/merge-pdf",
+   "about": [
+    "Use Merge PDF when a form, office or teacher wants one file and you have several: marksheets and certificates for an application, monthly bills for a claim, or chapters of a report. Add the files, drag them into order and download one PDF called merged.pdf.",
+    "Pages are copied as they are. The tool doesn't shrink pictures or change page sizes, so an A4 letter and a landscape chart can sit in the same document."
+   ],
+   "faqs": [
+    {
+     "q": "Will merging reduce the quality?",
+     "a": "No. Pages are copied across without being compressed again. If the merged file is too big to upload, run it through Compress PDF afterwards."
+    },
+    {
+     "q": "Why was one of my PDFs refused?",
+     "a": "It is probably locked with a password. Use Unlock PDF with the password you know, then merge the unlocked copy."
+    },
+    {
+     "q": "Can I merge photos and PDFs together?",
+     "a": "Not in one step. Turn the photos into a PDF with Images to PDF first, then merge that PDF with the others."
+    },
+    {
+     "q": "Are bookmarks kept?",
+     "a": "No. The pages are kept, but the clickable outline that some PDFs show at the side is not carried into the merged file."
+    }
+   ],
+   "seo_title": "Merge PDF Files Online – Free, No Sign-up Needed",
+   "seo_description": "Combine up to 20 PDFs into one file in the order you want. Drag to reorder, then download a single PDF. Files are deleted automatically after processing.",
+   "short": "Combine up to 20 PDFs into one file, in the order you choose.",
+   "example": "Add marksheet-10.pdf, marksheet-12.pdf and degree.pdf in that order, and merged.pdf shows Class 10 first, then Class 12, then the degree."
+  },
+  "split-pdf": {
+   "path": "/pdf/split-pdf",
+   "about": [
+    "Split PDF breaks a long document into smaller files. Choose \"Every page\" to get one PDF per page, or \"Custom ranges\" to decide where each part starts and ends.",
+    "It is handy for sending one chapter of a book, separating a batch of scanned bills, or giving each person only their own page of a combined report."
+   ],
+   "faqs": [
+    {
+     "q": "What is the difference between Split PDF and Extract pages?",
+     "a": "Split PDF makes several files from one document. Extract pages makes one new PDF that holds only the pages you pick."
+    },
+    {
+     "q": "What do the comma and the semicolon mean?",
+     "a": "A semicolon starts a new file. A comma or a dash keeps pages in the same file, so 1-2,5;3-4 gives one PDF with pages 1, 2 and 5 and another with pages 3 and 4."
+    },
+    {
+     "q": "Why do I get a ZIP?",
+     "a": "Several files are easier to download as one ZIP. Phones and computers can open it without extra software in most cases, or you can use Extract ZIP."
+    }
+   ],
+   "seo_title": "Split PDF Online – Separate Pages or Page Ranges Free",
+   "seo_description": "Split one PDF into single pages or your own page ranges, such as 1-3 and 4-6. Get every part in one ZIP. Free, with no software to install.",
+   "short": "Split a PDF into single pages or your own page ranges, delivered as one ZIP.",
+   "example": "For a 7-page PDF, the range 1-3;4-6;7 gives three files: pages 1 to 3, pages 4 to 6, and page 7 alone."
+  },
+  "compress-pdf": {
+   "path": "/pdf/compress-pdf",
+   "about": [
+    "Online forms often refuse a PDF that is over their size limit. Choose \"Target file size\", type the limit in KB, and the tool lowers picture resolution and quality step by step, keeping the best-looking result that fits.",
+    "If there is no fixed limit, start with \"Recommended (150 dpi)\". It suits reading on a screen and everyday printing. \"Strong (72 dpi)\" gives smaller files with softer pictures, and \"Light (300 dpi)\" keeps more detail for printing."
+   ],
+   "faqs": [
+    {
+     "q": "Why did my PDF hardly get smaller?",
+     "a": "Most of the saving comes from pictures. A PDF that is mainly text is already small, and one that was compressed before has little left to give. If compression doesn't help, the tool keeps your pages as they were."
+    },
+    {
+     "q": "Will the text become blurry?",
+     "a": "Real text stays sharp at every level. In a scan the whole page is a picture, so strong compression softens the words too. Open the result and check small print, stamps and signatures."
+    },
+    {
+     "q": "How many KB are in 1 MB?",
+     "a": "This tool counts 1 MB as 1024 KB, so for a 2 MB limit type 2048, or 2000 to stay safely below it."
+    },
+    {
+     "q": "What else can I do if it still doesn't fit?",
+     "a": "Remove pages you don't need with Delete pages, or scan again in black and white or at a lower resolution, then compress the new file."
+    }
+   ],
+   "seo_title": "Compress PDF to 100 KB, 200 KB or Any Size – Free",
+   "seo_description": "Make a PDF smaller for email or an online form. Pick a compression level, or type a target size in KB such as 200. Compare old and new size before you download.",
+   "short": "Make a PDF smaller for email or upload forms. Pick a level, or type the size you need in KB.",
+   "example": "A form accepts up to 200 KB. Choose \"Target file size\", type 200, and check the size shown under the result before you upload it."
+  },
+  "extract-pages": {
+   "path": "/pdf/extract-pages",
+   "about": [
+    "Send only the pages that matter: the signature page of an agreement, one month of a statement, or the question paper without the answers. Click the thumbnails or type page numbers."
+   ],
+   "faqs": [
+    {
+     "q": "Do the pages stay in their original order?",
+     "a": "Yes. To change the order as well, use Rearrange pages."
+    },
+    {
+     "q": "Should I type the printed page number?",
+     "a": "Use the position in the file, not the number printed on the page. If a report has a cover and a contents page, its printed page 1 may be page 3 of the PDF."
+    }
+   ],
+   "seo_title": "Extract Pages from PDF Online – Save Only What You Need",
+   "seo_description": "Pick the pages you want from a PDF and save them as a new file. Click thumbnails or type numbers such as 1-3,5. Your original file stays unchanged.",
+   "short": "Pick the pages you want and save them as one new PDF."
+  },
+  "delete-pages": {
+   "path": "/pdf/delete-pages",
+   "about": [
+    "Scanners add blank pages, and downloaded documents often carry pages nobody needs. Open the PDF, click the bin on each page you want gone and download a cleaner copy."
+   ],
+   "faqs": [
+    {
+     "q": "Can I get a deleted page back?",
+     "a": "Yes, from your own original. The tool makes a new file and doesn't touch the one on your device."
+    },
+    {
+     "q": "Can I delete every page?",
+     "a": "No. At least one page has to stay in the document."
+    }
+   ],
+   "seo_title": "Delete Pages from PDF Online – Free and Easy",
+   "seo_description": "Remove blank, wrong or private pages from a PDF. Click the bin on a page or type the page numbers, then download the shorter file. No software needed.",
+   "short": "Remove blank, wrong or unwanted pages from a PDF."
+  },
+  "rearrange-pages": {
+   "path": "/pdf/rearrange-pages",
+   "about": [
+    "Fix a scan that was fed in the wrong order, move an annexure to the end or bring a summary to the front. You see each page as a thumbnail, so you can check the order before you save."
+   ],
+   "faqs": [
+    {
+     "q": "Can I type the order instead of dragging?",
+     "a": "Yes. Type the pages in the order you want, such as 3,1,2,4-10. Any page you leave out is removed."
+    },
+    {
+     "q": "Can I use the same page twice?",
+     "a": "No. Each page can appear once. To repeat a page, extract it first and add it back with Insert pages."
+    }
+   ],
+   "seo_title": "Rearrange PDF Pages Online – Drag, Drop and Reorder",
+   "seo_description": "Put PDF pages in the right order by dragging thumbnails. Bin the pages you don't want, restore them if you change your mind, and download the new PDF.",
+   "short": "Drag PDF pages into a new order and drop the ones you don't need."
+  },
+  "insert-pages": {
+   "path": "/pdf/insert-pages",
+   "about": [
+    "Merge PDF joins files end to end. Insert pages puts one document inside another: a signed page into an agreement, or a missing sheet into a scan."
+   ],
+   "faqs": [
+    {
+     "q": "How do I put the new pages at the very beginning?",
+     "a": "Type 0 as the page number. To put them at the end, type the number of the last page of the main PDF."
+    },
+    {
+     "q": "Which file goes first?",
+     "a": "Add the main document first and the PDF you want to insert second."
+    }
+   ],
+   "seo_title": "Insert Pages into a PDF Online – Free Tool",
+   "seo_description": "Add the pages of one PDF into another at the exact place you choose, such as after page 4 or at the start. Free, online and nothing to install.",
+   "short": "Add the pages of one PDF into another, exactly where you want them."
+  },
+  "rotate-pdf": {
+   "path": "/pdf/rotate-pdf",
+   "about": [
+    "Turning a page in a PDF reader usually changes only your view. This tool saves the rotation in the file, so it opens correctly for everyone you send it to."
+   ],
+   "faqs": [
+    {
+     "q": "Can I rotate only some pages?",
+     "a": "Yes. Use the arrow on a page's thumbnail, or type a page list such as 2,5-7. A blank list turns every page."
+    },
+    {
+     "q": "Does rotating lower the quality?",
+     "a": "No. Only the direction of the page changes; text and pictures are left alone."
+    }
+   ],
+   "seo_title": "Rotate PDF Online and Save It – One Page or All Pages",
+   "seo_description": "Turn sideways or upside-down PDF pages the right way up and save the change for good. Rotate a single page, a range or the whole file. Free to use.",
+   "short": "Turn sideways or upside-down PDF pages the right way up, and keep them that way."
+  },
+  "resize-pdf": {
+   "path": "/pdf/resize-pdf",
+   "about": [
+    "Use this when a document was made for different paper: an American Letter file that must print on A4, or an A3 drawing you need on a normal office printer."
+   ],
+   "faqs": [
+    {
+     "q": "Does this reduce the file size in KB?",
+     "a": "No. It changes the size of the paper. To make the file smaller for uploading, use Compress PDF."
+    }
+   ],
+   "seo_title": "Resize PDF Pages – A3 to A4, Letter to A4 and More",
+   "seo_description": "Change PDF paper size to A3, A4, A5, Letter, Legal or your own size. Scale the content to fit or keep it as it is, and add a margin for printing.",
+   "short": "Change a PDF's paper size to A4, A3, A5, Letter, Legal or your own measurements."
+  },
+  "watermark-pdf": {
+   "path": "/pdf/watermark-pdf",
+   "about": [
+    "Mark drafts, quotations and shared notes so that readers know whose they are and how to treat them. Choose a diagonal, centred, top, bottom or repeated watermark and set how strong it looks."
+   ],
+   "faqs": [
+    {
+     "q": "Why can't I see a watermark placed behind the content?",
+     "a": "Scanned pages and coloured backgrounds cover everything behind them. Choose \"On top of the content\" and lower the opacity instead."
+    },
+    {
+     "q": "Can I watermark only some pages?",
+     "a": "Yes. Type the pages you want, such as 1-3,5. Leave the box empty to mark every page."
+    }
+   ],
+   "seo_title": "Add Watermark to PDF – Text or Logo, Free Online",
+   "seo_description": "Put CONFIDENTIAL, DRAFT, your own words or a logo on every PDF page. Set position, size, colour and strength. Works in Hindi and other Indian scripts.",
+   "short": "Put text such as CONFIDENTIAL or गोपनीय, or your logo, on PDF pages."
+  },
+  "sign-pdf": {
+   "path": "/pdf/sign-pdf",
+   "about": [
+    "You don't need to print a form just to sign it. Open the PDF, draw your signature with a finger or mouse, drag it to the right line and download the signed copy.",
+    "Everything happens in your browser, so neither the document nor your signature is sent to our server. That makes it a sensible choice for letters, consent forms and simple agreements."
+   ],
+   "faqs": [
+    {
+     "q": "Will this signature be accepted everywhere?",
+     "a": "Not always. This is a picture of your signature, like a scan of a signed paper. Some offices, tenders and tax filings ask for a certificate-based digital signature, so check with whoever is asking."
+    },
+    {
+     "q": "How do I get a clean signature from a photo?",
+     "a": "Sign in dark ink on plain white paper, take the photo in good light and crop it closely. Remove image background can make the paper transparent first."
+    },
+    {
+     "q": "Can I sign on my phone?",
+     "a": "Yes. The tool works in a phone browser, and you can draw with your finger."
+    }
+   ],
+   "seo_title": "Sign PDF Online Free – Draw, Type or Upload Signature",
+   "seo_description": "Add your signature to a PDF without uploading it. Draw, type or use a photo of your signature, place it on any page, add the date and download.",
+   "short": "Draw, type or upload your signature and place it on any PDF page. The PDF never leaves your device.",
+   "example": "For a 5-page agreement, place your initials once, choose \"Copy to every page\", then add your full signature and the date on the last page."
+  },
+  "stamp-pdf": {
+   "path": "/pdf/stamp-pdf",
+   "about": [
+    "Keep digital paperwork as clear as paper. Stamp invoices as PAID, incoming letters as RECEIVED, or a final version as APPROVED, and add the date so everyone can see when it happened."
+   ],
+   "faqs": [
+    {
+     "q": "Can I use my own words?",
+     "a": "Yes. Choose custom text and type up to 40 characters in any language."
+    },
+    {
+     "q": "Is a stamp proof that something was approved?",
+     "a": "No. It is a visible note that anyone could add. Keep the approval email or signed copy if you may need proof later."
+    }
+   ],
+   "seo_title": "Stamp PDF Online – PAID, APPROVED, RECEIVED with Date",
+   "seo_description": "Add a rubber-stamp mark such as PAID, APPROVED or RECEIVED to a PDF, with today's date or your own. Choose the corner, colour, size and pages. Free.",
+   "short": "Put a stamp such as APPROVED, PAID or RECEIVED on a PDF, with the date if you like."
+  },
+  "redact-pdf": {
+   "path": "/pdf/redact-pdf",
+   "about": [
+    "Drawing a black box in an ordinary editor often leaves the words underneath, where anyone can copy them. Redact PDF removes the text, drawings and picture detail under each box before it saves your copy.",
+    "Drag over anything you want hidden, type words to find, or tick email addresses, phone numbers and PAN, Aadhaar and card numbers. Always read through the finished file, because no automatic search finds everything."
+   ],
+   "faqs": [
+    {
+     "q": "How can I check that the redaction worked?",
+     "a": "Open the new PDF, search for a word you hid, and try to select and copy the blacked-out area. Nothing from under the box should appear."
+    },
+    {
+     "q": "Can I undo it later?",
+     "a": "No, and that is the point. Keep your original in a safe place and share only the redacted copy."
+    }
+   ],
+   "seo_title": "Redact PDF Free – Hide Aadhaar, PAN and Private Details",
+   "seo_description": "Black out names, phone numbers, PAN, Aadhaar and card numbers in a PDF. What is under the box is removed from the file, not just covered. Free online.",
+   "short": "Black out private details in a PDF for good. What's under the box is removed, not just covered.",
+   "example": "Before sharing a rent agreement, tick \"PAN, Aadhaar and card numbers\" and \"Phone numbers\", then draw boxes over the signatures yourself."
+  },
+  "page-numbers-pdf": {
+   "path": "/pdf/page-numbers-pdf",
+   "about": [
+    "Page numbers help everyone find the same place in a report, project file or set of legal papers. If you have joined several files, merge them first and then number the result once."
+   ],
+   "faqs": [
+    {
+     "q": "How do I start from a number other than 1?",
+     "a": "Type it in \"First number\". This helps when the document continues from an earlier part."
+    },
+    {
+     "q": "My PDF already has page numbers. Will they be replaced?",
+     "a": "No. New numbers are added on top of the page as it is. Choose a different corner so the two don't overlap."
+    }
+   ],
+   "seo_title": "Add Page Numbers to PDF – Free Online Tool",
+   "seo_description": "Number the pages of a PDF as 1, Page 1 or Page 1 of 10. Choose the position, text size and first number, and skip the cover page. Free online.",
+   "short": "Number the pages of a PDF. Choose the place, the style and the first number, and skip the cover if you like."
+  },
+  "pdf-to-text": {
+   "path": "/pdf/pdf-to-text",
+   "about": [
+    "Get the words out of a PDF without selecting page after page by hand. Plain text is useful for quoting, translating, searching or reading aloud with another app."
+   ],
+   "faqs": [
+    {
+     "q": "Why are the letters jumbled in my file?",
+     "a": "Some older PDFs store letters in a private font code, which is common with older Hindi fonts. Run OCR PDF in the right language and extract the text from that copy."
+    }
+   ],
+   "seo_title": "PDF to Text – Extract Text from a PDF Free Online",
+   "seo_description": "Copy all the text out of a PDF into a plain .txt file. Works with every language, including Hindi. Pick pages or take the whole document. Free.",
+   "short": "Take the text out of a PDF and save it as a plain .txt file, in any language."
+  },
+  "protect-pdf": {
+   "path": "/pdf/protect-pdf",
+   "about": [
+    "Add a password before you email a payslip, quotation, bank letter or ID copy. The file is encrypted with AES-256, and the reader must type the password to open it.",
+    "The lock is only as good as the password. Use a long one that isn't a birthday or phone number, and send it by a different route from the file, such as a phone call."
+   ],
+   "faqs": [
+    {
+     "q": "What if I forget the password?",
+     "a": "We can't recover it, because we don't keep it. Save an unlocked original somewhere safe before you share the protected copy."
+    },
+    {
+     "q": "Will it open on phones?",
+     "a": "Current versions of the common PDF apps support this encryption. A very old PDF reader may refuse the file even with the right password."
+    },
+    {
+     "q": "Can I stop people from copying or printing?",
+     "a": "This tool sets a password for opening the file. Someone who has the password can read it and may copy or print it, so share it only with people you trust."
+    }
+   ],
+   "seo_title": "Password Protect a PDF Online – Free AES-256 Lock",
+   "seo_description": "Lock a PDF with a password so that only people who know it can open the file. Strong AES-256 encryption, free online. We don't keep your password.",
+   "short": "Lock a PDF with a password, so only people who know it can open the file.",
+   "example": "Email the protected salary slip, then tell the employee the password in a separate message instead of writing it in the same email."
+  },
+  "unlock-pdf": {
+   "path": "/pdf/unlock-pdf",
+   "about": [
+    "Banks and employers often send statements and payslips as locked PDFs. If you know the password, enter it once here and save a copy that opens straight away.",
+    "You need the correct password and the right to open the file. This tool doesn't guess, crack or bypass passwords."
+   ],
+   "faqs": [
+    {
+     "q": "What is the password of my bank statement?",
+     "a": "Your bank decides that, and the email that came with the statement usually explains the pattern. We can't find or reset it for you."
+    },
+    {
+     "q": "Is it safe to keep the unlocked copy?",
+     "a": "Anyone who gets the file can open it. Keep it in a private folder, or lock it again with Protect PDF before you send it."
+    },
+    {
+     "q": "Why does it say \"Incorrect password\"?",
+     "a": "Check capital letters and extra spaces, especially if you copied the password. If the file opens in your PDF reader with a password, use exactly the same one here."
+    }
+   ],
+   "seo_title": "Unlock PDF – Remove a Password You Know, Free Online",
+   "seo_description": "Tired of typing a password every time? Enter the PDF's password once and download a copy that opens without it. Works for statements and payslips.",
+   "short": "Remove the password from a PDF you can already open.",
+   "example": "Unlock three monthly statements with their password, then join them with Merge PDF, which can't read locked files."
+  },
+  "pdf-to-images": {
+   "path": "/pdf/pdf-to-images",
+   "about": [
+    "Pictures are easier to post, drop into a presentation or send on chat than a PDF. Each page becomes its own image, and you decide how much detail it has.",
+    "Choose JPG for photos and small files, and PNG for text, charts and line drawings. For screens 150 dpi is enough; pick 300 dpi if the picture will be printed."
+   ],
+   "faqs": [
+    {
+     "q": "How do I convert only one page?",
+     "a": "Pick that page with Extract pages first, then convert the small PDF. You will get a single picture instead of a ZIP."
+    },
+    {
+     "q": "Does this pull out the photos inside the PDF?",
+     "a": "No. It takes a picture of the whole page, including text and margins."
+    },
+    {
+     "q": "Which is better, JPG or PNG?",
+     "a": "JPG files are usually smaller. PNG keeps the edges of letters and lines crisp."
+    }
+   ],
+   "seo_title": "PDF to JPG or PNG – Convert Pages to Images Free",
+   "seo_description": "Turn every PDF page into a JPG or PNG picture at 72, 150 or 300 dpi. One page downloads as an image, several come in a ZIP. Up to 200 pages, free.",
+   "short": "Turn each PDF page into a JPG or PNG picture.",
+   "example": "An A4 page at 150 dpi becomes a picture of about 1240 × 1754 pixels. At 300 dpi it is about 2480 × 3508 pixels."
+  },
+  "images-to-pdf": {
+   "path": "/pdf/images-to-pdf",
+   "about": [
+    "Make one tidy document from photos of notes, receipts or certificates. You can mix formats in the same job, including HEIC photos from an iPhone.",
+    "Choose A4 if the PDF will be printed or uploaded as a document. \"Fit image\" makes every page the shape of its picture, which looks best on a screen."
+   ],
+   "faqs": [
+    {
+     "q": "The PDF is too big to upload. What should I do?",
+     "a": "Run it through Compress PDF and type the size you need. Phone photos are large, so they usually shrink well."
+    },
+    {
+     "q": "Can I search the text in the PDF?",
+     "a": "Not yet, because each page is a picture. Run OCR PDF to add text you can search and copy."
+    },
+    {
+     "q": "How can I make photos of paper look better?",
+     "a": "Take them straight from above in even light, and crop away the table with Crop image before you make the PDF."
+    }
+   ],
+   "seo_title": "Images to PDF – Combine JPG, PNG and HEIC Photos Free",
+   "seo_description": "Put up to 20 pictures into one PDF. Mix JPG, PNG, WebP, HEIC and more, drag them into order, and choose A4, Letter or the picture's own size. Free.",
+   "short": "Put up to 20 pictures of any common format into one PDF, in the order you choose.",
+   "example": "Ten photos of handwritten notes become one 10-page A4 PDF, in the order you arranged them."
+  },
+  "jpg-to-pdf": {
+   "path": "/pdf/jpg-to-pdf",
+   "about": [
+    "Many portals accept only PDF, while your phone saves photos as JPG. Add the photos, put them in page order and download one PDF.",
+    "Photos taken sideways are turned upright automatically using the marker your camera saves with them."
+   ],
+   "faqs": [
+    {
+     "q": "How do I turn one JPG into a PDF?",
+     "a": "Add just that photo and press the button. The PDF gets the same name as the picture."
+    },
+    {
+     "q": "My photos are HEIC, not JPG. Will they work here?",
+     "a": "This page takes JPG only. Use Images to PDF, which accepts HEIC, PNG, WebP and other formats together."
+    },
+    {
+     "q": "Do you add a watermark or logo?",
+     "a": "No. The PDF holds only your pictures."
+    }
+   ],
+   "seo_title": "JPG to PDF – Convert Photos to PDF Free Online",
+   "seo_description": "Turn JPG photos into a PDF in seconds. Add up to 20, set the order and choose A4, Letter or full-photo pages. Free, with no watermark on your pages.",
+   "short": "Turn up to 20 JPG photos into one PDF.",
+   "example": "Photograph the front and back of a certificate, add both JPGs, choose A4 and you have a two-page PDF."
+  },
+  "png-to-pdf": {
+   "path": "/pdf/png-to-pdf",
+   "about": [
+    "Collect screenshots of a chat, a payment or an error message into one document that is easy to send and print. Sort them first so they read in the right order."
+   ],
+   "faqs": [
+    {
+     "q": "What happens to transparent areas?",
+     "a": "They turn white, because a PDF page made here has a white background."
+    },
+    {
+     "q": "Why does a phone screenshot leave white space on A4?",
+     "a": "A phone screen is taller and narrower than A4 paper. Choose \"Fit image\" to make each page match the screenshot."
+    }
+   ],
+   "seo_title": "PNG to PDF – Turn Screenshots into One PDF Free",
+   "seo_description": "Convert PNG screenshots and drawings into a PDF. Add up to 20, sort them and keep each page the size of its picture, or choose A4 or Letter. Free.",
+   "short": "Turn PNG screenshots and drawings into one PDF."
+  },
+  "ocr-pdf": {
+   "path": "/pdf/ocr-pdf",
+   "about": [
+    "A scan is only a picture of a page. OCR reads the letters in that picture and adds them as invisible text, so the page looks the same but you can search it and copy from it.",
+    "Choose the language of the document before you start. The tool reads Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and Malayalam, along with English and seven other choices."
+   ],
+   "faqs": [
+    {
+     "q": "How accurate is it?",
+     "a": "Clean, straight, printed pages work best. Faded photocopies, tilted photos and small print cause mistakes, so check names, dates and amounts against the original."
+    },
+    {
+     "q": "Can it read handwriting?",
+     "a": "Not reliably. It is made for printed text."
+    },
+    {
+     "q": "How do I edit the text afterwards?",
+     "a": "Download the searchable PDF, then use PDF to Word or PDF to text on that copy."
+    },
+    {
+     "q": "What if my file has more than 30 pages?",
+     "a": "Split it into parts of up to 30 pages with Split PDF, run OCR on each part, then join them with Merge PDF."
+    }
+   ],
+   "seo_title": "OCR PDF Online – Hindi, Tamil, Bengali and 15 More",
+   "seo_description": "Make a scanned PDF searchable. Reads English, Hindi, Tamil, Telugu, Marathi, Bengali, Gujarati and more, so you can search and copy the text. Free online.",
+   "short": "Turn a scanned PDF into one you can search and copy from, in 18 languages including Hindi.",
+   "example": "For a Hindi notice with English names and dates, choose Hindi and leave \"also contains English\" switched on."
+  },
+  "pdf-to-word": {
+   "path": "/pdf/pdf-to-word",
+   "about": [
+    "Use PDF to Word when you need to change or reuse the wording of a document and don't have the original file. You get a DOCX that opens in Word, Google Docs and LibreOffice.",
+    "Be ready to tidy the layout. Text, font size, bold and italic come across; pictures, columns and complicated tables don't. It suits letters, essays and notes better than brochures."
+   ],
+   "faqs": [
+    {
+     "q": "Why does it say no text was found?",
+     "a": "The PDF is probably a scan, which is a picture of a page. Run OCR PDF in the right language, then convert that copy."
+    },
+    {
+     "q": "My PDF is mostly tables. Is this the right tool?",
+     "a": "Try PDF to Excel instead. It puts each table it finds on its own sheet."
+    },
+    {
+     "q": "Can I convert it back to PDF after editing?",
+     "a": "Yes. Save the document and use Word to PDF."
+    }
+   ],
+   "seo_title": "PDF to Word – Convert PDF to Editable DOCX Free",
+   "seo_description": "Turn a PDF into a Word file you can edit. Keeps text, paragraph order, font size, bold and italic. Free online, with clear notes on what won't carry over.",
+   "short": "Turn the text of a PDF into a Word document you can edit.",
+   "example": "A two-page letter comes out as editable paragraphs with a page break where page 2 began. You then add the letterhead logo again yourself."
+  },
+  "pdf-to-excel": {
+   "path": "/pdf/pdf-to-excel",
+   "about": [
+    "Stop retyping price lists, marks or statement entries. The tool looks for tables on every page and puts each one on its own sheet in an XLSX file.",
+    "Tables with clear lines and simple rows come out best. Always compare totals with the PDF before you use the numbers, especially if some cells were merged."
+   ],
+   "faqs": [
+    {
+     "q": "Can it read a scanned statement?",
+     "a": "Not directly. Run OCR PDF first. Scanned tables may still need more correcting than tables from a digital PDF."
+    },
+    {
+     "q": "Why are some numbers treated as text?",
+     "a": "PDFs store what a number looks like, including commas and currency signs. In Excel, remove the symbols or use \"Convert to Number\" before you add them up."
+    },
+    {
+     "q": "Can I convert just a few pages?",
+     "a": "Yes. Pick them with Extract pages first, then convert the shorter PDF."
+    }
+   ],
+   "seo_title": "PDF to Excel – Extract Tables to XLSX Free Online",
+   "seo_description": "Pull tables out of a PDF into an Excel file, one sheet per table. Works on price lists, statements and reports of up to 100 pages. Free, no typing.",
+   "short": "Pull the tables out of a PDF and into an Excel workbook.",
+   "example": "A sheet named P2-T1 is the first table on page 2, and P2-T2 is the second table on the same page."
+  },
+  "pdf-to-powerpoint": {
+   "path": "/pdf/pdf-to-powerpoint",
+   "about": [
+    "Use this to present a PDF from PowerPoint or to mix its pages with slides of your own. Every slide shows the page as it looked, so nothing moves out of place."
+   ],
+   "faqs": [
+    {
+     "q": "How can I get text that I can edit?",
+     "a": "Use PDF to Word to get the wording, then paste it into your own slides. The slides made here are pictures."
+    },
+    {
+     "q": "Why do some pages have empty space around them?",
+     "a": "All slides take the shape of the first page. A page with a different shape is fitted inside it."
+    }
+   ],
+   "seo_title": "PDF to PowerPoint – Turn Pages into PPTX Slides Free",
+   "seo_description": "Turn each PDF page into a PowerPoint slide that looks exactly like the page. Add notes and shapes on top, then present. Up to 100 pages, free.",
+   "short": "Turn each PDF page into a picture on its own PowerPoint slide."
+  },
+  "resize-image": {
+   "path": "/image/resize-image",
+   "about": [
+    "Websites, forms and marketplaces often ask for a picture of a certain width or height. Type the number you were given, leave the other box at 0, and the shape stays right.",
+    "Making a picture smaller also makes the file lighter. Making it larger can't add detail that was never there, so start from the biggest original you have."
+   ],
+   "faqs": [
+    {
+     "q": "How do I get an exact size without stretching the picture?",
+     "a": "Crop it to the right shape first with Crop image, then resize. If you switch off \"Keep aspect ratio\" and type both numbers, the picture may look stretched."
+    },
+    {
+     "q": "Can I resize in centimetres?",
+     "a": "Convert to pixels first: pixels = centimetres ÷ 2.54 × dpi. At 300 dpi, 3.5 cm is about 413 pixels."
+    },
+    {
+     "q": "How do I bring the file down to a certain KB?",
+     "a": "Resize it to the pixels you need, then use Compress image."
+    }
+   ],
+   "seo_title": "Resize Image Online in Pixels or Percent – Free",
+   "seo_description": "Change the width and height of JPG, PNG and WebP pictures. Type pixels or a percentage, keep the shape, and resize up to 20 at once. Free online tool.",
+   "short": "Make a picture larger or smaller, in pixels or by percentage. Do up to 20 at once.",
+   "example": "A 4000 × 3000 photo resized to a width of 1200 becomes 1200 × 900. At 50% it becomes 2000 × 1500."
+  },
+  "compress-image": {
+   "path": "/image/compress-image",
+   "about": [
+    "Large photos slow down websites and get refused by email and upload forms. Compress image cuts the file size while keeping the same width and height in pixels.",
+    "Start at quality 75. If the file is still too big, try 60 and look closely at faces and text. For a much smaller file, reduce the width with Resize image as well."
+   ],
+   "faqs": [
+    {
+     "q": "Why did my PNG photo change colour slightly?",
+     "a": "Below quality 90, a PNG is reduced to 256 colours. That suits logos and screenshots. For photos, change the PNG to JPG with PNG to JPG and compress that."
+    },
+    {
+     "q": "Can a compressed picture end up larger?",
+     "a": "Yes, if it was already strongly compressed and you choose a high quality. In that case keep the original or choose a lower number."
+    },
+    {
+     "q": "Does it remove location data from my photo?",
+     "a": "The new file is saved without the camera's extra data, such as GPS position. Your original isn't changed."
+    }
+   ],
+   "seo_title": "Compress Image Online – Reduce JPG, PNG, WebP Size",
+   "seo_description": "Shrink photos for websites, email and forms. Set the quality yourself and compress up to 20 JPG, PNG or WebP files at once. Width and height stay the same.",
+   "short": "Make JPG, PNG and WebP files smaller, and choose how much quality to keep.",
+   "example": "You have 12 product photos for a web page. Add them all, keep quality at 75 and download them together. If one looks rough, run that photo again at 85."
+  },
+  "crop-image": {
+   "path": "/image/crop-image",
+   "about": [
+    "Cut out the table around a document, centre a face or trim a screenshot. The preview shows what you keep while you drag.",
+    "For an exact shape, type the width and height in pixels and then move the box into place."
+   ],
+   "faqs": [
+    {
+     "q": "Does cropping lower the quality?",
+     "a": "It removes pixels outside the box, so the picture has fewer of them. The part you keep isn't enlarged or blurred, though JPG files are saved again."
+    },
+    {
+     "q": "What do Left and Top mean?",
+     "a": "They say how far the box starts from the left edge and the top edge of the picture, in pixels."
+    },
+    {
+     "q": "Can I crop a circle?",
+     "a": "No. The tool cuts rectangles and squares."
+    }
+   ],
+   "seo_title": "Crop Image Online – Drag or Type Exact Pixels Free",
+   "seo_description": "Cut a photo down to the part you need. Drag the box over the picture or type exact pixel values, then download it in the same format. Free to use.",
+   "short": "Cut a picture down to the part you need, by dragging or by exact pixels.",
+   "example": "For a square profile picture, set width and height to the same number, such as 800 and 800, and move the box over the face."
+  },
+  "rotate-image": {
+   "path": "/image/rotate-image",
+   "about": [
+    "Fix photos that open sideways and selfies that came out mirrored. Choose one turn or flip and it is applied to every picture you added."
+   ],
+   "faqs": [
+    {
+     "q": "Why does my photo look upright on my phone but sideways elsewhere?",
+     "a": "Phones save a note that says how to turn the picture, and some programs ignore it. The downloaded copy has the turn saved in the picture itself."
+    },
+    {
+     "q": "Can I turn a photo by a few degrees?",
+     "a": "Not here. This tool does quarter turns, half turns and flips."
+    }
+   ],
+   "seo_title": "Rotate or Flip Image Online – Fix Sideways Photos",
+   "seo_description": "Turn photos by 90 or 180 degrees, or flip them left to right or top to bottom. Fix up to 20 JPG, PNG or WebP pictures in one go. Free online tool.",
+   "short": "Turn sideways photos upright, or flip them like a mirror."
+  },
+  "convert-image": {
+   "path": "/image/convert-image",
+   "about": [
+    "Open pictures that your computer or a website refuses. You can mix formats in one job and turn them all into the same one.",
+    "Choose JPG for photos that must open everywhere, PNG when you need transparency or crisp lines, and WebP for lighter pictures on a website."
+   ],
+   "faqs": [
+    {
+     "q": "How do I convert HEIC to JPG?",
+     "a": "Add the HEIC photos and choose JPG as the output. You don't need to change any setting on your phone."
+    },
+    {
+     "q": "Will I lose quality?",
+     "a": "JPG and WebP leave out a little detail to save space. PNG doesn't, but its files are usually larger for photos."
+    },
+    {
+     "q": "What happens to a transparent background in JPG?",
+     "a": "It turns white, because JPG can't store transparency. Choose PNG or WebP to keep it."
+    }
+   ],
+   "seo_title": "Image Converter – HEIC, AVIF, TIFF to JPG, PNG, WebP",
+   "seo_description": "Convert up to 20 pictures to JPG, PNG or WebP at once. Opens HEIC from iPhone, AVIF, TIFF, BMP, GIF and more. Free, with no app to install.",
+   "short": "Change HEIC, AVIF, TIFF, WebP and other pictures to JPG, PNG or WebP.",
+   "example": "Add 20 iPhone photos ending in .heic, choose JPG and download them together to use on a Windows computer."
+  },
+  "jpg-to-png": {
+   "path": "/image/jpg-to-png",
+   "about": [
+    "Convert to PNG when a website or program asks for it, or when you plan to edit and save a picture many times. PNG doesn't lose detail each time you save.",
+    "It won't repair a blurry JPG or make its background transparent, and the new file will often be larger."
+   ],
+   "faqs": [
+    {
+     "q": "Will the background become transparent?",
+     "a": "No. Use Remove image background to cut out the subject and get a transparent PNG."
+    },
+    {
+     "q": "Why is my PNG bigger than the JPG?",
+     "a": "PNG stores every pixel exactly, while JPG throws some detail away to save space. For photos, that makes PNG files much larger."
+    },
+    {
+     "q": "Should I use PNG for photos on a website?",
+     "a": "Usually not. JPG or WebP will load faster."
+    }
+   ],
+   "seo_title": "JPG to PNG Converter – Free Online, 20 Files at Once",
+   "seo_description": "Change JPG photos to PNG without further quality loss. Convert up to 20 files in one go. Useful for editing, design work and sites that ask for PNG.",
+   "short": "Change JPG photos to PNG, up to 20 at once.",
+   "example": "Convert a JPG logo to PNG before you start editing it, and it won't pick up new smudges each time you save."
+  },
+  "png-to-jpg": {
+   "path": "/image/png-to-jpg",
+   "about": [
+    "Many forms accept only JPG, and photos saved as PNG can be very large. Convert them here and download pictures that open on any device.",
+    "Keep PNG for logos, screenshots with small text and anything that needs a transparent background."
+   ],
+   "faqs": [
+    {
+     "q": "Can I simply rename .png to .jpg?",
+     "a": "No. That changes the name, not the format, and some sites will refuse the file."
+    },
+    {
+     "q": "What colour replaces the transparent parts?",
+     "a": "White. For another colour, use Remove image background and choose your own background first."
+    },
+    {
+     "q": "Can I make the JPG smaller still?",
+     "a": "Yes. Use Compress image and lower the quality, or reduce the width with Resize image."
+    }
+   ],
+   "seo_title": "PNG to JPG Converter – Smaller Files, Free Online",
+   "seo_description": "Change PNG pictures to JPG for smaller files that open everywhere. Convert up to 20 at once. Transparent areas turn white. Free, with no sign-up needed.",
+   "short": "Change PNG pictures to JPG, which is usually much smaller for photos.",
+   "example": "A form accepts only .jpg but your photo is photo.png. Convert it here, because just renaming the file doesn't change its format."
+  },
+  "webp-converter": {
+   "path": "/image/webp-converter",
+   "about": [
+    "Pictures saved from websites are often WebP, which some older programs can't open. Convert them to JPG or PNG, or go the other way to make your own web pages lighter."
+   ],
+   "faqs": [
+    {
+     "q": "Is WebP better than JPG?",
+     "a": "For websites, usually yes, because files of similar quality tend to be smaller. For sending and printing, JPG is still accepted in more places."
+    },
+    {
+     "q": "Do transparent areas survive?",
+     "a": "Yes, between PNG and WebP. If you choose JPG they turn white."
+    }
+   ],
+   "seo_title": "WebP Converter – WebP to JPG or PNG, and Back Free",
+   "seo_description": "Convert WebP pictures to JPG or PNG, or turn JPG and PNG into WebP for a faster website. Up to 20 files at once. Free online, nothing to install.",
+   "short": "Turn WebP into JPG or PNG, or make WebP files for a faster website."
+  },
+  "remove-background": {
+   "path": "/image/remove-background",
+   "about": [
+    "Make product photos for an online shop, clean up a logo or prepare a portrait without tracing edges by hand. The tool finds the main subject and removes the rest.",
+    "Good light and a plain background give the cleanest edge. Zoom in and check hair, glass and shadows before you use the picture."
+   ],
+   "faqs": [
+    {
+     "q": "Can I use it for a passport or ID photo?",
+     "a": "Only if the rules allow edited photos. Many authorities ask for an unedited picture taken against a plain background, so read their instructions first."
+    },
+    {
+     "q": "Why was part of my subject removed?",
+     "a": "The tool may mix up a subject with a background of a similar colour. Try a photo with more contrast, or crop closer to the subject first."
+    },
+    {
+     "q": "Is there a size limit?",
+     "a": "Pictures of up to 40 megapixels can be processed, which covers most phone photos."
+    }
+   ],
+   "seo_title": "Remove Image Background Free – Transparent PNG Online",
+   "seo_description": "Cut out a person or product from a photo automatically. Get a transparent, white or coloured background. Up to 10 photos at once, processed on our server.",
+   "short": "Cut out the person or product in a photo and get a transparent, white or coloured background.",
+   "example": "For a marketplace listing, add the product photo, choose White and switch on \"Crop to the subject\" to trim the empty edges."
+  },
+  "add-text-to-image": {
+   "path": "/image/add-text-to-image",
+   "about": [
+    "Make a quick poster, label a product photo or add your shop name to a picture. Drag the text into place and change its font, colour, angle and strength."
+   ],
+   "faqs": [
+    {
+     "q": "Should I download PNG or JPG?",
+     "a": "Choose PNG when the text must stay very crisp, and JPG when you need a smaller file to send."
+    },
+    {
+     "q": "How do I make text easy to read on a busy photo?",
+     "a": "Use large letters and a strong contrast, such as white on a dark area. Place them over a plain part of the picture."
+    }
+   ],
+   "seo_title": "Add Text to Image Online – Free, No Upload Needed",
+   "seo_description": "Write on a photo in English, Hindi or any language your device shows. Add a stamp or logo, turn it, fade it and download. The photo stays on your device.",
+   "short": "Put text, a stamp or a logo on a photo. It stays in your browser."
+  },
+  "image-dimensions": {
+   "path": "/image/image-dimensions",
+   "about": [
+    "Check a photo before you send it to a form, printer or website. You will know straight away whether it needs resizing or compressing."
+   ],
+   "faqs": [
+    {
+     "q": "What is the difference between pixels and KB?",
+     "a": "Pixels tell you how wide and tall the picture is. KB tells you how much space the file takes. A form may set a limit for both."
+    },
+    {
+     "q": "Is my picture large enough to print?",
+     "a": "Divide the width in pixels by 300 to get the width in inches for a sharp print. A picture 1800 pixels wide prints well at about 6 inches."
+    }
+   ],
+   "seo_title": "Check Image Size – Width, Height, KB Online Free",
+   "seo_description": "See the width and height of a picture in pixels, its type, its size in KB and its shape. Check up to 20 at once. Nothing is uploaded from your device.",
+   "short": "See a picture's width, height, type and size in KB. Nothing is uploaded."
+  },
+  "ico-generator": {
+   "path": "/image/ico-generator",
+   "about": [
+    "Windows programs, shortcuts and folders use .ico files that hold the same picture in several sizes. Add one good picture and the tool makes them all."
+   ],
+   "faqs": [
+    {
+     "q": "Why does my icon look unclear at small sizes?",
+     "a": "At 16 pixels there is no room for detail. Use a simple shape with strong contrast and leave out small text."
+    },
+    {
+     "q": "Do I need an ICO for my website?",
+     "a": "It covers older browsers. For a complete set with phone icons, use Favicon generator."
+    }
+   ],
+   "seo_title": "ICO Converter – Make a Windows Icon from PNG or JPG",
+   "seo_description": "Turn a PNG, JPG or SVG into a Windows .ico file with every standard size from 16 to 256 pixels. Pad or crop pictures that aren't square. Free online.",
+   "short": "Turn any picture into a Windows .ico icon."
+  },
+  "favicon-generator": {
+   "path": "/image/favicon-generator",
+   "about": [
+    "Browsers, phones and home screens each ask for a different icon size. Add your logo once and download a ZIP with the files and the HTML lines that go with them."
+   ],
+   "faqs": [
+    {
+     "q": "I added the icon but still see the old one. Why?",
+     "a": "Browsers hold on to favicons for a long time. Try a private window, or clear the cache for your site."
+    },
+    {
+     "q": "What makes a good favicon?",
+     "a": "A simple mark or one letter in strong colours. A full logo with words can't be read at 16 pixels."
+    }
+   ],
+   "seo_title": "Favicon Generator – ICO, PNG and Apple Icon Free",
+   "seo_description": "Create a full favicon set from one logo: favicon.ico, PNG icons, Apple touch icon, web manifest and the HTML tags to paste. Free, ready to upload.",
+   "short": "Make every icon file your website needs from one logo."
+  },
+  "image-to-pdf": {
+   "path": "/image/image-to-pdf",
+   "about": [
+    "Add one picture or several and get a single PDF. This page does the same job as Images to PDF."
+   ],
+   "seo_title": "Image to PDF – Put One or More Pictures in a PDF",
+   "seo_description": "Turn one picture or up to 20 into a PDF. Accepts JPG, PNG, HEIC, WebP and more, on A4, Letter or a page that matches the picture. Free online tool.",
+   "short": "Put one or more pictures into a PDF."
+  },
+  "json-formatter": {
+   "path": "/json/json-formatter",
+   "about": [
+    "Paste a one-line API response or a config file and read it properly. Choose 2 spaces, 4 spaces or tabs, then copy the result or save it as a file.",
+    "Formatting changes only the spacing. If the JSON is broken, you see the line and column of the problem instead of a half-finished result."
+   ],
+   "faqs": [
+    {
+     "q": "Why does it say my JSON is invalid?",
+     "a": "Common causes are a comma after the last item, single quotes instead of double quotes, keys without quotes, and comments. None of these are allowed in standard JSON."
+    },
+    {
+     "q": "Does formatting change my data?",
+     "a": "No values are edited on purpose. But whole numbers longer than about 15 digits can lose accuracy in JavaScript, so keep long IDs as text in quotes."
+    },
+    {
+     "q": "Is it safe to paste private data?",
+     "a": "The formatter runs in your browser and doesn't send the text anywhere. Even so, leave out live passwords and keys whenever you can."
+    }
+   ],
+   "seo_title": "JSON Formatter and Beautifier – Free, Runs in Browser",
+   "seo_description": "Paste messy JSON and get clean, indented JSON at once. See the line and column of any error. Your data stays in your browser and is never uploaded.",
+   "short": "Make JSON easy to read, with the indentation you prefer.",
+   "example": "{\"name\":\"Asha\",\"roles\":[\"admin\",\"editor\"]} becomes one key per line, with each role on its own indented line."
+  },
+  "json-minifier": {
+   "path": "/json/json-minifier",
+   "about": [
+    "Smaller JSON is handy for environment variables, test requests and files that machines read. The data stays the same; only the spacing goes."
+   ],
+   "faqs": [
+    {
+     "q": "Will minifying speed up my API?",
+     "a": "A little, for large responses. Turning on gzip or Brotli on the server usually saves far more."
+    }
+   ],
+   "seo_title": "JSON Minifier – Compress JSON Online, No Upload",
+   "seo_description": "Remove spaces and line breaks from JSON to make it smaller. See how many characters you saved, then copy or download. Runs in your browser, free.",
+   "short": "Take the extra spaces out of JSON to make it smaller.",
+   "example": "{ \"a\": 1, \"b\": 2 } becomes {\"a\":1,\"b\":2}"
+  },
+  "json-validator": {
+   "path": "/json/json-validator",
+   "about": [
+    "A single missing quote can stop an app from starting. Paste the JSON and the validator tells you the line and column where reading failed."
+   ],
+   "faqs": [
+    {
+     "q": "The error points to a line that looks fine. Why?",
+     "a": "The real mistake is often just before that point, such as a missing comma or quote at the end of the line above."
+    },
+    {
+     "q": "Does it check against a JSON Schema?",
+     "a": "No. It checks whether the JSON itself is written correctly, not whether it has the right fields."
+    }
+   ],
+   "seo_title": "JSON Validator – Find JSON Errors by Line and Column",
+   "seo_description": "Check JSON as you type and see exactly where it breaks, with line and column. Catches extra commas, missing quotes and more. Free, nothing is uploaded.",
+   "short": "Check JSON and see exactly where the mistake is.",
+   "example": "{\"a\": 1,} is invalid because of the comma after the last item. {\"a\": 1} is valid."
+  },
+  "json-compare": {
+   "path": "/json/json-compare",
+   "about": [
+    "Compare two API responses or two versions of a settings file. You get a list of real differences instead of noise caused by spacing or key order."
+   ],
+   "faqs": [
+    {
+     "q": "Why do two lists with the same items show differences?",
+     "a": "The order inside a list counts in JSON, so [1,2] and [2,1] aren't equal. Sort the lists first if the order doesn't matter to you."
+    }
+   ],
+   "seo_title": "JSON Compare – Find Differences Between Two JSON Files",
+   "seo_description": "Compare two JSON documents and see what was added, removed or changed, with the exact path. Key order is ignored. Free, and it runs in your browser.",
+   "short": "See what was added, removed or changed between two JSON documents.",
+   "example": "Comparing {\"a\":1,\"b\":[1,2]} with {\"a\":2,\"b\":[1,2,3]} shows that $.a changed and that $.b[2] was added."
+  },
+  "json-sort-keys": {
+   "path": "/json/json-sort-keys",
+   "about": [
+    "Sorted keys make translation files, settings and test data easier to scan. They also keep Git changes small, because two people no longer save the same keys in a different order."
+   ],
+   "faqs": [
+    {
+     "q": "Can sorting keys break my app?",
+     "a": "Standard JSON gives key order no meaning, so most programs won't notice. Be careful if yours signs or hashes the exact text."
+    }
+   ],
+   "seo_title": "Sort JSON Keys Alphabetically Online – Free Tool",
+   "seo_description": "Put JSON keys in A to Z order at every level, while lists keep their order. Makes Git changes easier to read. Runs in your browser, free to use.",
+   "short": "Put JSON keys in A to Z order, at every level.",
+   "example": "{\"b\":1,\"a\":{\"d\":2,\"c\":3}} becomes {\"a\":{\"c\":3,\"d\":2},\"b\":1}"
+  },
+  "json-escape": {
+   "path": "/json/json-escape",
+   "about": [
+    "Quotes, backslashes and line breaks need special codes inside a JSON string. Paste your text to add them, or unescape a log line to read it normally."
+   ],
+   "faqs": [
+    {
+     "q": "When do I need this?",
+     "a": "When you type JSON by hand or place one piece of JSON inside another as text. Code that uses a JSON library does it for you."
+    }
+   ],
+   "seo_title": "JSON Escape and Unescape Online – Free String Tool",
+   "seo_description": "Turn text with quotes, line breaks and backslashes into a safe JSON string, or change an escaped string back to normal text. Free, runs in your browser.",
+   "short": "Make text safe to use inside a JSON string, or turn it back.",
+   "example": "He said \"hi\" becomes He said \\\"hi\\\""
+  },
+  "json-to-csv": {
+   "path": "/json/json-to-csv",
+   "about": [
+    "Give colleagues data they can open. Each object becomes a row, each key becomes a column, and nested values get columns of their own."
+   ],
+   "faqs": [
+    {
+     "q": "Why does everything land in one column in Excel?",
+     "a": "Your Excel expects a different separator. Convert again with a semicolon, or import the file through Excel's Data menu and choose the comma."
+    }
+   ],
+   "seo_title": "JSON to CSV Converter – Open JSON in Excel Free",
+   "seo_description": "Turn a list of JSON objects into a CSV file for Excel or Google Sheets. Nested values get their own columns. Free, and your data isn't uploaded.",
+   "short": "Turn a list of JSON objects into a CSV file for Excel or Google Sheets.",
+   "example": "[{\"name\":\"Asha\",\"city\":\"Pune\"}] becomes two lines: name,city and then Asha,Pune"
+  },
+  "csv-to-json": {
+   "path": "/json/csv-to-json",
+   "about": [
+    "Use a spreadsheet as test data, import a product list into an app or prepare a data file for a website. Each row becomes one JSON object."
+   ],
+   "faqs": [
+    {
+     "q": "How do I convert an Excel file?",
+     "a": "In Excel, save the sheet as CSV first. Then paste its contents here."
+    },
+    {
+     "q": "How can I keep the zeros at the start of a PIN code or phone number?",
+     "a": "The converter reads them as numbers and drops the zeros. Keep a copy of the CSV and check such columns, or handle them as text in your own code."
+    }
+   ],
+   "seo_title": "CSV to JSON Converter – Free Online, No Upload",
+   "seo_description": "Turn a CSV or Excel export into JSON. The first row becomes the keys, and numbers and true/false become real values. Free, and it runs in your browser.",
+   "short": "Turn a CSV with a heading row into JSON.",
+   "example": "name,age on the first line and Asha,30 on the second becomes [{\"name\":\"Asha\",\"age\":30}]"
+  },
+  "json-to-xml": {
+   "path": "/json/json-to-xml",
+   "about": [
+    "Some older systems and government or bank interfaces still ask for XML. Paste your JSON, name the root element and save the result."
+   ],
+   "faqs": [
+    {
+     "q": "Will the XML match my partner's format?",
+     "a": "It will be well-formed, but it won't automatically follow a particular schema. Check it with the XSD validator if you were given an .xsd file."
+    }
+   ],
+   "seo_title": "JSON to XML Converter – Free Online, Runs in Browser",
+   "seo_description": "Convert JSON into well-formed XML and name the root element yourself. Free online tool that runs in your browser, so your data isn't uploaded.",
+   "short": "Convert JSON into well-formed XML."
+  },
+  "json-viewer": {
+   "path": "/json/json-viewer",
+   "about": [
+    "Long, nested JSON is hard to follow as text. The tree lets you open only the part you care about and shows how many items each branch holds."
+   ],
+   "faqs": [
+    {
+     "q": "Viewer or formatter: which one do I need?",
+     "a": "Use the viewer to explore and understand the data. Use JSON formatter when you want tidy text to copy or save."
+    }
+   ],
+   "seo_title": "JSON Viewer – Explore JSON as a Tree Online Free",
+   "seo_description": "Open large or nested JSON as a tree you can expand and collapse. See how many items each part holds. Runs in your browser with no upload. Free.",
+   "short": "Explore JSON as a tree you can open and close."
+  },
+  "xml-formatter": {
+   "path": "/xml/xml-formatter",
+   "about": [
+    "Turn one long line of XML into a clear, indented document. It helps with sitemaps, invoices, feeds and settings files."
+   ],
+   "faqs": [
+    {
+     "q": "Does formatting change the meaning?",
+     "a": "For most data files, no. In documents where spaces between tags matter, such as text with inline tags, keep the original too."
+    }
+   ],
+   "seo_title": "XML Formatter and Beautifier – Free Online Tool",
+   "seo_description": "Indent messy XML so that you can read it. Paste it, see it formatted at once, then copy or download. Runs in your browser, so nothing is uploaded.",
+   "short": "Indent XML so that it is easy to read.",
+   "example": "<a><b>1</b></a> becomes three lines, with <b>1</b> indented inside <a>."
+  },
+  "xml-minifier": {
+   "path": "/xml/xml-minifier",
+   "about": [
+    "Shrink XML before you send or store it. The tool removes the gaps between tags and all comments, and leaves your data in place."
+   ],
+   "faqs": [
+    {
+     "q": "Can I get the comments back?",
+     "a": "Not from the small version. Keep the original file if the comments matter."
+    }
+   ],
+   "seo_title": "XML Minifier – Remove Spaces and Comments Free Online",
+   "seo_description": "Make XML smaller by removing blank space between tags and all comments. Copy the result or save the file. Free, and it runs in your browser.",
+   "short": "Take blank space and comments out of XML."
+  },
+  "xml-validator": {
+   "path": "/xml/xml-validator",
+   "about": [
+    "Find out why a feed, sitemap or settings file won't load. The validator reads your XML and tells you where it had to stop."
+   ],
+   "faqs": [
+    {
+     "q": "What are the most common mistakes?",
+     "a": "A tag that is never closed, a plain & instead of &amp;, attribute values without quotes, and more than one root element."
+    }
+   ],
+   "seo_title": "XML Validator – Check XML Syntax Online Free",
+   "seo_description": "Check whether your XML is well-formed and see where it breaks: missing closing tags, stray & signs and more. Free, and your XML isn't uploaded.",
+   "short": "Check that XML is written correctly, and see where it breaks.",
+   "example": "<a><b></a></b> is not well-formed because the tags close in the wrong order. <a><b></b></a> is."
+  },
+  "xml-to-json": {
+   "path": "/xml/xml-to-json",
+   "about": [
+    "Work with data from an older system in modern code. Tags become keys, attributes become keys that start with @, and repeated tags become a list."
+   ],
+   "faqs": [
+    {
+     "q": "Why is one item not a list?",
+     "a": "A tag that appears once can't be told apart from a single value. Your code should accept both a single value and a list."
+    }
+   ],
+   "seo_title": "XML to JSON Converter – Free Online, No Upload",
+   "seo_description": "Convert XML to JSON for use in JavaScript or an API. Attributes start with @ and repeated tags become lists. Free, and it runs in your browser.",
+   "short": "Convert XML into JSON.",
+   "example": "<book id=\"1\"><title>Crate</title></book> becomes a book object with \"@id\" and \"title\"."
+  },
+  "xml-compare": {
+   "path": "/xml/xml-compare",
+   "about": [
+    "Check what changed between two versions of a feed, invoice or settings file. Both are formatted the same way first, so different indentation isn't reported."
+   ],
+   "faqs": [
+    {
+     "q": "Does the order of tags matter?",
+     "a": "Yes. If the same tags appear in another order, they are shown as changes."
+    }
+   ],
+   "seo_title": "XML Compare – Find Differences Between Two XML Files",
+   "seo_description": "Compare two XML documents line by line. Spacing is evened out first, so you see only real changes. Free online tool that runs in your browser.",
+   "short": "See what changed between two XML documents, ignoring spacing."
+  },
+  "xml-escape": {
+   "path": "/xml/xml-escape",
+   "about": [
+    "An unescaped & or < is one of the most common reasons why XML fails to load. Paste your text here before you put it between tags."
+   ],
+   "faqs": [
+    {
+     "q": "Should I escape a whole XML file?",
+     "a": "No. Escape only the text that goes between the tags, or the tags themselves will stop working."
+    }
+   ],
+   "seo_title": "XML Escape and Unescape Online – Free Tool",
+   "seo_description": "Make &, <, > and quotes safe to use inside XML, or change codes such as &amp; back to normal characters. Free, and it runs in your browser.",
+   "short": "Make special characters safe inside XML, or turn them back.",
+   "example": "Tom & Jerry <2> becomes Tom &amp; Jerry &lt;2&gt;"
+  },
+  "xml-viewer": {
+   "path": "/xml/xml-viewer",
+   "about": [
+    "Find your way around a long XML file without scrolling through thousands of lines. Search for a tag, an attribute or some text and the matches are highlighted."
+   ],
+   "faqs": [
+    {
+     "q": "How do I open an XML file from my computer?",
+     "a": "Open it in a text editor, copy everything and paste it here. The text stays in your browser."
+    }
+   ],
+   "seo_title": "XML Viewer – Open XML as a Tree Online Free",
+   "seo_description": "View XML as a tree with attributes, counts and search. Expand only what you need and find a tag or value fast. Free, with nothing uploaded.",
+   "short": "Explore XML as a tree, with attributes, counts and search."
+  },
+  "xpath-query": {
+   "path": "/xml/xpath-query",
+   "about": [
+    "Write an expression, see what it finds and adjust it before you put it in your code. The sample shows how to filter books by price."
+   ],
+   "faqs": [
+    {
+     "q": "Why does my expression find nothing?",
+     "a": "Check spelling and capital letters first. If the XML uses a namespace (an xmlns attribute), a plain name such as //item may not match; try //*[local-name()='item']."
+    }
+   ],
+   "seo_title": "XPath Tester – Run XPath Queries on XML Online Free",
+   "seo_description": "Test an XPath 1.0 expression on your own XML and see every match with a count. Good for scraping, testing and integration work. Runs in your browser.",
+   "short": "Try an XPath 1.0 expression on your XML and see what it matches.",
+   "example": "//book[price > 10]/title/text() lists the titles of all books that cost more than 10."
+  },
+  "xsd-validator": {
+   "path": "/xml/xsd-validator",
+   "about": [
+    "An XML file can be written correctly and still be wrong for the system that receives it. This tool compares it with the schema you were given and lists what doesn't fit."
+   ],
+   "faqs": [
+    {
+     "q": "My schema imports another file. Will that work?",
+     "a": "Remote imports and includes are switched off for safety. Put the definitions you need into one schema and paste that."
+    }
+   ],
+   "seo_title": "XSD Validator – Validate XML Against a Schema Free",
+   "seo_description": "Check XML against an XSD schema and get each error with its line and column. Checked in memory and not stored. Free online tool, no sign-up needed.",
+   "short": "Check XML against an XSD schema and see every error."
+  },
+  "word-to-pdf": {
+   "path": "/convert/word-to-pdf",
+   "about": [
+    "Send a PDF when the layout shouldn't change: a resume, letter, assignment or quotation. The reader doesn't need Word, and can't change the wording by accident.",
+    "Look through the PDF before you send it. If your document uses a font that our server doesn't have, a similar one takes its place and a line may break in a different spot."
+   ],
+   "faqs": [
+    {
+     "q": "Why does the PDF look a little different from Word?",
+     "a": "Usually because of a missing font. Use common fonts such as Arial or Times New Roman, or embed fonts when you save the document in Word."
+    },
+    {
+     "q": "Can I convert several documents into one PDF?",
+     "a": "Yes, in two steps: convert each file, then join them with Merge PDF. The workflow \"Word files to one PDF\" does both, with a free account."
+    },
+    {
+     "q": "Can I convert a document that has a password?",
+     "a": "Remove the password in Word first and save a copy. Locked documents can't be opened here."
+    }
+   ],
+   "seo_title": "Word to PDF – Convert DOCX and DOC to PDF Free",
+   "seo_description": "Turn a Word document into a PDF that is ready to send or print. Works with DOCX, DOC, ODT and RTF files. Free online, with no Word licence needed.",
+   "short": "Turn Word and other text documents into PDF. Works with DOCX, DOC, ODT and RTF.",
+   "example": "Turn resume.docx into resume.pdf, check that it still fits on one page, and attach the PDF to your application."
+  },
+  "excel-to-pdf": {
+   "path": "/convert/excel-to-pdf",
+   "about": [
+    "Share a price list, invoice or report that nobody can change by accident. The PDF follows the print settings saved in your file, so spend a minute on those first.",
+    "In Excel, open Page Layout, choose Landscape for wide tables and set Width to 1 page. Save the file, then convert it."
+   ],
+   "faqs": [
+    {
+     "q": "Why are my columns cut across pages?",
+     "a": "The sheet is wider than the paper. Set Width to 1 page in Excel's Page Layout tab, save, and convert again."
+    },
+    {
+     "q": "Can I convert only part of a sheet?",
+     "a": "Yes. Select the cells in Excel, set them as the print area, save the file and convert it."
+    },
+    {
+     "q": "Will the formulas be visible?",
+     "a": "No. The PDF shows the results, just as a printed page would."
+    }
+   ],
+   "seo_title": "Excel to PDF – Convert XLSX and XLS to PDF Free",
+   "seo_description": "Turn an Excel sheet into a PDF for sharing or printing. Works with XLSX, XLS and ODS. Includes tips to stop columns running onto extra pages. Free.",
+   "short": "Turn Excel sheets into PDF. Works with XLSX, XLS and ODS.",
+   "example": "A 12-column sheet runs over two pages in portrait. Set it to landscape and one page wide, and the same sheet fits on one."
+  },
+  "powerpoint-to-pdf": {
+   "path": "/convert/powerpoint-to-pdf",
+   "about": [
+    "Send a PDF of your slides so they look the same on every device. It is also the safer choice for printing handouts or uploading an assignment.",
+    "Animations and videos can't be stored in the PDF. If a slide builds up in steps, check that its final state is readable."
+   ],
+   "faqs": [
+    {
+     "q": "The PDF is too big to email. What can I do?",
+     "a": "Slides full of photos make large files. Run the PDF through Compress PDF and choose Recommended or a target size."
+    },
+    {
+     "q": "Why did some text move?",
+     "a": "A font in your slides may not be on our server. Use common fonts, or embed the fonts when you save in PowerPoint."
+    },
+    {
+     "q": "Are speaker notes included?",
+     "a": "Expect the slides only. If you need the notes as well, print the notes pages to PDF from PowerPoint."
+    }
+   ],
+   "seo_title": "PowerPoint to PDF – Convert PPTX and PPT Free Online",
+   "seo_description": "Turn slides into a PDF that opens on any phone or computer, one slide per page. Works with PPTX, PPT and ODP. Free, with no PowerPoint needed.",
+   "short": "Turn PowerPoint slides into a PDF, one slide per page. Works with PPTX, PPT and ODP.",
+   "example": "Your 18-slide class presentation becomes an 18-page PDF that classmates can open on their phones."
+  },
+  "html-to-pdf": {
+   "path": "/convert/html-to-pdf",
+   "about": [
+    "Make a printable invoice, report or certificate from HTML you already have. CSS print rules work, so you control page breaks and margins from your own file."
+   ],
+   "faqs": [
+    {
+     "q": "Why is my picture missing?",
+     "a": "Only pictures stored inside the HTML file are shown. Turn them into data: addresses first, for example with a Base64 tool that accepts files."
+    }
+   ],
+   "seo_title": "HTML to PDF – Convert an HTML File with CSS Free",
+   "seo_description": "Convert an HTML file to PDF with its styles and print rules. Choose paper size, orientation and margins. Good for invoices and reports. Free online.",
+   "short": "Turn an HTML file into a PDF, with its styles and print rules.",
+   "example": "@page { size: A4; margin: 20mm } in your CSS sets the paper and margins, whatever you choose on this page."
+  },
+  "weblink-to-pdf": {
+   "path": "/convert/weblink-to-pdf",
+   "about": [
+    "Keep a copy of an article, notice or order page that may change later. Paste the address, choose the paper size and download the PDF."
+   ],
+   "faqs": [
+    {
+     "q": "What can I do if the PDF is empty?",
+     "a": "The page probably builds its content with JavaScript, which isn't run here. Open it in your browser and use Print, then Save as PDF."
+    }
+   ],
+   "seo_title": "Web Page to PDF – Save Any Public Link as PDF",
+   "seo_description": "Paste a link and save the web page as a PDF. Best for articles, notices and recipes. Choose paper size and margins. Free with a verified account.",
+   "short": "Save a public web page as a PDF. Best for articles and other simple pages."
+  },
+  "text-to-pdf": {
+   "path": "/convert/text-to-pdf",
+   "about": [
+    "Make notes, logs or code easy to print and share. Text is set in even-width letters, so columns lined up with spaces stay lined up in English text."
+   ],
+   "faqs": [
+    {
+     "q": "Can I choose the font or add headings?",
+     "a": "No. This tool keeps things plain. For styled documents, write in Word or HTML and convert that."
+    }
+   ],
+   "seo_title": "Text to PDF – Convert TXT Files to PDF Free Online",
+   "seo_description": "Turn a plain .txt file into a clean A4 PDF. Long lines are wrapped, and Hindi, Tamil, Arabic, Chinese and other scripts are supported. Free to use.",
+   "short": "Turn a plain .txt file into a clean A4 PDF, in any language."
+  },
+  "base64-encoder": {
+   "path": "/developer/base64-encoder",
+   "about": [
+    "Base64 writes data using plain letters and digits, so it can travel through systems that only accept text. You will meet it in API headers, email and data: addresses."
+   ],
+   "faqs": [
+    {
+     "q": "Does Base64 keep my text secret?",
+     "a": "No. Anyone can decode it in a second. Use encryption if the text must stay private."
+    },
+    {
+     "q": "What do the = signs at the end mean?",
+     "a": "They fill up the last group of characters. Keep them, because some decoders fail without them."
+    }
+   ],
+   "seo_title": "Base64 Encode and Decode Online – Free, UTF-8 Safe",
+   "seo_description": "Encode text to Base64 or decode it back. Works with Hindi, accents and emoji. Free, and it runs in your browser, so nothing you paste is uploaded.",
+   "short": "Turn text into Base64, or decode it back.",
+   "example": "Hello becomes SGVsbG8="
+  },
+  "url-encoder": {
+   "path": "/developer/url-encoder",
+   "about": [
+    "Spaces, & and other signs have a special meaning in a web address. Encode a search term or a name before you add it to a link, so the link doesn't break."
+   ],
+   "faqs": [
+    {
+     "q": "Why do I sometimes see + instead of %20?",
+     "a": "Older web forms write a space as +. Both appear in the part of an address after the question mark; elsewhere use %20."
+    }
+   ],
+   "seo_title": "URL Encode and Decode Online – Free Tool",
+   "seo_description": "Make text safe to put in a web address, or turn %20 and other codes back into normal characters. Free, and it runs in your browser with no upload.",
+   "short": "Make text safe for a web address, or decode it back.",
+   "example": "tea & coffee becomes tea%20%26%20coffee"
+  },
+  "html-escape": {
+   "path": "/developer/html-escape",
+   "about": [
+    "Paste a code sample here before you put it in a blog post or help page. The browser will then show the tags instead of acting on them."
+   ],
+   "faqs": [
+    {
+     "q": "Does this protect my site from attacks?",
+     "a": "Escaping is part of the answer, but do it in your own code each time you show text from users. Pasting text here can't protect a live site."
+    }
+   ],
+   "seo_title": "HTML Escape and Unescape Online – Free Tool",
+   "seo_description": "Turn <, >, & and quotes into HTML entities so that code shows as text on a page, or change entities back. Free, and it runs in your browser.",
+   "short": "Show HTML code as text on a page, or turn entities back into characters.",
+   "example": "<b>Hi</b> becomes &lt;b&gt;Hi&lt;/b&gt;"
+  },
+  "uuid-generator": {
+   "path": "/developer/uuid-generator",
+   "about": [
+    "Get unique IDs for database rows, test data or file names. They are made on your own device and aren't recorded anywhere."
+   ],
+   "faqs": [
+    {
+     "q": "Can two UUIDs be the same?",
+     "a": "In theory, yes, but a version 4 UUID has 122 random bits, so the chance is too small to matter in practice."
+    }
+   ],
+   "seo_title": "UUID Generator – Create Up to 1,000 v4 UUIDs Free",
+   "seo_description": "Generate random version 4 UUIDs in bulk, up to 1,000 at a time. Copy the list or save a text file. Free, made in your browser and never stored.",
+   "short": "Make random version 4 UUIDs, up to 1,000 at a time."
+  },
+  "hash-generator": {
+   "path": "/developer/hash-generator",
+   "about": [
+    "A hash is a fingerprint of some text. The same text always gives the same hash, and a tiny change gives a completely different one, so you can tell whether two texts match."
+   ],
+   "faqs": [
+    {
+     "q": "Can a hash be turned back into the text?",
+     "a": "Not directly. But short or common texts can be guessed by trying many of them, so a plain hash isn't a safe way to store passwords."
+    },
+    {
+     "q": "Why doesn't my hash match someone else's?",
+     "a": "Look for an extra space or a line break at the end. Even one invisible character changes the whole hash."
+    }
+   ],
+   "seo_title": "SHA-256 Hash Generator – SHA-1, SHA-384, SHA-512 Free",
+   "seo_description": "Create SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text as you type. Free, and it runs in your browser, so the text is never uploaded.",
+   "short": "Get the SHA-1, SHA-256, SHA-384 and SHA-512 hash of any text."
+  },
+  "timestamp-converter": {
+   "path": "/developer/timestamp-converter",
+   "about": [
+    "Read the times in logs, databases and API responses. The tool shows Indian time next to UTC, so you don't have to add five and a half hours yourself."
+   ],
+   "faqs": [
+    {
+     "q": "How do I know if my number is in seconds or milliseconds?",
+     "a": "Current times have 10 digits in seconds and 13 digits in milliseconds. The tool works it out from the length."
+    }
+   ],
+   "seo_title": "Unix Timestamp Converter – IST, UTC and ISO 8601",
+   "seo_description": "Convert a Unix timestamp to a date in IST, UTC and your own time zone, or turn a date into a timestamp. Reads seconds and milliseconds. Free online.",
+   "short": "Turn a Unix timestamp into a date in IST and UTC, or go the other way.",
+   "example": "0 is 1 January 1970, 00:00 UTC, which is 05:30 in India."
+  },
+  "qr-code-generator": {
+   "path": "/codes/qr-code-generator",
+   "about": [
+    "Put a QR code on a menu, poster, visiting card or shop counter. Choose what it should do, fill in the details and download it as a picture for screens or a sharp SVG for printing.",
+    "The details are stored in the code itself. It doesn't pass through our website and doesn't stop working after a trial, but it can't be changed once it is printed."
+   ],
+   "faqs": [
+    {
+     "q": "How do I make a UPI QR code?",
+     "a": "Choose UPI payment, enter the UPI ID and payee name, and add an amount if it is fixed. Scan it with your own UPI app and check the name before you print it."
+    },
+    {
+     "q": "How big should I print it?",
+     "a": "A common rule of thumb is one tenth of the scanning distance: about 3 cm wide for a scan from 30 cm. Test it on paper before you print many copies."
+    },
+    {
+     "q": "Why won't my phone read the code?",
+     "a": "The usual reasons are low contrast, a missing white border or too much text in the code. Use dark on light and keep the content short."
+    }
+   ],
+   "seo_title": "Free QR Code Generator – Link, Wi-Fi, UPI, Contact",
+   "seo_description": "Make a QR code for a link, Wi-Fi, contact card, email, phone or UPI payment. Download it as PNG or SVG for print. Free, and made in your browser.",
+   "short": "Make a QR code for a link, Wi-Fi, contact card, UPI payment and more. Save it as PNG or SVG.",
+   "example": "For guests, choose Wi-Fi and enter the network name and password. They scan the code and join without typing anything."
+  },
+  "secure-qr-code": {
+   "path": "/codes/secure-qr-code",
+   "about": [
+    "Share a door code, a note or a Wi-Fi password in a public place, and only people with the password can read it. The message is encrypted on your device before the QR code is made."
+   ],
+   "faqs": [
+    {
+     "q": "What should I not put in it?",
+     "a": "Avoid anything that would cause real harm if the password were guessed, such as bank logins. Anyone who photographs the code can keep trying passwords."
+    }
+   ],
+   "seo_title": "Password-Protected QR Code Generator – Free Online",
+   "seo_description": "Make a QR code that shows its message only after the right password. Encrypted on your own device with AES-256. Free, and nothing is stored.",
+   "short": "Make a QR code whose message opens only with a password."
+  },
+  "barcode-generator": {
+   "path": "/codes/barcode-generator",
+   "about": [
+    "Print labels for stock, files, cartons or shop products. Choose the barcode type your scanner or customer expects, type the number and download it."
+   ],
+   "faqs": [
+    {
+     "q": "Can I invent an EAN number for my product?",
+     "a": "Not for products sold through shops or marketplaces. Those numbers come from GS1. For stock labels inside your own business, use Code 128 with your own numbers."
+    },
+    {
+     "q": "Which file should I give to a printer?",
+     "a": "SVG, because it stays sharp at any size. Don't squeeze or stretch the barcode, and leave white space on both sides."
+    }
+   ],
+   "seo_title": "Barcode Generator – EAN-13, UPC, Code 128 Free Online",
+   "seo_description": "Create EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF-14 and other barcodes. The check digit is worked out for you. Save as PNG or SVG for print, free.",
+   "short": "Make EAN-13, UPC-A, Code 128, ITF-14 and other barcodes, as PNG or SVG."
+  },
+  "unit-converter": {
+   "path": "/calculators/unit-converter",
+   "about": [
+    "Type one value and see it in every unit of the same kind. It covers everyday units and those used for land, grain and gold in India."
+   ],
+   "faqs": [
+    {
+     "q": "Why isn't bigha included?",
+     "a": "The size of a bigha changes from state to state, so one number would be wrong for many people. Check your local value and convert it from square feet or square yards."
+    }
+   ],
+   "seo_title": "Unit Converter – Length, Area, Weight, Gaj, Tola, Guntha",
+   "seo_description": "Convert cm to inches, sq ft to sq m, kg to pounds, °C to °F and more. Includes Indian units such as gaj, guntha, cent, quintal and tola. Free online.",
+   "short": "Convert length, area, weight, temperature and more, including Indian units such as gaj, guntha and tola.",
+   "example": "1 inch = 2.54 cm. 1 sq yard (gaj) = 9 sq ft. 1 guntha = 121 sq yards. 1 quintal = 100 kg."
+  },
+  "cbm-calculator": {
+   "path": "/calculators/cbm-calculator",
+   "about": [
+    "Couriers and freight companies charge for space as well as weight. Enter each carton size once with the number of boxes, and you get the total volume and the weight you are likely to be billed for."
+   ],
+   "faqs": [
+    {
+     "q": "How is CBM calculated?",
+     "a": "Multiply length, width and height in metres, then multiply by the number of boxes. One CBM is about 35.31 CFT."
+    },
+    {
+     "q": "What is chargeable weight?",
+     "a": "The higher of the actual weight and the volumetric weight. Ask your carrier which divisor it uses, because that changes the result."
+    }
+   ],
+   "seo_title": "CBM Calculator – CFT, Volumetric Weight and Area Free",
+   "seo_description": "Work out CBM, CFT and chargeable weight for cartons in cm, mm, inches or feet. Set the courier divisor to 5000 or 6000. Also finds floor and plot area.",
+   "short": "Work out CBM, CFT and volumetric weight for cartons, and the area of a room or plot.",
+   "example": "10 cartons of 60 × 40 × 40 cm make 0.96 CBM, or about 33.9 CFT. With a divisor of 5000, the volumetric weight is 192 kg."
+  },
+  "currency-converter": {
+   "path": "/calculators/currency-converter",
+   "about": [
+    "Get a quick idea of what a price or payment is worth in another currency. The date of the rate is always shown, so you know how fresh it is."
+   ],
+   "faqs": [
+    {
+     "q": "Why does my bank give me less?",
+     "a": "Banks and cards add their own margin and fees to the market rate. Ask for the final amount before you agree to a transfer."
+    },
+    {
+     "q": "Do the rates change during the day?",
+     "a": "No. They are published once each working day, so weekends and holidays show the last published rate."
+    }
+   ],
+   "seo_title": "Currency Converter – INR to USD, EUR and 30 Currencies",
+   "seo_description": "Convert rupees, dollars, euros, pounds and about 30 currencies at the European Central Bank's daily rates. See the rate and its date. Free online.",
+   "short": "Convert rupees and about 30 other currencies at the European Central Bank's daily rates."
+  },
+  "create-zip": {
+   "path": "/archive/create-zip",
+   "about": [
+    "Send one attachment instead of many. A ZIP keeps a set of documents or photos together, and the receiver can open it on almost any device."
+   ],
+   "faqs": [
+    {
+     "q": "Will the ZIP be much smaller than my files?",
+     "a": "Text files shrink well. Photos and PDFs are already compressed, so they hardly change. Use Compress image or Compress PDF for those."
+    }
+   ],
+   "seo_title": "Create ZIP File Online – Combine 20 Files Free",
+   "seo_description": "Put up to 20 files into one ZIP that is easy to email or upload. Works with PDFs, photos, Office files and text. Free, with nothing to install.",
+   "short": "Put up to 20 files into one ZIP."
+  },
+  "extract-zip": {
+   "path": "/archive/extract-zip",
+   "about": [
+    "Unpack a ZIP on a phone, a Chromebook or a work computer where you can't install software. You see the list of files and take only the ones you want."
+   ],
+   "faqs": [
+    {
+     "q": "Is it safe to open a ZIP from an unknown sender?",
+     "a": "Be careful. Uploads are scanned for malware, but no scanner catches everything. If you didn't expect the file, ask the sender before you open what is inside."
+    }
+   ],
+   "seo_title": "Extract ZIP Online – Open ZIP Files Free",
+   "seo_description": "Open a ZIP file in your browser and download just the files you need. Handy on phones and shared computers. Up to 200 files, free to use.",
+   "short": "Open a ZIP and download the files you need."
+  },
+  "extract-7z": {
+   "path": "/archive/extract-7z",
+   "about": [
+    "Many devices can't open .7z files on their own. Add the archive here and download what is inside, one file at a time."
+   ],
+   "faqs": [
+    {
+     "q": "Why was my archive refused?",
+     "a": "It may be password-protected, damaged, or over the limit of 200 files or 200 MB unpacked. Open those with 7-Zip on a computer."
+    }
+   ],
+   "seo_title": "Extract 7z Files Online – No 7-Zip Needed, Free",
+   "seo_description": "Open a .7z archive online and download its files without installing 7-Zip. Works on phones and computers. Up to 200 files and 200 MB unpacked. Free.",
+   "short": "Open a .7z archive without installing 7-Zip."
+  },
+  "extract-rar": {
+   "path": "/archive/extract-rar",
+   "about": [
+    "Open a RAR on a phone or on a computer where you can't install WinRAR. Add the file and download what you need from the list."
+   ],
+   "faqs": [
+    {
+     "q": "My file ends in .part1.rar. Will it work?",
+     "a": "No. That is one piece of a set, and all the pieces are needed together. Join them with WinRAR or 7-Zip on a computer."
+    }
+   ],
+   "seo_title": "Extract RAR Files Online – No WinRAR Needed, Free",
+   "seo_description": "Open RAR4 and RAR5 archives online and download the files inside. No WinRAR and nothing to install. Up to 200 files and 200 MB unpacked. Free.",
+   "short": "Open a RAR file without WinRAR. Works with RAR4 and RAR5."
+  },
+  "text-compare": {
+   "path": "/archive/text-compare",
+   "about": [
+    "Check what somebody changed in a contract clause, an essay or a list. Paste both versions and the changed lines stand out."
+   ],
+   "faqs": [
+    {
+     "q": "Can I compare two Word or PDF files?",
+     "a": "Copy the text out of each file and paste it here. For PDFs, PDF to text gives you clean text to copy."
+    },
+    {
+     "q": "Why is a whole line marked when I changed one word?",
+     "a": "The tool compares line by line, so an edited line shows once as removed and once as added."
+    }
+   ],
+   "seo_title": "Text Compare – Find Differences Between Two Texts Free",
+   "seo_description": "Compare two versions of a text line by line, with additions in green and deletions in red. Free, and it runs in your browser with no upload needed.",
+   "short": "Compare two texts and see which lines changed."
+  },
+  "word-counter": {
+   "path": "/archive/word-counter",
+   "about": [
+    "Stay within the limit for an essay, a statement of purpose, an application answer or a social media post. The numbers change as you write."
+   ],
+   "faqs": [
+    {
+     "q": "Do spaces count as characters?",
+     "a": "Some forms count them and some don't. Both numbers are shown, so you can use the one that your form asks for."
+    },
+    {
+     "q": "Why is my count different from Word?",
+     "a": "Programs treat hyphens, symbols and numbers in slightly different ways. If the limit is strict, stay a few words below it."
+    }
+   ],
+   "seo_title": "Word Counter – Count Words and Characters Free Online",
+   "seo_description": "Count words, characters, sentences, paragraphs and reading time as you type. Good for essays, SOPs and posts. Free, and your text isn't uploaded.",
+   "short": "Count words, characters, sentences and reading time as you type."
+  },
+  "line-sorter": {
+   "path": "/archive/line-sorter",
+   "about": [
+    "Put names, keywords or product codes in order without opening a spreadsheet. Paste one item per line and choose how to sort."
+   ],
+   "faqs": [
+    {
+     "q": "How do I sort and remove repeats?",
+     "a": "Sort the list here, then paste it into Remove duplicate lines."
+    }
+   ],
+   "seo_title": "Sort Lines Alphabetically Online – Free List Sorter",
+   "seo_description": "Sort a list from A to Z, Z to A, by number or by length, or reverse it. Paste, sort and copy. Free, and it runs in your browser with no upload.",
+   "short": "Sort a list alphabetically, by number or by length.",
+   "example": "item 10, item 2, item 1 sorted A to Z becomes item 1, item 2, item 10."
+  },
+  "remove-duplicate-lines": {
+   "path": "/archive/remove-duplicate-lines",
+   "about": [
+    "Clean up a list of emails, names, keywords or codes that was put together from several places. The order of the remaining lines doesn't change."
+   ],
+   "faqs": [
+    {
+     "q": "Why are two lines that look the same both kept?",
+     "a": "One may have different capital letters or an invisible character. Switch on Ignore case and try again."
+    }
+   ],
+   "seo_title": "Remove Duplicate Lines Online – Free List Cleaner",
+   "seo_description": "Delete repeated lines from a list and keep the first of each. Ignore capital letters if you like, and see how many were removed. Free, no upload.",
+   "short": "Delete repeated lines from a list and keep the first of each.",
+   "example": "apple, mango, apple, banana becomes apple, mango, banana."
+  },
+  "case-converter": {
+   "path": "/archive/case-converter",
+   "about": [
+    "Fix text that was typed with Caps Lock on, tidy up headings or name variables in code. Paste it, choose a style and copy the result."
+   ],
+   "faqs": [
+    {
+     "q": "Why did \"PDF\" turn into \"Pdf\"?",
+     "a": "Title Case puts every letter in lower case first and then raises the first one. Correct short forms and brand names by hand."
+    }
+   ],
+   "seo_title": "Case Converter – UPPERCASE, lowercase, Title Case Free",
+   "seo_description": "Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, instant and done entirely in your browser.",
+   "short": "Change text to UPPERCASE, lowercase, Title Case, camelCase and more.",
+   "example": "hello world example becomes Hello World Example in Title Case and helloWorldExample in camelCase."
+  }
+ },
+ "hold_until_target_kb_is_live": {
+  "tools": {
+   "compress-image": {
+    "about": [
+     "Online forms often want a photo or signature below a fixed size. Choose the target size, type the limit in KB, and check the result before you upload it.",
+     "No fixed limit? Use the quality setting instead and start at 75. If the file is still too big, reduce the width with Resize image."
+    ],
+    "faqs": [
+     {
+      "q": "How do I compress a photo to 20 KB?",
+      "a": "Choose the target size and type 20. If the photo looks rough, first reduce its width to the number of pixels the form asks for, then compress the resized picture."
+     },
+     {
+      "q": "Why does the form say my file is too small?",
+      "a": "Some forms also have a lower limit. Type a target close to the upper limit, or start from a larger picture."
+     },
+     {
+      "q": "Which KB limit applies to my exam?",
+      "a": "Check the official notification for your exam and year. Limits differ between exams and can change."
+     }
+    ],
+    "seo_title": "Compress Image to 20 KB, 50 KB or Any Size – Free",
+    "seo_description": "Reduce a photo or signature to the KB a form asks for, such as 20 KB or 50 KB, or set the quality yourself. Up to 20 JPG, PNG or WebP files at once.",
+    "short": "Make a photo smaller. Type the size you need in KB, or choose the quality yourself.",
+    "example": "A form accepts signatures of up to 20 KB. Crop the photo close to the signature, type 20 as the target, and check that the lines are still clear."
+   }
+  },
+  "guides": [
+   "compress-photo-signature-for-exam-forms"
+  ]
+ },
+ "guides_index": {
+  "seo_title": "Guides – PDF, Photo, QR and JSON Help | KnowledgeCrate",
+  "h1": "Guides",
+  "seo_description": "Short, practical guides: get a PDF under 200 KB, prepare photos for forms, hide private details, make a UPI QR code, fix broken JSON and more.",
+  "short": "Short, step-by-step help for everyday file jobs. Each guide uses free tools on this site."
+ },
+ "guides": [
+  {
+   "slug": "compress-photo-signature-for-exam-forms",
+   "path": "/guides/compress-photo-signature-for-exam-forms",
+   "seo_title": "How to Compress a Photo and Signature for Exam Forms",
+   "h1": "How to get your photo and signature to the right KB for an exam form",
+   "seo_description": "Resize your photo and signature to the pixels and KB an online exam form asks for, step by step, and fix the errors that stop uploads. Free tools.",
+   "tools": [
+    "crop-image",
+    "resize-image",
+    "compress-image",
+    "png-to-jpg",
+    "image-dimensions"
+   ],
+   "body_markdown": "Exam and job portals refuse a photo when its file is too big, too small or the wrong type. You can fix all three in a few minutes.\n\n## Before you start\n\nOpen the official notification for your exam and write down five things: file type, photo size in KB, signature size in KB, width and height, and any rule about background or date. Limits differ between exams and change from year to year, so don't rely on numbers from an old video or another website.\n\n## Prepare the photo\n\n1. Start with the original photo, not one that was forwarded on a chat app. Chat apps shrink pictures, and that detail can't be brought back.\n2. Open [Crop image](/image/crop-image) and cut the photo to the shape the form asks for.\n3. Open [Resize image](/image/resize-image) and type the width in pixels. Leave the height at 0 so the face isn't stretched.\n4. Open [Compress image](/image/compress-image), choose the target size and type the upper limit in KB.\n5. Check that the photo is still clear, then upload it.\n\nIf the form gives the size in centimetres, use this sum: pixels = centimetres ÷ 2.54 × dpi. A width of 3.5 cm at 200 dpi is about 276 pixels.\n\n## Prepare the signature\n\n1. Sign with a dark pen on plain white paper.\n2. Take the photo from straight above, in daylight, without a shadow.\n3. Crop close to the signature, so that no pixels are wasted on empty paper.\n4. Resize it, then compress it to the limit for signatures, which is often lower than the one for photos.\n\n## If the form still refuses the file\n\n- **\"Invalid file type\":** many forms accept only .jpg. Convert the picture with [PNG to JPG](/image/png-to-jpg). Renaming the file isn't enough.\n- **\"File too small\":** some forms also have a lower limit. Use a larger width or a higher quality.\n- **\"Invalid dimensions\":** check the real width and height with [Image dimensions](/image/image-dimensions).\n- **The photo looks blurred:** go back to the original and compress it once. Compressing the same file again and again makes it worse.\n\nKeep the final photo and signature in a folder until the exam process is over. You may need the same files for a correction window or the next stage.",
+   "publish": false
+  },
+  {
+   "slug": "compress-pdf-to-200kb",
+   "path": "/guides/compress-pdf-to-200kb",
+   "seo_title": "How to Compress a PDF to 200 KB or 100 KB for Upload",
+   "h1": "How to compress a PDF to 200 KB, 100 KB or any limit",
+   "seo_description": "Bring a PDF under a form's KB limit without making it unreadable. Steps, settings and what to do when the file won't get any smaller. Free tool.",
+   "tools": [
+    "compress-pdf",
+    "delete-pages",
+    "jpg-to-pdf",
+    "split-pdf"
+   ],
+   "body_markdown": "Many admission, job and government forms set a limit such as 100 KB, 200 KB or 2 MB for each document. Here is how to get under it and keep the document readable.\n\n## The quick way\n\n1. Open [Compress PDF](/pdf/compress-pdf) and add your file.\n2. Under Compression, choose **Target file size**.\n3. Type the limit in KB. For 2 MB, type 2000 to stay safely below it.\n4. Press Compress PDF and read the note under the result. It shows the new size and how far the pictures were reduced.\n5. Open the file and check names, numbers, stamps and signatures before you upload it.\n\n## Why some PDFs hardly shrink\n\nPictures take up most of the space in a large PDF, so a scan or a file full of photos can shrink a lot. A document that is mostly text is already small. If the target can't be reached, you get the smallest readable version and a note that says so.\n\n## When it is still too big\n\n- **Remove pages you don't need.** Blank backs of scanned pages add up. Use [Delete pages](/pdf/delete-pages).\n- **Scan again with lighter settings.** Choose greyscale or black and white and 150 dpi. Colour scans at 600 dpi are far larger than a form needs.\n- **Crop photos before you make the PDF.** A picture of a certificate shouldn't include the table around it. Make the PDF again with [JPG to PDF](/pdf/jpg-to-pdf).\n- **Send it in parts.** If the form allows several files, use [Split PDF](/pdf/split-pdf).\n\n## Which setting should I choose?\n\n| Your need | Setting |\n|---|---|\n| A form gives a limit in KB | Target file size |\n| Email or reading on a screen | Recommended (150 dpi) |\n| The smallest file, and pictures don't matter | Strong (72 dpi) |\n| The PDF will be printed | Light (300 dpi) |\n\nOne last tip: always compress from the original. If you compress a file that was already compressed, you lose quality twice and save very little.",
+   "publish": true
+  },
+  {
+   "slug": "combine-certificates-into-one-pdf",
+   "path": "/guides/combine-certificates-into-one-pdf",
+   "seo_title": "How to Combine Certificates and Marksheets into One PDF",
+   "h1": "How to combine certificates and marksheets into one PDF",
+   "seo_description": "Join photos and PDFs of your documents into one clean, ordered file for an admission or job form, then bring it under the size limit. Step by step.",
+   "tools": [
+    "images-to-pdf",
+    "merge-pdf",
+    "rotate-pdf",
+    "page-numbers-pdf",
+    "compress-pdf"
+   ],
+   "body_markdown": "Colleges and employers often ask for all your documents in one PDF. If some of yours are photos and others are already PDFs, follow this order.\n\n## 1. Photograph the paper documents well\n\nLay the paper flat near a window and hold the phone straight above it. Keep all four corners in the picture and avoid shadows. Then cut away the table with [Crop image](/image/crop-image).\n\n## 2. Turn the photos into a PDF\n\nOpen [Images to PDF](/pdf/images-to-pdf), add up to 20 pictures and drag them into order. Choose A4 so that every page has the same size. iPhone photos in HEIC format work too.\n\n## 3. Join it with your other PDFs\n\nOpen [Merge PDF](/pdf/merge-pdf) and add the new PDF along with the ones you already had. The file at the top of the list comes first. If the form gives an order, follow it. If it doesn't, this one is easy for the reader:\n\n1. Identity proof\n2. Class 10 marksheet and certificate\n3. Class 12 marksheet and certificate\n4. Degree or diploma\n5. Experience letters and other certificates\n\nIf a file is refused because it has a password, remove the password first with [Unlock PDF](/pdf/unlock-pdf).\n\n## 4. Tidy up\n\n- Fix sideways pages with [Rotate PDF](/pdf/rotate-pdf).\n- For a long file, add numbers with [Add page numbers to PDF](/pdf/page-numbers-pdf), so you can write \"see page 6\" in your form.\n\n## 5. Bring it under the limit\n\nDo this last. Open [Compress PDF](/pdf/compress-pdf), choose **Target file size** and type the limit from the form.\n\n## Before you upload\n\nOpen the final file and go through every page. Check that names and marks are readable, nothing is missing, and there is no document in it that you weren't asked for. Use a clear file name, such as Asha-Rao-documents.pdf, unless the form tells you what to call it.",
+   "publish": true
+  },
+  {
+   "slug": "make-scanned-hindi-pdf-searchable",
+   "path": "/guides/make-scanned-hindi-pdf-searchable",
+   "seo_title": "How to Copy Text from a Scanned Hindi PDF (Free OCR)",
+   "h1": "How to copy and search text in a scanned Hindi PDF",
+   "seo_description": "Turn a scanned Hindi, Marathi or other Indian-language PDF into text you can search and copy. Steps, tips for better results and how to edit it.",
+   "tools": [
+    "ocr-pdf",
+    "pdf-to-text",
+    "pdf-to-word",
+    "split-pdf"
+   ],
+   "body_markdown": "If you can't select any words in a PDF, it is probably a scan: each page is just a photo. OCR reads the letters in that photo and adds real text to the page.\n\n## Steps\n\n1. Open [OCR PDF](/pdf/ocr-pdf) and add the scanned file.\n2. Choose the language of the document, such as Hindi. Marathi, Bengali, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and Malayalam are on the list too.\n3. Leave \"also contains English\" on if the page has English words, dates or reference numbers.\n4. Download the new PDF. It looks the same, but now you can search it and copy from it.\n\nThe free limit is 30 pages per file. For a longer document, cut it into parts with [Split PDF](/pdf/split-pdf) first.\n\n## Get the text out\n\n- For plain text to quote or translate, use [PDF to text](/pdf/pdf-to-text) on the new PDF.\n- To edit the document, use [PDF to Word](/pdf/pdf-to-word). You will need to arrange the layout again.\n\n## How to get better results\n\n- **Scan at 300 dpi.** Small matras are easily lost at lower settings.\n- **Keep the page straight.** Even a slight tilt causes mistakes.\n- **Use the first copy you can find.** A photocopy of a photocopy is hard for anyone to read.\n- **Choose the right language.** Hindi and Marathi share a script, but the tool uses the language to decide between similar words.\n\n## What OCR can't do\n\nIt doesn't read handwriting reliably, and it can confuse similar letters and digits. Compare every name, date, amount and case number with the original before you use the text in an application or legal paper.\n\n## If you can select the text but it pastes as nonsense\n\nSome older Hindi documents use fonts that store letters under the wrong codes. They look fine on the page but turn into random letters when you copy them. Save the pages as pictures with [PDF to images](/pdf/pdf-to-images), turn them back into a PDF with [Images to PDF](/pdf/images-to-pdf), and run OCR on that copy.",
+   "publish": true
+  },
+  {
+   "slug": "share-aadhaar-pan-safely",
+   "path": "/guides/share-aadhaar-pan-safely",
+   "seo_title": "How to Hide Aadhaar and PAN Numbers in a PDF Safely",
+   "h1": "How to hide Aadhaar, PAN and bank details before you share a PDF",
+   "seo_description": "Black out Aadhaar, PAN, phone and account numbers so that they can't be copied back. Why a drawn black box isn't enough, and how to check your file.",
+   "tools": [
+    "redact-pdf",
+    "protect-pdf",
+    "watermark-pdf",
+    "ocr-pdf"
+   ],
+   "body_markdown": "A rent agreement, bank statement or ID copy often shows more than the other person needs. Here is how to remove the extra details for good.\n\n## Why a black box isn't always enough\n\nIf you draw a black shape over a number in an ordinary editor, the number may still be in the file underneath. Anyone can select it, copy it and paste it somewhere else. Proper redaction deletes what is under the box.\n\n## Steps\n\n1. Keep your original PDF in a safe place. Redaction can't be undone.\n2. Open [Redact PDF](/pdf/redact-pdf) and add a copy.\n3. Tick **PAN, Aadhaar and card numbers** and, if needed, **Phone numbers** and **Email addresses**.\n4. Type any other words to hide, such as an account number or a house address. Separate them with commas.\n5. Drag boxes over photos, signatures and QR codes. An ID card's QR code can hold personal details too.\n6. Download the new file.\n\nIf the document is a scan, the search finds nothing because the page is a picture. Draw the boxes by hand, or run [OCR PDF](/pdf/ocr-pdf) first.\n\n## Check the result\n\n- Search the new PDF for the last four digits of the number you hid.\n- Try to select and copy the blacked-out area.\n- Read every page. Numbers printed in an unusual way may have been missed.\n\n## More ways to stay safe\n\n- **Share less.** Ask whether they need the whole document or just one page.\n- **Say what the copy is for.** Add a line such as \"Only for rent agreement, June 2027\" with [Add watermark to PDF](/pdf/watermark-pdf). It discourages misuse, though it can be removed.\n- **Lock the file.** Use [Protect PDF](/pdf/protect-pdf) and send the password separately.\n- **Use a masked Aadhaar.** UIDAI, which issues Aadhaar, offers a version that hides the first eight digits. Ask whether it will be accepted.\n\nIf a document is so sensitive that it shouldn't be uploaded to any website, redact it with software on your own computer instead.",
+   "publish": true
+  },
+  {
+   "slug": "send-confidential-pdf-to-client",
+   "path": "/guides/send-confidential-pdf-to-client",
+   "seo_title": "How to Send a Confidential PDF: Watermark and Password",
+   "h1": "How to prepare a confidential PDF before you send it to a client",
+   "seo_description": "Add a watermark, page numbers and a password to a quotation or report in the right order, or do all three in one run with a free workflow.",
+   "tools": [
+    "watermark-pdf",
+    "page-numbers-pdf",
+    "protect-pdf",
+    "stamp-pdf"
+   ],
+   "body_markdown": "A quotation or report looks more professional, and travels more safely, with three small additions: a watermark, page numbers and a password. The order matters, because a locked PDF can't be edited.\n\n## Do it step by step\n\n1. **Watermark.** Open [Add watermark to PDF](/pdf/watermark-pdf) and type CONFIDENTIAL or the client's name. An opacity of 20 to 40% keeps the page readable.\n2. **Page numbers.** Open [Add page numbers to PDF](/pdf/page-numbers-pdf) and choose \"Page 1 of 10\". The client can then see that no page is missing. Switch on \"Don't number the first page\" if there is a cover.\n3. **Password.** Open [Protect PDF](/pdf/protect-pdf) last and choose a long password.\n\n## Do it in one run\n\nWith a free account you can use the ready-made [workflow](/workflows) called \"Send to a client\". It adds the watermark, numbers the pages and locks the file, and you download it once. You type the password at each run, because it is never saved.\n\n## Send it the right way\n\n- Send the file and its password by different routes: the PDF by email and the password by phone or message.\n- Don't use a password that is easy to guess, such as the client's company name with 123.\n- Put the date or version in the file name, such as quotation-v2.pdf, so nobody works from an old copy.\n\n## What this protects, and what it doesn't\n\nThe password stops people who don't have it from opening the file. It doesn't stop the client from printing or forwarding the document once it is open. A watermark shows where a copy came from, but someone with a PDF editor can remove it.\n\nFor information that would cause serious harm if it leaked, agree on a secure way to share files and, if needed, a written confidentiality agreement.",
+   "publish": true
+  },
+  {
+   "slug": "make-upi-qr-code-for-shop",
+   "path": "/guides/make-upi-qr-code-for-shop",
+   "seo_title": "How to Make a UPI QR Code for Your Shop (Free)",
+   "h1": "How to make a UPI QR code for your shop counter",
+   "seo_description": "Create a printable UPI payment QR code with your UPI ID, test it safely and print it at the right size. Free, with no app and no sign-up needed.",
+   "tools": [
+    "qr-code-generator",
+    "barcode-generator"
+   ],
+   "body_markdown": "With a QR code on the counter, customers can pay by UPI without typing your UPI ID. You can make one yourself in a few minutes.\n\n## What you need\n\n- Your UPI ID, for example yourshop@bank. You will find it in the profile section of your UPI app.\n- The name that customers should see.\n- A printer, or a print shop that accepts SVG or PNG files.\n\n## Steps\n\n1. Open the [QR code generator](/codes/qr-code-generator) and choose **UPI payment**.\n2. Type the UPI ID and the payee name. Check every letter.\n3. Leave the amount empty if the customer should enter it. Fill it in only for a fixed price, such as an entry ticket.\n4. Choose high error correction if the code will stay on a counter, where it can get scratched or dirty.\n5. Download the SVG for a print shop, or the PNG for your own printer.\n\n## Test it before you print\n\nScan the code on your screen with a UPI app that belongs to someone else. Check the name it shows, pay ₹1 and make sure the money arrives in your account. Money sent to a wrong UPI ID is hard to get back, so don't skip this step.\n\n## Print it well\n\n- Use dark squares on a white background and leave a white border all around.\n- For a counter, make the code at least 3 to 4 cm wide. For a wall poster, make it larger: about one tenth of the distance people scan from.\n- Avoid shiny lamination under bright lights, because the reflection hides the code.\n- Print your shop name above the code so customers can compare it with the name in their app.\n\n## Stay safe\n\n- Look at the code every day. Fraudsters sometimes stick their own code over a shop's.\n- Check that the payment has arrived in your own app or bank message. Don't trust a screenshot.\n- You never need to scan a code or enter your UPI PIN to receive money.\n\nThis code belongs to you and doesn't expire, but it can't be edited. If your UPI ID changes, make and print a new one. For a sound box, business reports or higher limits, ask your bank or payment app about a merchant account.",
+   "publish": true
+  },
+  {
+   "slug": "fix-invalid-json-errors",
+   "path": "/guides/fix-invalid-json-errors",
+   "seo_title": "How to Fix Invalid JSON: 7 Common Errors with Examples",
+   "h1": "How to fix invalid JSON: seven common errors",
+   "seo_description": "See why JSON fails to parse and how to fix it: trailing commas, single quotes, missing quotes, comments, bad escapes and more, with examples.",
+   "tools": [
+    "json-validator",
+    "json-formatter",
+    "json-escape",
+    "json-compare"
+   ],
+   "body_markdown": "JSON is strict. A mistake that JavaScript or Python would forgive can stop an app from starting. Paste your text into the [JSON validator](/json/json-validator) to get the line and column, then compare it with this list.\n\n## 1. A comma after the last item\n\n```\n{\"name\": \"Asha\", \"age\": 30,}\n```\n\nRemove the last comma: `{\"name\": \"Asha\", \"age\": 30}`\n\n## 2. Single quotes\n\n```\n{'name': 'Asha'}\n```\n\nJSON accepts only double quotes: `{\"name\": \"Asha\"}`. You often see this when a Python dictionary is printed. Use `json.dumps(data)` instead of `str(data)`.\n\n## 3. Keys without quotes\n\n```\n{name: \"Asha\"}\n```\n\nThis works in JavaScript but not in JSON. Write `{\"name\": \"Asha\"}`.\n\n## 4. Comments\n\n```\n{\"port\": 8080 // web server\n}\n```\n\nStandard JSON has no comments. Remove them, or use a format such as JSONC only where your program supports it.\n\n## 5. True, None and other words from Python\n\n```\n{\"active\": True, \"note\": None}\n```\n\nJSON uses lower case and null: `{\"active\": true, \"note\": null}`. Values such as NaN and undefined aren't allowed either.\n\n## 6. Quotes and backslashes inside text\n\n```\n{\"path\": \"C:\\new\\file\"}\n```\n\nA backslash starts a special code, so write it twice: `{\"path\": \"C:\\\\new\\\\file\"}`. This one is sneaky, because `\\n` and `\\f` are valid codes: the JSON loads, but the path is wrong. [JSON escape](/json/json-escape) does the work for you.\n\n## 7. It isn't JSON at all\n\nIf the error is at line 1, column 1 and the text starts with `<`, your program received an HTML page, often an error or login page. Check the address, the login and the status code of the request before you look at the JSON.\n\n## When the error seems to be in the wrong place\n\nThe validator reports where reading failed, which can be just after the real mistake. If the line looks fine, look at the end of the line above for a missing comma, quote or bracket.\n\n## Avoid the problem next time\n\n- Let a library write the JSON. Don't build it by joining pieces of text.\n- Check JSON files automatically before you publish them.\n- After a fix, use [JSON compare](/json/json-compare) to make sure that nothing else changed.",
+   "publish": true
+  },
+  {
+   "slug": "convert-word-to-pdf-with-api",
+   "path": "/guides/convert-word-to-pdf-with-api",
+   "seo_title": "Convert Word to PDF with an API: Python and curl Guide",
+   "h1": "How to convert Word to PDF automatically with the KnowledgeCrate API",
+   "seo_description": "Convert DOCX files to PDF from your own code in three steps: start a job, check its state and download the PDF. With curl and Python examples.",
+   "tools": [
+    "word-to-pdf",
+    "merge-pdf",
+    "compress-pdf"
+   ],
+   "body_markdown": "If your program makes invoices or letters as Word files, it can turn them into PDFs without anyone opening a browser. This guide shows the whole process.\n\n## Get an API key\n\nCreate a free account, verify your email and make a key on your [account page](/account#api). The key is shown once. Keep it on your server in an environment variable, and never put it in a web page or public code.\n\n## The three steps\n\n1. Send the file and the tool name. You get a job with an id.\n2. Ask for the job until its state is COMPLETED or FAILED.\n3. Download the result.\n\n## With curl\n\n```\ncurl -s https://knowledgecrate.in/api/v1/jobs \\\n  -H \"Authorization: Bearer $KC_API_KEY\" \\\n  -F tool=word-to-pdf -F 'options={}' -F files=@invoice.docx\n\ncurl -s https://knowledgecrate.in/api/v1/jobs/JOB_ID \\\n  -H \"Authorization: Bearer $KC_API_KEY\"\n\ncurl -s -o invoice.pdf https://knowledgecrate.in/api/v1/jobs/JOB_ID/files/FILE_ID \\\n  -H \"Authorization: Bearer $KC_API_KEY\"\n```\n\n## With Python\n\n```\nimport os, time, requests\n\nAPI = \"https://knowledgecrate.in/api/v1\"\nHEADERS = {\"Authorization\": f\"Bearer {os.environ['KC_API_KEY']}\"}\n\ndef word_to_pdf(source, target, timeout=120):\n    with open(source, \"rb\") as f:\n        r = requests.post(f\"{API}/jobs\", headers=HEADERS,\n                          data={\"tool\": \"word-to-pdf\", \"options\": \"{}\"},\n                          files=[(\"files\", (os.path.basename(source), f))])\n    r.raise_for_status()\n    job = r.json()[\"job\"]\n    deadline = time.time() + timeout\n    while job[\"state\"] not in (\"COMPLETED\", \"FAILED\", \"CANCELLED\", \"EXPIRED\"):\n        if time.time() > deadline:\n            raise TimeoutError(\"The conversion took too long\")\n        time.sleep(2)\n        r = requests.get(f\"{API}/jobs/{job['id']}\", headers=HEADERS)\n        r.raise_for_status()\n        job = r.json()\n    if job[\"state\"] != \"COMPLETED\":\n        raise RuntimeError(job[\"error\"])\n    file_id = job[\"outputs\"][0][\"id\"]\n    r = requests.get(f\"{API}/jobs/{job['id']}/files/{file_id}\", headers=HEADERS)\n    r.raise_for_status()\n    with open(target, \"wb\") as out:\n        out.write(r.content)\n\nword_to_pdf(\"invoice.docx\", \"invoice.pdf\")\n```\n\n## Things to plan for\n\n- **Daily limit.** Each account has a number of API jobs per day. `GET /api/v1/quota` shows what is left.\n- **Error 429.** You reached a limit. Read the `Retry-After` header and wait that long.\n- **Download soon.** Results are deleted automatically, so save the PDF as soon as the job is done.\n- **Fonts.** Use common fonts in your template so that lines break where you expect.\n\n## Go further\n\nTo merge or compress the PDF afterwards, build a [workflow](/workflows) and run it as one job. On paid plans, a webhook can tell your program when a job is finished, so it doesn't have to keep asking. The [API page](/developers) lists every tool and option.",
+   "publish": true
+  },
+  {
+   "slug": "open-iphone-heic-photos-on-windows",
+   "path": "/guides/open-iphone-heic-photos-on-windows",
+   "seo_title": "How to Open iPhone HEIC Photos on Windows and Android",
+   "h1": "How to open and convert iPhone HEIC photos",
+   "seo_description": "Can't open a .heic photo? Convert it to JPG for free, turn several into one PDF, or set your iPhone to save new photos as JPG. Simple steps.",
+   "tools": [
+    "convert-image",
+    "images-to-pdf",
+    "compress-image"
+   ],
+   "body_markdown": "iPhones save photos in a format called HEIC. It keeps good quality in a small file, but some computers, websites and forms can't open it.\n\n## Convert HEIC to JPG\n\n1. Copy the photos to your computer, or stay on your phone.\n2. Open [Convert image](/image/convert-image) and add up to 20 photos.\n3. Choose **JPG** and start.\n4. Download the result. Several photos come together in one ZIP file.\n\nJPG opens almost everywhere. Choose PNG only if a website asks for it, because photos saved as PNG are much larger.\n\n## Put several photos into one PDF\n\nIf you photographed a document, you don't need to convert it first. Open [Images to PDF](/pdf/images-to-pdf), add the HEIC photos, put them in order and choose A4.\n\n## Make your iPhone save JPG from now on\n\nOn the iPhone, open **Settings**, then **Camera**, then **Formats**, and choose **Most Compatible**. New photos will be saved as JPG. They take up more space, and photos you already have don't change.\n\n## Common questions\n\n**Do I lose quality?** A little, but you will rarely see it at normal size. Keep the HEIC originals if the photos matter to you.\n\n**Why is the JPG larger than the HEIC file?** HEIC stores pictures more efficiently. If the JPG is too big for a form, reduce it with [Compress image](/image/compress-image).\n\n**What happens to a Live Photo?** You get the still picture. The short video part isn't included.\n\n**Does the new file keep the place where the photo was taken?** No. The converted copy is saved without the camera's extra data, such as GPS position. That is good for privacy, but keep the original if you sort photos by date or place.",
+   "publish": true
+  }
+ ],
+ "hindi_index": {
+  "seo_title": "मुफ़्त ऑनलाइन टूल – PDF, फ़ोटो और QR कोड | KnowledgeCrate",
+  "h1": "हिंदी में मुफ़्त ऑनलाइन टूल",
+  "seo_description": "PDF जोड़ें, साइज़ कम करें, हस्ताक्षर करें, हिंदी स्कैन से टेक्स्ट निकालें और QR कोड बनाएँ। हर टूल के आसान निर्देश हिंदी में।",
+  "short": "PDF, फ़ोटो और QR कोड के सबसे ज़रूरी टूल, आसान हिंदी निर्देशों के साथ। टूल के बटन अभी अंग्रेज़ी में हैं, इसलिए हर निर्देश में बटन का नाम वैसा ही लिखा है।"
+ },
+ "hindi": {
+  "merge-pdf": {
+   "path": "/hi/pdf/merge-pdf",
+   "english_path": "/pdf/merge-pdf",
+   "about": [
+    "कॉलेज, दफ़्तर या ऑनलाइन फ़ॉर्म में अक्सर सारे काग़ज़ एक ही PDF में माँगे जाते हैं। यहाँ फ़ाइलें जोड़ें, उन्हें सही क्रम में रखें और एक PDF डाउनलोड करें। पन्नों की क्वालिटी कम नहीं होती।"
+   ],
+   "faqs": [
+    {
+     "q": "एक PDF नहीं जुड़ रही है। क्या करूँ?",
+     "a": "शायद उस पर पासवर्ड लगा है। पहले Unlock PDF से, अपना पासवर्ड डालकर, लॉक हटाएँ और फिर जोड़ें।"
+    },
+    {
+     "q": "क्या फ़ोटो और PDF साथ में जोड़ सकते हैं?",
+     "a": "पहले Images to PDF से फ़ोटो की PDF बनाएँ, फिर उसे बाकी PDF के साथ जोड़ें।"
+    },
+    {
+     "q": "जुड़ी हुई PDF बहुत बड़ी हो गई। अब?",
+     "a": "उसे Compress PDF में डालें और फ़ॉर्म में बताई गई KB सीमा लिखें।"
+    }
+   ],
+   "steps": [
+    "2 से 20 तक PDF फ़ाइलें चुनें।",
+    "फ़ाइलों को खींचकर सही क्रम में रखें। सबसे ऊपर वाली फ़ाइल पहले आएगी।",
+    "\"Merge PDF\" बटन दबाएँ और merged.pdf डाउनलोड करें।"
+   ],
+   "name": "PDF जोड़ें (Merge PDF)",
+   "seo_title": "PDF जोड़ें – कई PDF फ़ाइलों को एक बनाएँ, मुफ़्त",
+   "seo_description": "20 तक PDF फ़ाइलों को अपने क्रम में जोड़कर एक PDF बनाएँ। मार्कशीट, बिल और फ़ॉर्म के लिए आसान। साइन-अप ज़रूरी नहीं।",
+   "short": "कई PDF फ़ाइलों को अपने मनचाहे क्रम में जोड़कर एक PDF बनाएँ।"
+  },
+  "compress-pdf": {
+   "path": "/hi/pdf/compress-pdf",
+   "english_path": "/pdf/compress-pdf",
+   "about": [
+    "बहुत से फ़ॉर्म तय सीमा से बड़ी PDF नहीं लेते। \"Target file size\" चुनें और KB में सीमा लिखें। टूल चित्रों को धीरे-धीरे हल्का करता है और सबसे साफ़ दिखने वाला नतीजा देता है।"
+   ],
+   "faqs": [
+    {
+     "q": "PDF ज़्यादा छोटी क्यों नहीं हुई?",
+     "a": "साइज़ ज़्यादातर चित्रों से घटता है। जिस PDF में सिर्फ़ टेक्स्ट है, वह पहले से छोटी होती है।"
+    },
+    {
+     "q": "2 MB की सीमा हो तो क्या लिखूँ?",
+     "a": "2000 लिखें। इससे फ़ाइल सीमा से थोड़ी कम रहेगी।"
+    },
+    {
+     "q": "क्या अक्षर धुँधले हो जाएँगे?",
+     "a": "असली टेक्स्ट साफ़ रहता है। स्कैन किए पन्ने में अक्षर भी चित्र होते हैं, इसलिए अपलोड से पहले छोटे अक्षर, मुहर और हस्ताक्षर जाँच लें।"
+    }
+   ],
+   "steps": [
+    "अपनी PDF चुनें।",
+    "\"Compression\" में \"Target file size\" चुनें और सीमा KB में लिखें, जैसे 200। सीमा न हो तो \"Recommended\" रहने दें।",
+    "\"Compress PDF\" दबाएँ, नया साइज़ देखें और फ़ाइल डाउनलोड करें।"
+   ],
+   "name": "PDF का साइज़ कम करें (Compress PDF)",
+   "seo_title": "PDF का साइज़ कम करें – 100 KB, 200 KB या कोई भी साइज़",
+   "seo_description": "ऑनलाइन फ़ॉर्म या ईमेल के लिए PDF को छोटा करें। KB में साइज़ लिखें, जैसे 200, और डाउनलोड से पहले नया साइज़ देखें। मुफ़्त।",
+   "short": "फ़ॉर्म या ईमेल के लिए PDF को छोटा करें। जितने KB चाहिए, उतने लिखें।"
+  },
+  "jpg-to-pdf": {
+   "path": "/hi/pdf/jpg-to-pdf",
+   "english_path": "/pdf/jpg-to-pdf",
+   "about": [
+    "फ़ोन काग़ज़ की फ़ोटो JPG में सेव करता है, जबकि कई फ़ॉर्म सिर्फ़ PDF लेते हैं। फ़ोटो चुनें, क्रम ठीक करें और एक PDF पाएँ। टेढ़ी खींची गई फ़ोटो अपने आप सीधी हो जाती है।"
+   ],
+   "faqs": [
+    {
+     "q": "iPhone की HEIC फ़ोटो चलेगी?",
+     "a": "इस पेज पर सिर्फ़ JPG चलती है। HEIC, PNG और दूसरी फ़ोटो के लिए Images to PDF इस्तेमाल करें।"
+    },
+    {
+     "q": "PDF का साइज़ ज़्यादा है। क्या करूँ?",
+     "a": "Compress PDF में जाकर KB में सीमा लिखें। फ़ोटो वाली PDF अक्सर काफ़ी छोटी हो जाती है।"
+    },
+    {
+     "q": "फ़ोटो साफ़ कैसे आए?",
+     "a": "काग़ज़ को सपाट रखें, दिन की रोशनी में ठीक ऊपर से फ़ोटो लें और किनारे Crop image से काट दें।"
+    }
+   ],
+   "steps": [
+    "अपनी JPG फ़ोटो चुनें, एक बार में 20 तक।",
+    "उन्हें सही क्रम में रखें। PDF प्रिंट करनी हो तो \"A4\" चुनें।",
+    "\"JPG to PDF\" दबाएँ और PDF डाउनलोड करें।"
+   ],
+   "name": "JPG से PDF बनाएँ (JPG to PDF)",
+   "seo_title": "JPG से PDF बनाएँ – फ़ोटो को PDF में बदलें, मुफ़्त",
+   "seo_description": "20 तक JPG फ़ोटो से एक PDF बनाएँ। क्रम तय करें और A4 साइज़ चुनें। मोबाइल पर भी चलता है और PDF पर कोई वॉटरमार्क नहीं लगता।",
+   "short": "20 तक JPG फ़ोटो को जोड़कर एक PDF बनाएँ।"
+  },
+  "word-to-pdf": {
+   "path": "/hi/convert/word-to-pdf",
+   "english_path": "/convert/word-to-pdf",
+   "about": [
+    "PDF हर फ़ोन और कंप्यूटर पर लगभग एक जैसी दिखती है और ग़लती से बदलती नहीं। इसलिए रिज़्यूमे, आवेदन और कोटेशन PDF में भेजना बेहतर है।"
+   ],
+   "faqs": [
+    {
+     "q": "PDF में फ़ॉन्ट अलग क्यों दिख रहा है?",
+     "a": "अगर आपका फ़ॉन्ट हमारे सर्वर पर नहीं है, तो उससे मिलता-जुलता फ़ॉन्ट लगता है। Word में फ़ाइल सेव करते समय फ़ॉन्ट एम्बेड करने से मदद मिलती है।"
+    },
+    {
+     "q": "कई Word फ़ाइलों की एक PDF कैसे बनाऊँ?",
+     "a": "हर फ़ाइल को PDF में बदलें और फिर Merge PDF से जोड़ दें।"
+    }
+   ],
+   "steps": [
+    "अपनी Word फ़ाइल चुनें।",
+    "\"Word to PDF\" बटन दबाएँ।",
+    "PDF खोलकर पन्ने और लाइनें जाँचें, फिर भेजें।"
+   ],
+   "name": "Word से PDF बनाएँ (Word to PDF)",
+   "seo_title": "Word से PDF बनाएँ – DOCX को PDF में बदलें, मुफ़्त",
+   "seo_description": "रिज़्यूमे, चिट्ठी या असाइनमेंट को Word से PDF में बदलें। DOCX, DOC, ODT और RTF फ़ाइलें चलती हैं। Word इंस्टॉल होना ज़रूरी नहीं।",
+   "short": "Word फ़ाइल को PDF में बदलें। DOCX, DOC, ODT और RTF चलती हैं।"
+  },
+  "pdf-to-word": {
+   "path": "/hi/pdf/pdf-to-word",
+   "english_path": "/pdf/pdf-to-word",
+   "about": [
+    "असली Word फ़ाइल न हो, तब भी आप PDF की लिखावट बदल सकते हैं। टेक्स्ट, अक्षरों का साइज़, बोल्ड और इटैलिक आ जाते हैं। चित्र, कॉलम और मुश्किल टेबल नहीं आते, इसलिए थोड़ी सजावट फिर से करनी होगी।"
+   ],
+   "faqs": [
+    {
+     "q": "\"No text found\" क्यों लिखा आ रहा है?",
+     "a": "आपकी PDF शायद स्कैन है, यानी हर पन्ना एक फ़ोटो है। पहले OCR PDF में सही भाषा चुनकर उसे बदलें, फिर यहाँ लाएँ।"
+    },
+    {
+     "q": "PDF में टेबल हैं। कौन-सा टूल सही है?",
+     "a": "PDF to Excel इस्तेमाल करें। वह हर टेबल को अलग शीट में रखता है।"
+    }
+   ],
+   "steps": [
+    "ऐसी PDF चुनें जिसका टेक्स्ट चुना (select किया) जा सकता हो।",
+    "\"PDF to Word\" बटन दबाएँ।",
+    "DOCX फ़ाइल खोलें और उसे मूल PDF से मिलाकर जाँचें।"
+   ],
+   "name": "PDF से Word बनाएँ (PDF to Word)",
+   "seo_title": "PDF से Word बनाएँ – PDF को DOCX में बदलें, मुफ़्त",
+   "seo_description": "PDF के टेक्स्ट को Word फ़ाइल में बदलें और उसमें बदलाव करें। स्कैन की हुई PDF के लिए पहले OCR करें। मुफ़्त ऑनलाइन टूल।",
+   "short": "PDF के टेक्स्ट को ऐसी Word फ़ाइल में बदलें जिसे आप बदल सकें।"
+  },
+  "ocr-pdf": {
+   "path": "/hi/pdf/ocr-pdf",
+   "english_path": "/pdf/ocr-pdf",
+   "about": [
+    "स्कैन किया पन्ना सिर्फ़ एक फ़ोटो होता है, इसलिए उसका टेक्स्ट कॉपी नहीं होता। OCR फ़ोटो में लिखे अक्षर पढ़कर PDF में असली टेक्स्ट जोड़ देता है। पन्ना देखने में वैसा ही रहता है।"
+   ],
+   "faqs": [
+    {
+     "q": "टेक्स्ट कितना सही आता है?",
+     "a": "साफ़ और सीधे छपे पन्ने सबसे अच्छे पढ़े जाते हैं। नाम, तारीख़ और रकम हमेशा मूल काग़ज़ से मिला लें।"
+    },
+    {
+     "q": "क्या हाथ की लिखावट पढ़ी जाती है?",
+     "a": "भरोसे के साथ नहीं। यह टूल छपे हुए अक्षरों के लिए है।"
+    },
+    {
+     "q": "टेक्स्ट को Word में कैसे ले जाऊँ?",
+     "a": "OCR के बाद मिली PDF को PDF to Word में डालें।"
+    },
+    {
+     "q": "30 से ज़्यादा पन्ने हों तो?",
+     "a": "Split PDF से फ़ाइल को 30-30 पन्नों में बाँटें, हर हिस्से का OCR करें और फिर Merge PDF से जोड़ दें।"
+    }
+   ],
+   "steps": [
+    "स्कैन की हुई PDF चुनें, 30 पन्नों तक।",
+    "\"Document language\" में \"Hindi (हिन्दी)\" चुनें। अंग्रेज़ी शब्द भी हों तो अंग्रेज़ी वाला विकल्प चालू रहने दें।",
+    "\"OCR PDF\" दबाएँ और नई PDF डाउनलोड करें।"
+   ],
+   "name": "स्कैन PDF से टेक्स्ट निकालें (OCR PDF)",
+   "seo_title": "हिंदी OCR – स्कैन PDF से टेक्स्ट कॉपी करें, मुफ़्त",
+   "seo_description": "स्कैन की हुई हिंदी PDF को ऐसी PDF में बदलें जिसमें टेक्स्ट खोजा और कॉपी किया जा सके। मराठी, बांग्ला, तमिल सहित 10 भारतीय भाषाएँ।",
+   "short": "स्कैन की हुई PDF में टेक्स्ट खोजें और कॉपी करें, हिंदी और 9 दूसरी भारतीय भाषाओं में।"
+  },
+  "compress-image": {
+   "path": "/hi/image/compress-image",
+   "english_path": "/image/compress-image",
+   "about": [
+    "बड़ी फ़ोटो को फ़ॉर्म और ईमेल अक्सर नहीं लेते। यह टूल फ़ोटो की चौड़ाई और ऊँचाई बदले बिना फ़ाइल को हल्का करता है। फ़ाइल फिर भी बड़ी लगे, तो पहले Resize image से चौड़ाई कम करें।"
+   ],
+   "faqs": [
+    {
+     "q": "PNG फ़ोटो का रंग थोड़ा क्यों बदल गया?",
+     "a": "90 से कम क्वालिटी पर PNG में सिर्फ़ 256 रंग रहते हैं। फ़ोटो के लिए पहले PNG to JPG से उसे JPG बनाएँ।"
+    },
+    {
+     "q": "फ़ॉर्म फ़ोटो नहीं ले रहा। क्या जाँचूँ?",
+     "a": "फ़ाइल का प्रकार, KB और पिक्सल में चौड़ाई-ऊँचाई तीनों देखें। Image dimensions टूल यह सब दिखाता है।"
+    }
+   ],
+   "steps": [
+    "20 तक फ़ोटो चुनें।",
+    "\"Quality\" 75 से शुरू करें। फ़ाइल और छोटी चाहिए तो 60 लिखें।",
+    "\"Compress image\" दबाएँ, फ़ोटो साफ़ है या नहीं देखें और डाउनलोड करें।"
+   ],
+   "name": "फ़ोटो का साइज़ कम करें (Compress image)",
+   "seo_title": "फ़ोटो का साइज़ कम करें – JPG, PNG, WebP मुफ़्त",
+   "seo_description": "फ़ॉर्म, ईमेल या वेबसाइट के लिए फ़ोटो की फ़ाइल छोटी करें। क्वालिटी ख़ुद चुनें और एक बार में 20 तक फ़ोटो कम करें। मुफ़्त टूल।",
+   "short": "JPG, PNG और WebP फ़ोटो की फ़ाइल छोटी करें और क्वालिटी ख़ुद चुनें।"
+  },
+  "sign-pdf": {
+   "path": "/hi/pdf/sign-pdf",
+   "english_path": "/pdf/sign-pdf",
+   "about": [
+    "फ़ॉर्म को प्रिंट करके फिर स्कैन करने की ज़रूरत नहीं। उँगली या माउस से हस्ताक्षर बनाएँ, सही जगह पर रखें और PDF डाउनलोड करें।"
+   ],
+   "faqs": [
+    {
+     "q": "क्या यह डिजिटल सिग्नेचर (DSC) है?",
+     "a": "नहीं। यह आपके हस्ताक्षर का चित्र है, जैसे काग़ज़ पर दस्तख़त करके स्कैन करना। जहाँ DSC या Aadhaar eSign माँगा जाए, वहाँ यह काम नहीं आएगा।"
+    },
+    {
+     "q": "क्या मेरी PDF सर्वर पर जाती है?",
+     "a": "नहीं। सारा काम आपके ब्राउज़र में होता है।"
+    }
+   ],
+   "steps": [
+    "PDF चुनें। वह आपके ब्राउज़र में खुलेगी।",
+    "हस्ताक्षर बनाएँ, नाम टाइप करें या हस्ताक्षर की फ़ोटो लगाएँ, फिर उसे खींचकर सही जगह रखें।",
+    "ज़रूरत हो तो तारीख़ जोड़ें और PDF डाउनलोड करें।"
+   ],
+   "name": "PDF पर हस्ताक्षर करें (Sign PDF)",
+   "seo_title": "PDF पर हस्ताक्षर करें – ऑनलाइन और मुफ़्त",
+   "seo_description": "PDF पर अपने हस्ताक्षर बनाएँ, लिखें या फ़ोटो से लगाएँ। तारीख़ भी जोड़ें। PDF आपके ब्राउज़र में ही रहती है, अपलोड नहीं होती।",
+   "short": "PDF पर अपने हस्ताक्षर लगाएँ। फ़ाइल आपके डिवाइस से बाहर नहीं जाती।"
+  },
+  "unlock-pdf": {
+   "path": "/hi/pdf/unlock-pdf",
+   "english_path": "/pdf/unlock-pdf",
+   "about": [
+    "बैंक और कंपनियाँ अक्सर स्टेटमेंट और सैलरी स्लिप पासवर्ड के साथ भेजती हैं। यहाँ एक बार पासवर्ड डालकर ऐसी कॉपी बना लें जो सीधे खुल जाए। यह टूल पासवर्ड तोड़ता या ढूँढता नहीं है।"
+   ],
+   "faqs": [
+    {
+     "q": "बैंक स्टेटमेंट का पासवर्ड क्या होता है?",
+     "a": "यह आपका बैंक तय करता है। जिस ईमेल में स्टेटमेंट आया है, उसमें आम तौर पर पासवर्ड बनाने का तरीक़ा लिखा होता है।"
+    },
+    {
+     "q": "पासवर्ड भूल गया हूँ। क्या आप खोल सकते हैं?",
+     "a": "नहीं। सही पासवर्ड के बिना यह टूल PDF नहीं खोलता। फ़ाइल भेजने वाले से पूछें।"
+    },
+    {
+     "q": "बिना पासवर्ड वाली कॉपी सुरक्षित है?",
+     "a": "जिसके पास फ़ाइल होगी, वह उसे खोल सकेगा। भेजने से पहले Protect PDF से फिर पासवर्ड लगा दें।"
+    }
+   ],
+   "steps": [
+    "लॉक की हुई PDF चुनें।",
+    "वही पासवर्ड लिखें जिससे आप फ़ाइल खोलते हैं।",
+    "\"Unlock PDF\" दबाएँ और नई कॉपी डाउनलोड करें।"
+   ],
+   "name": "PDF का पासवर्ड हटाएँ (Unlock PDF)",
+   "seo_title": "PDF का पासवर्ड हटाएँ – अगर पासवर्ड पता है, मुफ़्त",
+   "seo_description": "बैंक स्टेटमेंट या सैलरी स्लिप हर बार पासवर्ड माँगती है? एक बार सही पासवर्ड डालें और बिना पासवर्ड वाली कॉपी डाउनलोड करें।",
+   "short": "जिस PDF का पासवर्ड आपको पता है, उससे पासवर्ड हटाएँ।"
+  },
+  "qr-code-generator": {
+   "path": "/hi/codes/qr-code-generator",
+   "english_path": "/codes/qr-code-generator",
+   "about": [
+    "दुकान के काउंटर, मेन्यू या विज़िटिंग कार्ड के लिए QR कोड बनाएँ। जानकारी कोड के अंदर ही रहती है, इसलिए कोड की कोई समय-सीमा नहीं होती। छपने के बाद उसे बदला नहीं जा सकता।"
+   ],
+   "faqs": [
+    {
+     "q": "UPI कोड में रकम लिखना ज़रूरी है?",
+     "a": "नहीं। रकम ख़ाली छोड़ेंगे तो ग्राहक ख़ुद भरेगा। तय दाम हो तभी रकम लिखें।"
+    },
+    {
+     "q": "प्रिंट कराने से पहले क्या जाँचूँ?",
+     "a": "किसी और के UPI ऐप से स्कैन करें, नाम देखें और ₹1 भेजकर पक्का करें कि पैसा आपके खाते में आया।"
+    },
+    {
+     "q": "कोड कितना बड़ा छापूँ?",
+     "a": "काउंटर के लिए कम से कम 3 से 4 सेंटीमीटर चौड़ा रखें और चारों ओर सफ़ेद जगह छोड़ें।"
+    }
+   ],
+   "steps": [
+    "चुनें कि कोड किस काम का है, जैसे \"UPI payment\", लिंक या Wi-Fi।",
+    "जानकारी भरें। UPI के लिए UPI ID और नाम लिखें, और हर अक्षर जाँच लें।",
+    "अपने फ़ोन से कोड स्कैन करके देखें, फिर छपाई के लिए SVG या स्क्रीन के लिए PNG डाउनलोड करें।"
+   ],
+   "name": "QR कोड बनाएँ (QR code generator)",
+   "seo_title": "QR कोड बनाएँ – UPI, लिंक और Wi-Fi के लिए मुफ़्त",
+   "seo_description": "दुकान के UPI भुगतान, लिंक, Wi-Fi या संपर्क के लिए QR कोड बनाएँ। PNG या SVG में डाउनलोड करें और प्रिंट करें। मुफ़्त टूल।",
+   "short": "UPI भुगतान, लिंक, Wi-Fi और संपर्क के लिए QR कोड बनाएँ।"
+  }
+ }
+}

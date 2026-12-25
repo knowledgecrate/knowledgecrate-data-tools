@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
 import { useApp } from "@/lib/app-context";
 import { openConsentSettings } from "@/lib/consent";
+import pages from "@/seo-pages.json";
+
+const hindiIndex = "/hi" in pages; // only once the Hindi pages are live (backend/app/content)
 
 export function Footer() {
   const { catalogue, site } = useApp();
@@ -16,6 +19,8 @@ export function Footer() {
           <h2 className="mb-3 text-sm font-semibold text-zinc-200">Tools</h2>
           <ul className="space-y-2 text-sm text-zinc-400">
             <li><Link className="hover:text-white" to="/workflows">Workflows</Link></li>
+            <li><Link className="hover:text-white" to="/guides">Guides</Link></li>
+            {hindiIndex && <li><Link className="hover:text-white" to="/hi" lang="hi" hrefLang="hi">हिंदी में टूल</Link></li>}
             {catalogue.categories.map((c) => <li key={c.slug}><Link className="hover:text-white" to={`/${c.slug}`}>{c.name}</Link></li>)}
           </ul>
         </div>

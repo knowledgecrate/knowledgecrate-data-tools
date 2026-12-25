@@ -13,8 +13,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-from app.tools.faqs import FAQS
-from app.tools.seo_text import description_for, title_for
+from app.content import CATEGORIES as PACK_CATEGORIES
+from app.tools.seo_text import TOOL_TEXT, description_for, title_for
 from app.tools.steps import STEPS
 
 Mode = Literal["client", "api", "job"]
@@ -74,6 +74,9 @@ CATEGORIES: list[dict[str, Any]] = [
     {"slug": "codes", "name": "QR & barcode tools", "description": "QR codes, password-protected QR codes and barcodes."},
     {"slug": "calculators", "name": "Calculators", "description": "Units, area, CBM/CFT and currency."},
 ]
+# Intro lines from the content pack (the database copy is updated by migration 0015, unless an admin changed it)
+for _c in CATEGORIES:
+    _c["description"] = PACK_CATEGORIES.get(_c["slug"], {}).get("short") or _c["description"]
 
 
 @dataclass(frozen=True)
@@ -179,13 +182,22 @@ CLIENT_FAQ = ("Is my data uploaded?", "No. This tool runs entirely in your brows
 _IMG_FORMATS = (("jpeg", "JPG"), ("png", "PNG"), ("webp", "WebP"))
 
 
+# Tools whose own questions already say what happens to the data (content pack, Part 0)
+OWN_PRIVACY_ANSWER = {"sign-pdf", "add-text-to-image"}
+
+
 def _t(**kw) -> ToolDef:
+    """Intro line and questions from the content pack: its questions first, the tool's own next, the general one last."""
     kw.setdefault("steps", STEPS.get(kw["slug"], ()))
-    kw["faqs"] = tuple(kw.get("faqs", ())) + FAQS.get(kw["slug"], ())
+    text = TOOL_TEXT.get(kw["slug"], {})
+    if text.get("short"):
+        kw["short"] = text["short"]
+    faqs = tuple((f["q"], f["a"]) for f in text.get("faqs", ())) + tuple(kw.get("faqs", ()))
     if kw.get("mode") == "job":
-        kw["faqs"] = tuple(kw.get("faqs", ())) + (PRIVACY_FAQ,)
-    elif kw.get("mode") == "client":
-        kw["faqs"] = tuple(kw.get("faqs", ())) + (CLIENT_FAQ,)
+        faqs += (PRIVACY_FAQ,)
+    elif kw.get("mode") == "client" and kw["slug"] not in OWN_PRIVACY_ANSWER:
+        faqs += (CLIENT_FAQ,)
+    kw["faqs"] = faqs
     return ToolDef(**kw)
 
 
@@ -377,7 +389,6 @@ TOOLS: list[ToolDef] = [
                 Option("target_kb", "int", "Target size (KB)", 50, min=5, max=10240, show_if=("mode", "target"),
                        help="Each picture ends up at or under this size, e.g. 20, 50 or 100 KB."),
                 Option("as_jpg", "bool", "Save as JPG (accepted by most forms)", True, show_if=("mode", "target"))),
-       faqs=(("Can I compress a photo to an exact size like 20 KB or 50 KB?", "Choose \"Target file size\" and type the size in KB. KnowledgeCrate tries the highest quality that fits first and only makes the picture smaller in width and height if quality alone can't get there; the result tells you which happened. Very small targets for large photos can look soft, so crop to the face or document first if you can."),),
        related=("resize-image", "crop-image", "convert-image")),
     _t(slug="exam-photo-signature", category="image", name="Photo & signature resizer for exam forms",
        short="Resize a photo or signature to the exact size in cm and the KB range an exam or job form asks for, such as 10–20 KB.",

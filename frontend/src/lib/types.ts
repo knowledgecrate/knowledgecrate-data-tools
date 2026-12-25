@@ -43,7 +43,7 @@ export type ToolInfo = {
 };
 export type Category = { slug: string; name: string; description: string; visible?: boolean;
   /** Search title and description, a few paragraphs on choosing a tool, and tools grouped by task (backend/app/tools/seo_text.py) */
-  title?: string; seo_description?: string; intro?: string[]; groups?: { name: string; tools: string[] }[] };
+  title?: string; seo_description?: string; about?: string[]; faqs?: { q: string; a: string }[]; groups?: { name: string; tools: string[] }[] };
 export type Catalogue = { categories: Category[]; tools: ToolInfo[]; presets?: PresetInfo[] };
 /** A page for a specific need: a tool opened with preset settings and its own text (backend/app/tools/presets.py). */
 export type PresetInfo = { slug: string; tool: string; category: string; path: string; name: string; title: string; description: string; intro: string;

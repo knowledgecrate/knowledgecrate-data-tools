@@ -1,0 +1,708 @@
+{
+ "merge-pdf": {
+  "about": [
+   "Use Merge PDF when a form, office or teacher wants one file and you have several: marksheets and certificates for an application, monthly bills for a claim, or chapters of a report. Add the files, drag them into order and download one PDF called merged.pdf.",
+   "Pages are copied as they are. The tool doesn't shrink pictures or change page sizes, so an A4 letter and a landscape chart can sit in the same document."
+  ],
+  "example": "Add marksheet-10.pdf, marksheet-12.pdf and degree.pdf in that order, and merged.pdf shows Class 10 first, then Class 12, then the degree.",
+  "guides": [
+   {
+    "path": "/guides/combine-certificates-into-one-pdf",
+    "title": "How to combine certificates and marksheets into one PDF"
+   },
+   {
+    "path": "/guides/convert-word-to-pdf-with-api",
+    "title": "How to convert Word to PDF automatically with the KnowledgeCrate API"
+   }
+  ]
+ },
+ "split-pdf": {
+  "about": [
+   "Split PDF breaks a long document into smaller files. Choose \"Every page\" to get one PDF per page, or \"Custom ranges\" to decide where each part starts and ends.",
+   "It is handy for sending one chapter of a book, separating a batch of scanned bills, or giving each person only their own page of a combined report."
+  ],
+  "example": "For a 7-page PDF, the range 1-3;4-6;7 gives three files: pages 1 to 3, pages 4 to 6, and page 7 alone.",
+  "guides": [
+   {
+    "path": "/guides/compress-pdf-to-200kb",
+    "title": "How to compress a PDF to 200 KB, 100 KB or any limit"
+   },
+   {
+    "path": "/guides/make-scanned-hindi-pdf-searchable",
+    "title": "How to copy and search text in a scanned Hindi PDF"
+   }
+  ]
+ },
+ "compress-pdf": {
+  "about": [
+   "Online forms often refuse a PDF that is over their size limit. Choose \"Target file size\", type the limit in KB, and the tool lowers picture resolution and quality step by step, keeping the best-looking result that fits.",
+   "If there is no fixed limit, start with \"Recommended (150 dpi)\". It suits reading on a screen and everyday printing. \"Strong (72 dpi)\" gives smaller files with softer pictures, and \"Light (300 dpi)\" keeps more detail for printing."
+  ],
+  "example": "A form accepts up to 200 KB. Choose \"Target file size\", type 200, and check the size shown under the result before you upload it.",
+  "guides": [
+   {
+    "path": "/guides/compress-pdf-to-200kb",
+    "title": "How to compress a PDF to 200 KB, 100 KB or any limit"
+   },
+   {
+    "path": "/guides/combine-certificates-into-one-pdf",
+    "title": "How to combine certificates and marksheets into one PDF"
+   },
+   {
+    "path": "/guides/convert-word-to-pdf-with-api",
+    "title": "How to convert Word to PDF automatically with the KnowledgeCrate API"
+   }
+  ]
+ },
+ "extract-pages": {
+  "about": [
+   "Send only the pages that matter: the signature page of an agreement, one month of a statement, or the question paper without the answers. Click the thumbnails or type page numbers."
+  ]
+ },
+ "delete-pages": {
+  "about": [
+   "Scanners add blank pages, and downloaded documents often carry pages nobody needs. Open the PDF, click the bin on each page you want gone and download a cleaner copy."
+  ],
+  "guides": [
+   {
+    "path": "/guides/compress-pdf-to-200kb",
+    "title": "How to compress a PDF to 200 KB, 100 KB or any limit"
+   }
+  ]
+ },
+ "rearrange-pages": {
+  "about": [
+   "Fix a scan that was fed in the wrong order, move an annexure to the end or bring a summary to the front. You see each page as a thumbnail, so you can check the order before you save."
+  ]
+ },
+ "insert-pages": {
+  "about": [
+   "Merge PDF joins files end to end. Insert pages puts one document inside another: a signed page into an agreement, or a missing sheet into a scan."
+  ]
+ },
+ "rotate-pdf": {
+  "about": [
+   "Turning a page in a PDF reader usually changes only your view. This tool saves the rotation in the file, so it opens correctly for everyone you send it to."
+  ],
+  "guides": [
+   {
+    "path": "/guides/combine-certificates-into-one-pdf",
+    "title": "How to combine certificates and marksheets into one PDF"
+   }
+  ]
+ },
+ "resize-pdf": {
+  "about": [
+   "Use this when a document was made for different paper: an American Letter file that must print on A4, or an A3 drawing you need on a normal office printer."
+  ]
+ },
+ "watermark-pdf": {
+  "about": [
+   "Mark drafts, quotations and shared notes so that readers know whose they are and how to treat them. Choose a diagonal, centred, top, bottom or repeated watermark and set how strong it looks."
+  ],
+  "guides": [
+   {
+    "path": "/guides/share-aadhaar-pan-safely",
+    "title": "How to hide Aadhaar, PAN and bank details before you share a PDF"
+   },
+   {
+    "path": "/guides/send-confidential-pdf-to-client",
+    "title": "How to prepare a confidential PDF before you send it to a client"
+   }
+  ]
+ },
+ "sign-pdf": {
+  "about": [
+   "You don't need to print a form just to sign it. Open the PDF, draw your signature with a finger or mouse, drag it to the right line and download the signed copy.",
+   "Everything happens in your browser, so neither the document nor your signature is sent to our server. That makes it a sensible choice for letters, consent forms and simple agreements."
+  ],
+  "example": "For a 5-page agreement, place your initials once, choose \"Copy to every page\", then add your full signature and the date on the last page."
+ },
+ "stamp-pdf": {
+  "about": [
+   "Keep digital paperwork as clear as paper. Stamp invoices as PAID, incoming letters as RECEIVED, or a final version as APPROVED, and add the date so everyone can see when it happened."
+  ],
+  "guides": [
+   {
+    "path": "/guides/send-confidential-pdf-to-client",
+    "title": "How to prepare a confidential PDF before you send it to a client"
+   }
+  ]
+ },
+ "redact-pdf": {
+  "about": [
+   "Drawing a black box in an ordinary editor often leaves the words underneath, where anyone can copy them. Redact PDF removes the text, drawings and picture detail under each box before it saves your copy.",
+   "Drag over anything you want hidden, type words to find, or tick email addresses, phone numbers and PAN, Aadhaar and card numbers. Always read through the finished file, because no automatic search finds everything."
+  ],
+  "example": "Before sharing a rent agreement, tick \"PAN, Aadhaar and card numbers\" and \"Phone numbers\", then draw boxes over the signatures yourself.",
+  "guides": [
+   {
+    "path": "/guides/share-aadhaar-pan-safely",
+    "title": "How to hide Aadhaar, PAN and bank details before you share a PDF"
+   }
+  ]
+ },
+ "page-numbers-pdf": {
+  "about": [
+   "Page numbers help everyone find the same place in a report, project file or set of legal papers. If you have joined several files, merge them first and then number the result once."
+  ],
+  "guides": [
+   {
+    "path": "/guides/combine-certificates-into-one-pdf",
+    "title": "How to combine certificates and marksheets into one PDF"
+   },
+   {
+    "path": "/guides/send-confidential-pdf-to-client",
+    "title": "How to prepare a confidential PDF before you send it to a client"
+   }
+  ]
+ },
+ "pdf-to-text": {
+  "about": [
+   "Get the words out of a PDF without selecting page after page by hand. Plain text is useful for quoting, translating, searching or reading aloud with another app."
+  ],
+  "guides": [
+   {
+    "path": "/guides/make-scanned-hindi-pdf-searchable",
+    "title": "How to copy and search text in a scanned Hindi PDF"
+   }
+  ]
+ },
+ "protect-pdf": {
+  "about": [
+   "Add a password before you email a payslip, quotation, bank letter or ID copy. The file is encrypted with AES-256, and the reader must type the password to open it.",
+   "The lock is only as good as the password. Use a long one that isn't a birthday or phone number, and send it by a different route from the file, such as a phone call."
+  ],
+  "example": "Email the protected salary slip, then tell the employee the password in a separate message instead of writing it in the same email.",
+  "guides": [
+   {
+    "path": "/guides/share-aadhaar-pan-safely",
+    "title": "How to hide Aadhaar, PAN and bank details before you share a PDF"
+   },
+   {
+    "path": "/guides/send-confidential-pdf-to-client",
+    "title": "How to prepare a confidential PDF before you send it to a client"
+   }
+  ]
+ },
+ "unlock-pdf": {
+  "about": [
+   "Banks and employers often send statements and payslips as locked PDFs. If you know the password, enter it once here and save a copy that opens straight away.",
+   "You need the correct password and the right to open the file. This tool doesn't guess, crack or bypass passwords."
+  ],
+  "example": "Unlock three monthly statements with their password, then join them with Merge PDF, which can't read locked files."
+ },
+ "pdf-to-images": {
+  "about": [
+   "Pictures are easier to post, drop into a presentation or send on chat than a PDF. Each page becomes its own image, and you decide how much detail it has.",
+   "Choose JPG for photos and small files, and PNG for text, charts and line drawings. For screens 150 dpi is enough; pick 300 dpi if the picture will be printed."
+  ],
+  "example": "An A4 page at 150 dpi becomes a picture of about 1240 × 1754 pixels. At 300 dpi it is about 2480 × 3508 pixels."
+ },
+ "images-to-pdf": {
+  "about": [
+   "Make one tidy document from photos of notes, receipts or certificates. You can mix formats in the same job, including HEIC photos from an iPhone.",
+   "Choose A4 if the PDF will be printed or uploaded as a document. \"Fit image\" makes every page the shape of its picture, which looks best on a screen."
+  ],
+  "example": "Ten photos of handwritten notes become one 10-page A4 PDF, in the order you arranged them.",
+  "guides": [
+   {
+    "path": "/guides/combine-certificates-into-one-pdf",
+    "title": "How to combine certificates and marksheets into one PDF"
+   },
+   {
+    "path": "/guides/open-iphone-heic-photos-on-windows",
+    "title": "How to open and convert iPhone HEIC photos"
+   }
+  ]
+ },
+ "jpg-to-pdf": {
+  "about": [
+   "Many portals accept only PDF, while your phone saves photos as JPG. Add the photos, put them in page order and download one PDF.",
+   "Photos taken sideways are turned upright automatically using the marker your camera saves with them."
+  ],
+  "example": "Photograph the front and back of a certificate, add both JPGs, choose A4 and you have a two-page PDF.",
+  "guides": [
+   {
+    "path": "/guides/compress-pdf-to-200kb",
+    "title": "How to compress a PDF to 200 KB, 100 KB or any limit"
+   }
+  ]
+ },
+ "png-to-pdf": {
+  "about": [
+   "Collect screenshots of a chat, a payment or an error message into one document that is easy to send and print. Sort them first so they read in the right order."
+  ]
+ },
+ "ocr-pdf": {
+  "about": [
+   "A scan is only a picture of a page. OCR reads the letters in that picture and adds them as invisible text, so the page looks the same but you can search it and copy from it.",
+   "Choose the language of the document before you start. The tool reads Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and Malayalam, along with English and seven other choices."
+  ],
+  "example": "For a Hindi notice with English names and dates, choose Hindi and leave \"also contains English\" switched on.",
+  "guides": [
+   {
+    "path": "/guides/make-scanned-hindi-pdf-searchable",
+    "title": "How to copy and search text in a scanned Hindi PDF"
+   },
+   {
+    "path": "/guides/share-aadhaar-pan-safely",
+    "title": "How to hide Aadhaar, PAN and bank details before you share a PDF"
+   }
+  ]
+ },
+ "pdf-to-word": {
+  "about": [
+   "Use PDF to Word when you need to change or reuse the wording of a document and don't have the original file. You get a DOCX that opens in Word, Google Docs and LibreOffice.",
+   "Be ready to tidy the layout. Text, font size, bold and italic come across; pictures, columns and complicated tables don't. It suits letters, essays and notes better than brochures."
+  ],
+  "example": "A two-page letter comes out as editable paragraphs with a page break where page 2 began. You then add the letterhead logo again yourself.",
+  "guides": [
+   {
+    "path": "/guides/make-scanned-hindi-pdf-searchable",
+    "title": "How to copy and search text in a scanned Hindi PDF"
+   }
+  ]
+ },
+ "pdf-to-excel": {
+  "about": [
+   "Stop retyping price lists, marks or statement entries. The tool looks for tables on every page and puts each one on its own sheet in an XLSX file.",
+   "Tables with clear lines and simple rows come out best. Always compare totals with the PDF before you use the numbers, especially if some cells were merged."
+  ],
+  "example": "A sheet named P2-T1 is the first table on page 2, and P2-T2 is the second table on the same page."
+ },
+ "pdf-to-powerpoint": {
+  "about": [
+   "Use this to present a PDF from PowerPoint or to mix its pages with slides of your own. Every slide shows the page as it looked, so nothing moves out of place."
+  ]
+ },
+ "resize-image": {
+  "about": [
+   "Websites, forms and marketplaces often ask for a picture of a certain width or height. Type the number you were given, leave the other box at 0, and the shape stays right.",
+   "Making a picture smaller also makes the file lighter. Making it larger can't add detail that was never there, so start from the biggest original you have."
+  ],
+  "example": "A 4000 × 3000 photo resized to a width of 1200 becomes 1200 × 900. At 50% it becomes 2000 × 1500.",
+  "guides": [
+   {
+    "path": "/guides/compress-photo-signature-for-exam-forms",
+    "title": "How to get your photo and signature to the right KB for an exam form"
+   }
+  ]
+ },
+ "compress-image": {
+  "about": [
+   "Online forms often want a photo or signature below a fixed size. Choose the target size, type the limit in KB, and check the result before you upload it.",
+   "No fixed limit? Use the quality setting instead and start at 75. If the file is still too big, reduce the width with Resize image."
+  ],
+  "example": "A form accepts signatures of up to 20 KB. Crop the photo close to the signature, type 20 as the target, and check that the lines are still clear.",
+  "guides": [
+   {
+    "path": "/guides/compress-photo-signature-for-exam-forms",
+    "title": "How to get your photo and signature to the right KB for an exam form"
+   },
+   {
+    "path": "/guides/open-iphone-heic-photos-on-windows",
+    "title": "How to open and convert iPhone HEIC photos"
+   }
+  ]
+ },
+ "exam-photo-signature": {},
+ "crop-image": {
+  "about": [
+   "Cut out the table around a document, centre a face or trim a screenshot. The preview shows what you keep while you drag.",
+   "For an exact shape, type the width and height in pixels and then move the box into place."
+  ],
+  "example": "For a square profile picture, set width and height to the same number, such as 800 and 800, and move the box over the face.",
+  "guides": [
+   {
+    "path": "/guides/compress-photo-signature-for-exam-forms",
+    "title": "How to get your photo and signature to the right KB for an exam form"
+   }
+  ]
+ },
+ "rotate-image": {
+  "about": [
+   "Fix photos that open sideways and selfies that came out mirrored. Choose one turn or flip and it is applied to every picture you added."
+  ]
+ },
+ "convert-image": {
+  "about": [
+   "Open pictures that your computer or a website refuses. You can mix formats in one job and turn them all into the same one.",
+   "Choose JPG for photos that must open everywhere, PNG when you need transparency or crisp lines, and WebP for lighter pictures on a website."
+  ],
+  "example": "Add 20 iPhone photos ending in .heic, choose JPG and download them together to use on a Windows computer.",
+  "guides": [
+   {
+    "path": "/guides/open-iphone-heic-photos-on-windows",
+    "title": "How to open and convert iPhone HEIC photos"
+   }
+  ]
+ },
+ "jpg-to-png": {
+  "about": [
+   "Convert to PNG when a website or program asks for it, or when you plan to edit and save a picture many times. PNG doesn't lose detail each time you save.",
+   "It won't repair a blurry JPG or make its background transparent, and the new file will often be larger."
+  ],
+  "example": "Convert a JPG logo to PNG before you start editing it, and it won't pick up new smudges each time you save."
+ },
+ "png-to-jpg": {
+  "about": [
+   "Many forms accept only JPG, and photos saved as PNG can be very large. Convert them here and download pictures that open on any device.",
+   "Keep PNG for logos, screenshots with small text and anything that needs a transparent background."
+  ],
+  "example": "A form accepts only .jpg but your photo is photo.png. Convert it here, because just renaming the file doesn't change its format.",
+  "guides": [
+   {
+    "path": "/guides/compress-photo-signature-for-exam-forms",
+    "title": "How to get your photo and signature to the right KB for an exam form"
+   }
+  ]
+ },
+ "webp-converter": {
+  "about": [
+   "Pictures saved from websites are often WebP, which some older programs can't open. Convert them to JPG or PNG, or go the other way to make your own web pages lighter."
+  ]
+ },
+ "remove-background": {
+  "about": [
+   "Make product photos for an online shop, clean up a logo or prepare a portrait without tracing edges by hand. The tool finds the main subject and removes the rest.",
+   "Good light and a plain background give the cleanest edge. Zoom in and check hair, glass and shadows before you use the picture."
+  ],
+  "example": "For a marketplace listing, add the product photo, choose White and switch on \"Crop to the subject\" to trim the empty edges."
+ },
+ "add-text-to-image": {
+  "about": [
+   "Make a quick poster, label a product photo or add your shop name to a picture. Drag the text into place and change its font, colour, angle and strength."
+  ]
+ },
+ "image-dimensions": {
+  "about": [
+   "Check a photo before you send it to a form, printer or website. You will know straight away whether it needs resizing or compressing."
+  ],
+  "guides": [
+   {
+    "path": "/guides/compress-photo-signature-for-exam-forms",
+    "title": "How to get your photo and signature to the right KB for an exam form"
+   }
+  ]
+ },
+ "ico-generator": {
+  "about": [
+   "Windows programs, shortcuts and folders use .ico files that hold the same picture in several sizes. Add one good picture and the tool makes them all."
+  ]
+ },
+ "favicon-generator": {
+  "about": [
+   "Browsers, phones and home screens each ask for a different icon size. Add your logo once and download a ZIP with the files and the HTML lines that go with them."
+  ]
+ },
+ "image-to-pdf": {
+  "about": [
+   "Add one picture or several and get a single PDF. This page does the same job as Images to PDF."
+  ]
+ },
+ "json-formatter": {
+  "about": [
+   "Paste a one-line API response or a config file and read it properly. Choose 2 spaces, 4 spaces or tabs, then copy the result or save it as a file.",
+   "Formatting changes only the spacing. If the JSON is broken, you see the line and column of the problem instead of a half-finished result."
+  ],
+  "example": "{\"name\":\"Asha\",\"roles\":[\"admin\",\"editor\"]} becomes one key per line, with each role on its own indented line.",
+  "guides": [
+   {
+    "path": "/guides/fix-invalid-json-errors",
+    "title": "How to fix invalid JSON: seven common errors"
+   }
+  ]
+ },
+ "json-minifier": {
+  "about": [
+   "Smaller JSON is handy for environment variables, test requests and files that machines read. The data stays the same; only the spacing goes."
+  ],
+  "example": "{ \"a\": 1, \"b\": 2 } becomes {\"a\":1,\"b\":2}"
+ },
+ "json-validator": {
+  "about": [
+   "A single missing quote can stop an app from starting. Paste the JSON and the validator tells you the line and column where reading failed."
+  ],
+  "example": "{\"a\": 1,} is invalid because of the comma after the last item. {\"a\": 1} is valid.",
+  "guides": [
+   {
+    "path": "/guides/fix-invalid-json-errors",
+    "title": "How to fix invalid JSON: seven common errors"
+   }
+  ]
+ },
+ "json-compare": {
+  "about": [
+   "Compare two API responses or two versions of a settings file. You get a list of real differences instead of noise caused by spacing or key order."
+  ],
+  "example": "Comparing {\"a\":1,\"b\":[1,2]} with {\"a\":2,\"b\":[1,2,3]} shows that $.a changed and that $.b[2] was added.",
+  "guides": [
+   {
+    "path": "/guides/fix-invalid-json-errors",
+    "title": "How to fix invalid JSON: seven common errors"
+   }
+  ]
+ },
+ "json-sort-keys": {
+  "about": [
+   "Sorted keys make translation files, settings and test data easier to scan. They also keep Git changes small, because two people no longer save the same keys in a different order."
+  ],
+  "example": "{\"b\":1,\"a\":{\"d\":2,\"c\":3}} becomes {\"a\":{\"c\":3,\"d\":2},\"b\":1}"
+ },
+ "json-escape": {
+  "about": [
+   "Quotes, backslashes and line breaks need special codes inside a JSON string. Paste your text to add them, or unescape a log line to read it normally."
+  ],
+  "example": "He said \"hi\" becomes He said \\\"hi\\\"",
+  "guides": [
+   {
+    "path": "/guides/fix-invalid-json-errors",
+    "title": "How to fix invalid JSON: seven common errors"
+   }
+  ]
+ },
+ "json-to-csv": {
+  "about": [
+   "Give colleagues data they can open. Each object becomes a row, each key becomes a column, and nested values get columns of their own."
+  ],
+  "example": "[{\"name\":\"Asha\",\"city\":\"Pune\"}] becomes two lines: name,city and then Asha,Pune"
+ },
+ "csv-to-json": {
+  "about": [
+   "Use a spreadsheet as test data, import a product list into an app or prepare a data file for a website. Each row becomes one JSON object."
+  ],
+  "example": "name,age on the first line and Asha,30 on the second becomes [{\"name\":\"Asha\",\"age\":30}]"
+ },
+ "json-to-xml": {
+  "about": [
+   "Some older systems and government or bank interfaces still ask for XML. Paste your JSON, name the root element and save the result."
+  ]
+ },
+ "json-viewer": {
+  "about": [
+   "Long, nested JSON is hard to follow as text. The tree lets you open only the part you care about and shows how many items each branch holds."
+  ]
+ },
+ "xml-formatter": {
+  "about": [
+   "Turn one long line of XML into a clear, indented document. It helps with sitemaps, invoices, feeds and settings files."
+  ],
+  "example": "<a><b>1</b></a> becomes three lines, with <b>1</b> indented inside <a>."
+ },
+ "xml-minifier": {
+  "about": [
+   "Shrink XML before you send or store it. The tool removes the gaps between tags and all comments, and leaves your data in place."
+  ]
+ },
+ "xml-validator": {
+  "about": [
+   "Find out why a feed, sitemap or settings file won't load. The validator reads your XML and tells you where it had to stop."
+  ],
+  "example": "<a><b></a></b> is not well-formed because the tags close in the wrong order. <a><b></b></a> is."
+ },
+ "xml-to-json": {
+  "about": [
+   "Work with data from an older system in modern code. Tags become keys, attributes become keys that start with @, and repeated tags become a list."
+  ],
+  "example": "<book id=\"1\"><title>Crate</title></book> becomes a book object with \"@id\" and \"title\"."
+ },
+ "xml-compare": {
+  "about": [
+   "Check what changed between two versions of a feed, invoice or settings file. Both are formatted the same way first, so different indentation isn't reported."
+  ]
+ },
+ "xml-escape": {
+  "about": [
+   "An unescaped & or < is one of the most common reasons why XML fails to load. Paste your text here before you put it between tags."
+  ],
+  "example": "Tom & Jerry <2> becomes Tom &amp; Jerry &lt;2&gt;"
+ },
+ "xml-viewer": {
+  "about": [
+   "Find your way around a long XML file without scrolling through thousands of lines. Search for a tag, an attribute or some text and the matches are highlighted."
+  ]
+ },
+ "xpath-query": {
+  "about": [
+   "Write an expression, see what it finds and adjust it before you put it in your code. The sample shows how to filter books by price."
+  ],
+  "example": "//book[price > 10]/title/text() lists the titles of all books that cost more than 10."
+ },
+ "xsd-validator": {
+  "about": [
+   "An XML file can be written correctly and still be wrong for the system that receives it. This tool compares it with the schema you were given and lists what doesn't fit."
+  ]
+ },
+ "word-to-pdf": {
+  "about": [
+   "Send a PDF when the layout shouldn't change: a resume, letter, assignment or quotation. The reader doesn't need Word, and can't change the wording by accident.",
+   "Look through the PDF before you send it. If your document uses a font that our server doesn't have, a similar one takes its place and a line may break in a different spot."
+  ],
+  "example": "Turn resume.docx into resume.pdf, check that it still fits on one page, and attach the PDF to your application.",
+  "guides": [
+   {
+    "path": "/guides/convert-word-to-pdf-with-api",
+    "title": "How to convert Word to PDF automatically with the KnowledgeCrate API"
+   }
+  ]
+ },
+ "excel-to-pdf": {
+  "about": [
+   "Share a price list, invoice or report that nobody can change by accident. The PDF follows the print settings saved in your file, so spend a minute on those first.",
+   "In Excel, open Page Layout, choose Landscape for wide tables and set Width to 1 page. Save the file, then convert it."
+  ],
+  "example": "A 12-column sheet runs over two pages in portrait. Set it to landscape and one page wide, and the same sheet fits on one."
+ },
+ "powerpoint-to-pdf": {
+  "about": [
+   "Send a PDF of your slides so they look the same on every device. It is also the safer choice for printing handouts or uploading an assignment.",
+   "Animations and videos can't be stored in the PDF. If a slide builds up in steps, check that its final state is readable."
+  ],
+  "example": "Your 18-slide class presentation becomes an 18-page PDF that classmates can open on their phones."
+ },
+ "html-to-pdf": {
+  "about": [
+   "Make a printable invoice, report or certificate from HTML you already have. CSS print rules work, so you control page breaks and margins from your own file."
+  ],
+  "example": "@page { size: A4; margin: 20mm } in your CSS sets the paper and margins, whatever you choose on this page."
+ },
+ "weblink-to-pdf": {
+  "about": [
+   "Keep a copy of an article, notice or order page that may change later. Paste the address, choose the paper size and download the PDF."
+  ]
+ },
+ "text-to-pdf": {
+  "about": [
+   "Make notes, logs or code easy to print and share. Text is set in even-width letters, so columns lined up with spaces stay lined up in English text."
+  ]
+ },
+ "base64-encoder": {
+  "about": [
+   "Base64 writes data using plain letters and digits, so it can travel through systems that only accept text. You will meet it in API headers, email and data: addresses."
+  ],
+  "example": "Hello becomes SGVsbG8="
+ },
+ "url-encoder": {
+  "about": [
+   "Spaces, & and other signs have a special meaning in a web address. Encode a search term or a name before you add it to a link, so the link doesn't break."
+  ],
+  "example": "tea & coffee becomes tea%20%26%20coffee"
+ },
+ "html-escape": {
+  "about": [
+   "Paste a code sample here before you put it in a blog post or help page. The browser will then show the tags instead of acting on them."
+  ],
+  "example": "<b>Hi</b> becomes &lt;b&gt;Hi&lt;/b&gt;"
+ },
+ "uuid-generator": {
+  "about": [
+   "Get unique IDs for database rows, test data or file names. They are made on your own device and aren't recorded anywhere."
+  ]
+ },
+ "hash-generator": {
+  "about": [
+   "A hash is a fingerprint of some text. The same text always gives the same hash, and a tiny change gives a completely different one, so you can tell whether two texts match."
+  ]
+ },
+ "timestamp-converter": {
+  "about": [
+   "Read the times in logs, databases and API responses. The tool shows Indian time next to UTC, so you don't have to add five and a half hours yourself."
+  ],
+  "example": "0 is 1 January 1970, 00:00 UTC, which is 05:30 in India."
+ },
+ "qr-code-generator": {
+  "about": [
+   "Put a QR code on a menu, poster, visiting card or shop counter. Choose what it should do, fill in the details and download it as a picture for screens or a sharp SVG for printing.",
+   "The details are stored in the code itself. It doesn't pass through our website and doesn't stop working after a trial, but it can't be changed once it is printed."
+  ],
+  "example": "For guests, choose Wi-Fi and enter the network name and password. They scan the code and join without typing anything.",
+  "guides": [
+   {
+    "path": "/guides/make-upi-qr-code-for-shop",
+    "title": "How to make a UPI QR code for your shop counter"
+   }
+  ]
+ },
+ "secure-qr-code": {
+  "about": [
+   "Share a door code, a note or a Wi-Fi password in a public place, and only people with the password can read it. The message is encrypted on your device before the QR code is made."
+  ]
+ },
+ "barcode-generator": {
+  "about": [
+   "Print labels for stock, files, cartons or shop products. Choose the barcode type your scanner or customer expects, type the number and download it."
+  ],
+  "guides": [
+   {
+    "path": "/guides/make-upi-qr-code-for-shop",
+    "title": "How to make a UPI QR code for your shop counter"
+   }
+  ]
+ },
+ "unit-converter": {
+  "about": [
+   "Type one value and see it in every unit of the same kind. It covers everyday units and those used for land, grain and gold in India."
+  ],
+  "example": "1 inch = 2.54 cm. 1 sq yard (gaj) = 9 sq ft. 1 guntha = 121 sq yards. 1 quintal = 100 kg."
+ },
+ "cbm-calculator": {
+  "about": [
+   "Couriers and freight companies charge for space as well as weight. Enter each carton size once with the number of boxes, and you get the total volume and the weight you are likely to be billed for."
+  ],
+  "example": "10 cartons of 60 × 40 × 40 cm make 0.96 CBM, or about 33.9 CFT. With a divisor of 5000, the volumetric weight is 192 kg."
+ },
+ "currency-converter": {
+  "about": [
+   "Get a quick idea of what a price or payment is worth in another currency. The date of the rate is always shown, so you know how fresh it is."
+  ]
+ },
+ "create-zip": {
+  "about": [
+   "Send one attachment instead of many. A ZIP keeps a set of documents or photos together, and the receiver can open it on almost any device."
+  ]
+ },
+ "extract-zip": {
+  "about": [
+   "Unpack a ZIP on a phone, a Chromebook or a work computer where you can't install software. You see the list of files and take only the ones you want."
+  ]
+ },
+ "extract-7z": {
+  "about": [
+   "Many devices can't open .7z files on their own. Add the archive here and download what is inside, one file at a time."
+  ]
+ },
+ "extract-rar": {
+  "about": [
+   "Open a RAR on a phone or on a computer where you can't install WinRAR. Add the file and download what you need from the list."
+  ]
+ },
+ "text-compare": {
+  "about": [
+   "Check what somebody changed in a contract clause, an essay or a list. Paste both versions and the changed lines stand out."
+  ]
+ },
+ "word-counter": {
+  "about": [
+   "Stay within the limit for an essay, a statement of purpose, an application answer or a social media post. The numbers change as you write."
+  ]
+ },
+ "line-sorter": {
+  "about": [
+   "Put names, keywords or product codes in order without opening a spreadsheet. Paste one item per line and choose how to sort."
+  ],
+  "example": "item 10, item 2, item 1 sorted A to Z becomes item 1, item 2, item 10."
+ },
+ "remove-duplicate-lines": {
+  "about": [
+   "Clean up a list of emails, names, keywords or codes that was put together from several places. The order of the remaining lines doesn't change."
+  ],
+  "example": "apple, mango, apple, banana becomes apple, mango, banana."
+ },
+ "case-converter": {
+  "about": [
+   "Fix text that was typed with Caps Lock on, tidy up headings or name variables in code. Paste it, choose a style and copy the result."
+  ],
+  "example": "hello world example becomes Hello World Example in Title Case and helloWorldExample in camelCase."
+ }
+}

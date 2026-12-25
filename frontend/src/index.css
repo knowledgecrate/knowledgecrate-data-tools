@@ -21,6 +21,9 @@
   .prose-kc h3 { @apply mt-6 mb-2 font-display text-lg font-semibold; }
   .prose-kc p { @apply my-3 leading-relaxed text-zinc-300; }
   .prose-kc ul { @apply my-3 list-disc space-y-2 pl-6 text-zinc-300; }
+  .prose-kc ol { @apply my-3 list-decimal space-y-2 pl-6 text-zinc-300; }
+  .prose-kc pre { @apply my-4 font-mono text-zinc-200; }
+  .prose-kc strong { @apply font-semibold text-zinc-100; }
   .prose-kc a { @apply text-neon-cyan underline underline-offset-2; }
   .prose-kc table { @apply my-4 w-full text-left text-sm; }
   .prose-kc th { @apply border-b border-white/10 p-2 text-zinc-400; }
