@@ -442,3 +442,17 @@ def test_exam_signature_and_photo(tmp_path):
                                              {"kind": "photo", "width_mm": 35, "height_mm": 45, "dpi": "200", "min_kb": 20, "max_kb": 50}, w)
     p = Image.open(res[0].path)
     assert p.size == (276, 354) and 20 * 1024 <= res[0].path.stat().st_size <= 50 * 1024
+
+
+def test_pdf_to_pptx_fits_each_page_without_stretching(tmp_path, work):
+    from pptx import Presentation
+    doc = fitz.open()
+    doc.new_page(width=842, height=595)  # landscape A4 sets the slide shape
+    doc.new_page(width=595, height=842)  # a portrait page must keep its shape
+    src = f(tmp_path, "mixed.pdf", doc.tobytes(), "application/pdf")
+    prs = Presentation(PROCESSORS["pdf_to_pptx"]([src], {}, work)[0].path)
+    assert (prs.slide_width, prs.slide_height) == (842 * 12700, 595 * 12700)
+    first, second = (s.shapes[0] for s in prs.slides)
+    assert (first.left, first.top, first.width, first.height) == (0, 0, prs.slide_width, prs.slide_height)
+    assert second.height == prs.slide_height and abs(second.width / second.height - 595 / 842) < 0.01
+    assert abs(second.left - (prs.slide_width - second.width) // 2) <= 1 and second.top == 0

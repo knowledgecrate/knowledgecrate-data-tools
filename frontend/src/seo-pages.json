@@ -178,5 +178,103 @@
   "noindex": false,
   "exact": true,
   "kind": "guide"
+ },
+ "/hi": {
+  "title": "मुफ़्त ऑनलाइन टूल – PDF, फ़ोटो और QR कोड | KnowledgeCrate",
+  "description": "PDF जोड़ें, साइज़ कम करें, हस्ताक्षर करें, हिंदी स्कैन से टेक्स्ट निकालें और QR कोड बनाएँ। हर टूल के आसान निर्देश हिंदी में।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi-index",
+  "lang": "hi"
+ },
+ "/hi/pdf/merge-pdf": {
+  "title": "PDF जोड़ें – कई PDF फ़ाइलों को एक बनाएँ, मुफ़्त",
+  "description": "20 तक PDF फ़ाइलों को अपने क्रम में जोड़कर एक PDF बनाएँ। मार्कशीट, बिल और फ़ॉर्म के लिए आसान। साइन-अप ज़रूरी नहीं।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/pdf/merge-pdf"
+ },
+ "/hi/pdf/compress-pdf": {
+  "title": "PDF का साइज़ कम करें – 100 KB, 200 KB या कोई भी साइज़",
+  "description": "ऑनलाइन फ़ॉर्म या ईमेल के लिए PDF को छोटा करें। KB में साइज़ लिखें, जैसे 200, और डाउनलोड से पहले नया साइज़ देखें। मुफ़्त।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/pdf/compress-pdf"
+ },
+ "/hi/pdf/jpg-to-pdf": {
+  "title": "JPG से PDF बनाएँ – फ़ोटो को PDF में बदलें, मुफ़्त",
+  "description": "20 तक JPG फ़ोटो से एक PDF बनाएँ। क्रम तय करें और A4 साइज़ चुनें। मोबाइल पर भी चलता है और PDF पर कोई वॉटरमार्क नहीं लगता।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/pdf/jpg-to-pdf"
+ },
+ "/hi/convert/word-to-pdf": {
+  "title": "Word से PDF बनाएँ – DOCX को PDF में बदलें, मुफ़्त",
+  "description": "रिज़्यूमे, चिट्ठी या असाइनमेंट को Word से PDF में बदलें। DOCX, DOC, ODT और RTF फ़ाइलें चलती हैं। Word इंस्टॉल होना ज़रूरी नहीं।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/convert/word-to-pdf"
+ },
+ "/hi/pdf/pdf-to-word": {
+  "title": "PDF से Word बनाएँ – PDF को DOCX में बदलें, मुफ़्त",
+  "description": "PDF के टेक्स्ट को Word फ़ाइल में बदलें और उसमें बदलाव करें। स्कैन की हुई PDF के लिए पहले OCR करें। मुफ़्त ऑनलाइन टूल।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/pdf/pdf-to-word"
+ },
+ "/hi/pdf/ocr-pdf": {
+  "title": "हिंदी OCR – स्कैन PDF से टेक्स्ट कॉपी करें, मुफ़्त",
+  "description": "स्कैन की हुई हिंदी PDF को ऐसी PDF में बदलें जिसमें टेक्स्ट खोजा और कॉपी किया जा सके। मराठी, बांग्ला, तमिल सहित 10 भारतीय भाषाएँ।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/pdf/ocr-pdf"
+ },
+ "/hi/image/compress-image": {
+  "title": "फ़ोटो का साइज़ कम करें – 20 KB, 50 KB या कोई भी साइज़",
+  "description": "फ़ॉर्म, ईमेल या वेबसाइट के लिए फ़ोटो छोटी करें। KB में साइज़ लिखें, जैसे 20 या 50, या क्वालिटी ख़ुद चुनें। एक बार में 20 तक फ़ोटो।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/image/compress-image"
+ },
+ "/hi/pdf/sign-pdf": {
+  "title": "PDF पर हस्ताक्षर करें – ऑनलाइन और मुफ़्त",
+  "description": "PDF पर अपने हस्ताक्षर बनाएँ, लिखें या फ़ोटो से लगाएँ। तारीख़ भी जोड़ें। PDF आपके ब्राउज़र में ही रहती है, अपलोड नहीं होती।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/pdf/sign-pdf"
+ },
+ "/hi/pdf/unlock-pdf": {
+  "title": "PDF का पासवर्ड हटाएँ – अगर पासवर्ड पता है, मुफ़्त",
+  "description": "बैंक स्टेटमेंट या सैलरी स्लिप हर बार पासवर्ड माँगती है? एक बार सही पासवर्ड डालें और बिना पासवर्ड वाली कॉपी डाउनलोड करें।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/pdf/unlock-pdf"
+ },
+ "/hi/codes/qr-code-generator": {
+  "title": "QR कोड बनाएँ – UPI, लिंक और Wi-Fi के लिए मुफ़्त",
+  "description": "दुकान के UPI भुगतान, लिंक, Wi-Fi या संपर्क के लिए QR कोड बनाएँ। PNG या SVG में डाउनलोड करें और प्रिंट करें। मुफ़्त टूल।",
+  "noindex": false,
+  "exact": true,
+  "kind": "hindi",
+  "lang": "hi",
+  "english": "/codes/qr-code-generator"
  }
 }

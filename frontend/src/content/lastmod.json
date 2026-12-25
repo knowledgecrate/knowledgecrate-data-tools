@@ -106,5 +106,16 @@
  "/guides/fix-invalid-json-errors": "2026-12-25",
  "/guides/convert-word-to-pdf-with-api": "2026-12-25",
  "/guides/open-iphone-heic-photos-on-windows": "2026-12-25",
- "/guides": "2026-12-25"
+ "/guides": "2026-12-25",
+ "/hi/pdf/merge-pdf": "2026-12-25",
+ "/hi/pdf/compress-pdf": "2026-12-25",
+ "/hi/pdf/jpg-to-pdf": "2026-12-25",
+ "/hi/convert/word-to-pdf": "2026-12-25",
+ "/hi/pdf/pdf-to-word": "2026-12-25",
+ "/hi/pdf/ocr-pdf": "2026-12-25",
+ "/hi/image/compress-image": "2026-12-25",
+ "/hi/pdf/sign-pdf": "2026-12-25",
+ "/hi/pdf/unlock-pdf": "2026-12-25",
+ "/hi/codes/qr-code-generator": "2026-12-25",
+ "/hi": "2026-12-25"
 }

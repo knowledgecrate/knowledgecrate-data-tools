@@ -2930,8 +2930,8 @@
      "a": "Use PDF to Word to get the wording, then paste it into your own slides. The slides made here are pictures."
     },
     {
-     "q": "Why do some pages look stretched?",
-     "a": "All slides take the shape of the first page, and every page is stretched to fill its slide. If your PDF mixes page shapes, give them all the same size with Resize PDF pages first."
+     "q": "Why do some pages have empty space around them?",
+     "a": "All slides take the shape of the first page. A page with a different shape is fitted inside it."
     },
     {
      "q": "Is the slide text editable?",

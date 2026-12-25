@@ -16,7 +16,7 @@ RAW: dict[str, Any] = json.loads(Path(__file__).with_name("seo_content.json").re
 # Compress image has had a size-in-KB mode since 2026-12-25, so the pack's held text and guide are released.
 TARGET_KB_LIVE = True
 # Hindi pages go live only after a fluent Hindi reader has checked the text (pack, Part 0, step 4).
-HINDI_REVIEWED = False
+HINDI_REVIEWED = True
 # The day the pack's text went into the code. Sitemap <lastmod> uses it only for pages whose main text it changed.
 CONTENT_UPDATED = "2026-12-25"
 
@@ -24,12 +24,6 @@ CONTENT_UPDATED = "2026-12-25"
 CORRECTIONS: list[tuple[tuple, str, str]] = [
     # The exam photo and signature resizer made it 86 tools.
     (("site_pages", "/tools", "seo_title"), "All 85 Free", "All 86 Free"),
-    # PDF to PowerPoint stretches every page to the first page's shape; it doesn't fit it inside.
-    (("tools", "pdf-to-powerpoint", "faqs", 1, "q"), "Why do some pages have empty space around them?",
-     "Why do some pages look stretched?"),
-    (("tools", "pdf-to-powerpoint", "faqs", 1, "a"), "All slides take the shape of the first page. A page with a different shape is fitted inside it.",
-     "All slides take the shape of the first page, and every page is stretched to fill its slide. If your PDF mixes page shapes, "
-     "give them all the same size with Resize PDF pages first."),
     # Only the per-minute rate limit sends Retry-After; the daily limit says when it resets instead.
     (("guides", "convert-word-to-pdf-with-api", "body_markdown"),
      "- **Error 429.** You reached a limit. Read the `Retry-After` header and wait that long.",

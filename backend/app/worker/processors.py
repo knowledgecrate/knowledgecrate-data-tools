@@ -600,15 +600,23 @@ def pdf_to_pptx(ins: list[In], o: dict, work: Path) -> list[Out]:
     if len(src) > 100:
         raise ToolError("PDF to PowerPoint supports up to 100 pages.")
     prs = Presentation()
+    # Slides take the first page's shape, within PowerPoint's limits (1 to 56 inches a side, 914400 EMU an inch)
     first = src[0].rect
-    prs.slide_width = Emu(int(first.width * 12700))
-    prs.slide_height = Emu(int(first.height * 12700))
+    w, h = first.width * 12700, first.height * 12700
+    k = min(1.0, 56 * 914400 / max(w, h))  # scale a poster-sized first page down to fit
+    sw, sh = max(914400, int(w * k)), max(914400, int(h * k))
+    prs.slide_width, prs.slide_height = Emu(sw), Emu(sh)
     blank = prs.slide_layouts[6]
     for i, page in enumerate(src):
         img = work / f"s{i}.png"
-        page.get_pixmap(dpi=150, alpha=False).save(img)
+        pix = page.get_pixmap(dpi=150, alpha=False)
+        pix.save(img)
+        # Each page keeps its own proportions and is centred; a page of another shape gets white margins, not stretched
+        r = page.rect  # the page's own size (after rotation), not the rounded pixel count
+        fit = min(sw / r.width, sh / r.height)
+        pw, ph = min(sw, round(r.width * fit)), min(sh, round(r.height * fit))
         slide = prs.slides.add_slide(blank)
-        slide.shapes.add_picture(str(img), 0, 0, width=prs.slide_width, height=prs.slide_height)
+        slide.shapes.add_picture(str(img), Emu((sw - pw) // 2), Emu((sh - ph) // 2), width=Emu(pw), height=Emu(ph))
     src.close()
     dest = work / "out.pptx"
     prs.save(dest)
