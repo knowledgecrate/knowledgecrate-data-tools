@@ -143,7 +143,11 @@ if (hindi.index) {
     const t = cat.tools.find((x) => x.slug === slug);
     if (!t || t.path !== h.english_path) throw new Error(`hindi ${slug}: no English tool at ${h.english_path}`);
     page(h.path, pages[h.path], `<h1>${esc(h.name)}</h1><p>${esc(h.short)}</p><p><a href="${h.english_path}" hreflang="en">Read this page in English</a></p>${paras(h.about)}`
-      + `<ol>${h.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>${faqHtml(h.faqs)}`, toolFiles(t));
+      + `<ol>${h.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>${faqHtml(h.faqs)}`
+      + `<h2>मिलते-जुलते टूल</h2><ul>${t.related.map((r) => cat.tools.find((x) => x.slug === r)).filter(Boolean).map((r) => {
+        const x = hindi.pages[r.slug]; // its Hindi page where there is one
+        return x ? `<li><a href="${x.path}">${esc(x.name)}</a>: ${esc(x.short)}</li>` : `<li lang="en"><a href="${r.path}">${esc(r.name)}</a>: ${esc(r.short)}</li>`;
+      }).join("")}</ul>`, toolFiles(t));
   }
 }
 fs.rmSync(path.join(dist, ".vite"), { recursive: true }); // build information, not for visitors

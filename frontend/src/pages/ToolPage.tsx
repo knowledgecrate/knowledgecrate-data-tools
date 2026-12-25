@@ -26,11 +26,22 @@ type Hindi = { path: string; english_path: string; name: string; seo_title: stri
   about: string[]; steps: string[]; faqs: { q: string; a: string }[] };
 export const HINDI = (hindiText as unknown as { pages: Record<string, Hindi> }).pages;
 
+// Starting values on a Hindi page where the English page's don't suit Hindi readers (the English page keeps its own)
+const HINDI_DEFAULTS: Record<string, Record<string, string | boolean>> = { "ocr-pdf": { language: "hin", with_english: true } };
+
 /** The Hindi page of a tool: the same working tool (its buttons stay in English) with the Hindi text. */
 function hindiTool(parent: ToolInfo, h: Hindi): ToolInfo {
+  const d = HINDI_DEFAULTS[parent.slug] ?? {};
   return { ...parent, name: h.name, short: h.short, steps: h.steps, faqs: h.faqs, path: h.path, title: h.seo_title,
-    description: h.seo_description, canonical: h.path };
+    description: h.seo_description, canonical: h.path,
+    options: parent.options.map((o) => (o.name in d ? { ...o, default: d[o.name] as typeof o.default } : o)) };
 }
+
+/** A related tool on a Hindi page: its Hindi page where there is one, otherwise the English card. */
+const hindiCard = (t: ToolInfo): ToolInfo | undefined => {
+  const x = HINDI[t.slug];
+  return x && { ...t, name: x.name, short: x.short, path: x.path };
+};
 
 const JobTool = lazy(() => import("@/tools/JobTool").then((m) => ({ default: m.JobTool })));
 
@@ -153,9 +164,13 @@ export default function ToolPage({ hi = false }: { hi?: boolean }) {
       </div>
 
       {related.length > 0 && (
-        <section className="mt-16" aria-labelledby="rel" lang={h ? "en" : undefined}>
-          <h2 id="rel" className="mb-4 font-display text-2xl font-bold">Related tools</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((t) => <ToolCard key={t!.slug} tool={t!} />)}</div>
+        <section className="mt-16" aria-labelledby="rel">
+          <h2 id="rel" className="mb-4 font-display text-2xl font-bold">{h ? "मिलते-जुलते टूल" : "Related tools"}</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((t) => {
+            const hi = h ? hindiCard(t!) : undefined;
+            return hi ? <ToolCard key={t!.slug} tool={hi} />
+              : <div key={t!.slug} lang={h ? "en" : undefined} className="grid"><ToolCard tool={t!} /></div>;
+          })}</div>
         </section>
       )}
     </div>

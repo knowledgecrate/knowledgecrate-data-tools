@@ -176,7 +176,7 @@ PAPER_CHOICES = (("a4", "A4 (210 × 297 mm)"), ("a3", "A3 (297 × 420 mm)"), ("a
                  ("letter", "Letter (8.5 × 11 in)"), ("legal", "Legal (8.5 × 14 in)"), ("tabloid", "Tabloid (11 × 17 in)"),
                  ("custom", "Custom size"))
 PAGES_HELP = "Page numbers and ranges, e.g. 1-3,5,8-10. Pages start at 1."
-PRIVACY_FAQ = ("What happens to my files?", "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes or sooner if you delete them.")
+PRIVACY_FAQ = ("What happens to my files?", "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes, or after 24 hours on Pro. You can delete them sooner yourself.")
 CLIENT_FAQ = ("Is my data uploaded?", "No. This tool runs entirely in your browser; the content never leaves your device.")
 
 _IMG_FORMATS = (("jpeg", "JPG"), ("png", "PNG"), ("webp", "WebP"))
