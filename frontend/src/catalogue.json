@@ -659,6 +659,14 @@
      "a": "No. At least one page has to stay in the document."
     },
     {
+     "q": "Are the bookmarks kept?",
+     "a": "No. The new file has the remaining pages exactly as they looked, but not the bookmarks list or the document title."
+    },
+    {
+     "q": "It says the PDF is password-protected. What now?",
+     "a": "A locked file can't be changed. Open it with Unlock PDF using its password, then use this tool on the unlocked copy."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes, or after 24 hours on Pro. You can delete them sooner yourself."
     }
@@ -723,6 +731,14 @@
     {
      "q": "Can I use the same page twice?",
      "a": "No. Each page can appear once. To repeat a page, extract it first and add it back with Insert pages."
+    },
+    {
+     "q": "How do I move one page to the end?",
+     "a": "Type the other pages first and that page last. For a 10-page file, 2-10,1 moves the first page to the end."
+    },
+    {
+     "q": "Are the bookmarks kept?",
+     "a": "No. The new file has the pages in their new order, but not the bookmarks list or the document title."
     },
     {
      "q": "What happens to my files?",
@@ -790,6 +806,18 @@
     {
      "q": "Which file goes first?",
      "a": "Add the main document first and the PDF you want to insert second."
+    },
+    {
+     "q": "What if I type a number bigger than the page count?",
+     "a": "You get a message with the real number of pages in the main PDF. Type that number to add the new pages at the end."
+    },
+    {
+     "q": "Are the bookmarks kept?",
+     "a": "No. The pages of both files are kept as they looked, but bookmarks and document titles are left out."
+    },
+    {
+     "q": "It says the PDF is password-protected. What now?",
+     "a": "A locked file can't be changed. Open it with Unlock PDF using its password, then use this tool on the unlocked copy."
     },
     {
      "q": "What happens to my files?",
@@ -874,6 +902,14 @@
     {
      "q": "Does rotating lower the quality?",
      "a": "No. Only the direction of the page changes; text and pictures are left alone."
+    },
+    {
+     "q": "A page was already sideways. Why is it still wrong?",
+     "a": "The turn you choose is added to the way the page already faces. For a page that is upside down, choose 180°. Look at the previews before you start."
+    },
+    {
+     "q": "Are bookmarks and links kept?",
+     "a": "Yes. Only the direction of the pages changes. Bookmarks, links and the document title stay as they were."
     },
     {
      "q": "What happens to my files?",
@@ -2581,6 +2617,14 @@
      "a": "A phone screen is taller and narrower than A4 paper. Choose \"Fit image\" to make each page match the screenshot."
     },
     {
+     "q": "Can I change the order of the pages?",
+     "a": "Yes. Each picture becomes one page, in the order of your file list. Drag a file, or use its arrows, to move it before you start."
+    },
+    {
+     "q": "Will screenshots stay sharp?",
+     "a": "Each picture is stored in the PDF as a high-quality JPG, which keeps the file small. Very small text in a screenshot can look slightly soft if you zoom in a long way."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes, or after 24 hours on Pro. You can delete them sooner yourself."
     }
@@ -3650,6 +3694,14 @@
      "a": "Not here. This tool does quarter turns, half turns and flips."
     },
     {
+     "q": "Which format do I get back?",
+     "a": "JPG, PNG and WebP come back in the same format. HEIC, GIF, BMP, TIFF and other formats come back as PNG. An animated GIF keeps only its first frame."
+    },
+    {
+     "q": "Is the location data removed?",
+     "a": "Yes. The rotated copy doesn't include the hidden photo details (EXIF), such as GPS location and camera model."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes, or after 24 hours on Pro. You can delete them sooner yourself."
     }
@@ -4004,6 +4056,14 @@
     {
      "q": "Do transparent areas survive?",
      "a": "Yes, between PNG and WebP. If you choose JPG they turn white."
+    },
+    {
+     "q": "Can I convert an animated GIF?",
+     "a": "Only as a still picture. An animated GIF keeps only its first frame."
+    },
+    {
+     "q": "Can I convert several images at once?",
+     "a": "Yes, up to 20. With more than one image you download them together as a ZIP."
     },
     {
      "q": "What happens to my files?",
@@ -4389,6 +4449,14 @@
      "a": "It covers older browsers. For a complete set with phone icons, use Favicon generator."
     },
     {
+     "q": "My picture isn't square. What happens?",
+     "a": "By default the whole picture is fitted inside the square and the empty sides stay transparent. Choose \"Crop to a centred square\" to fill the square instead; the edges that don't fit are cut off."
+    },
+    {
+     "q": "Which sizes are inside the file?",
+     "a": "16, 24, 32, 48, 64, 128 and 256 pixels. You can also choose only 16, 32 and 48, or only 256."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes, or after 24 hours on Pro. You can delete them sooner yourself."
     }
@@ -4646,6 +4714,18 @@
     "Download the PDF."
    ],
    "faqs": [
+    {
+     "q": "Can I change the order of the pages?",
+     "a": "Yes. Each picture becomes one page, in the order of your file list. Drag a file, or use its arrows, to move it before you start."
+    },
+    {
+     "q": "My phone photo looks sideways. Will the page be sideways too?",
+     "a": "No. Phones save a note saying which way is up, and the picture is turned to match before it goes on the page."
+    },
+    {
+     "q": "What happens to wide pictures on A4?",
+     "a": "They get a landscape page, so they aren't shrunk to fit a tall one. With \"Fit image\" every page is the shape of its picture."
+    },
     {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes, or after 24 hours on Pro. You can delete them sooner yourself."
@@ -5885,6 +5965,18 @@
      "a": "No. This tool keeps things plain. For styled documents, write in Word or HTML and convert that."
     },
     {
+     "q": "Does it work with Hindi, Arabic or other scripts?",
+     "a": "Yes. Save the text file as UTF-8, which most editors do by default. Right-to-left lines, such as Arabic or Urdu, start from the right."
+    },
+    {
+     "q": "Why are some long lines split?",
+     "a": "A line that is wider than the page continues on the next line, sometimes in the middle of a word. English letters are all the same width, so columns lined up with spaces stay lined up."
+    },
+    {
+     "q": "Is there a length limit?",
+     "a": "Up to 50,000 lines."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes, or after 24 hours on Pro. You can delete them sooner yourself."
     }
@@ -6465,6 +6557,18 @@
      "a": "Text files shrink well. Photos and PDFs are already compressed, so they hardly change. Use Compress image or Compress PDF for those."
     },
     {
+     "q": "Which files can I add?",
+     "a": "PDFs, images, Word (including RTF), Excel and PowerPoint files and their OpenDocument versions, plain text, CSV, JSON and XML. Up to 20 files at a time."
+    },
+    {
+     "q": "Two of my files have the same name. What happens?",
+     "a": "Both are kept. The second one gets -1 added to its name, for example report-1.pdf."
+    },
+    {
+     "q": "Can I put a password on the ZIP?",
+     "a": "No. The ZIP isn't encrypted. To lock a PDF, use Protect PDF before you add it."
+    },
+    {
      "q": "What happens to my files?",
      "a": "Files are processed on KnowledgeCrate's own server, never sent to third parties, and deleted automatically after 60 minutes, or after 24 hours on Pro. You can delete them sooner yourself."
     }
@@ -6540,6 +6644,14 @@
     {
      "q": "Are there limits?",
      "a": "Up to 200 entries and 200 MB uncompressed. Nested archives are not expanded and suspicious archives are rejected."
+    },
+    {
+     "q": "Can I open a password-protected ZIP?",
+     "a": "No. Encrypted archives are refused. Extract it on your own computer with the password instead."
+    },
+    {
+     "q": "What happens to the folders inside?",
+     "a": "Each file gets its own download link. A file from a folder keeps the folder in its name: photos/trip.jpg becomes photos_trip.jpg."
     },
     {
      "q": "What happens to my files?",

@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from app.content import CATEGORIES as PACK_CATEGORIES
+from app.tools.faqs import TOOL_FAQS
 from app.tools.seo_text import TOOL_TEXT, description_for, title_for
 from app.tools.steps import STEPS
 
@@ -192,7 +193,7 @@ def _t(**kw) -> ToolDef:
     text = TOOL_TEXT.get(kw["slug"], {})
     if text.get("short"):
         kw["short"] = text["short"]
-    faqs = tuple((f["q"], f["a"]) for f in text.get("faqs", ())) + tuple(kw.get("faqs", ()))
+    faqs = tuple((f["q"], f["a"]) for f in text.get("faqs", ())) + tuple(kw.get("faqs", ())) + TOOL_FAQS.get(kw["slug"], ())
     if kw.get("mode") == "job":
         faqs += (PRIVACY_FAQ,)
     elif kw.get("mode") == "client" and kw["slug"] not in OWN_PRIVACY_ANSWER:

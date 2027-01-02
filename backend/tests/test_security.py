@@ -166,6 +166,16 @@ def test_every_tool_has_its_own_steps():
     assert len({t.short for t in TOOLS}) == len(TOOLS)
 
 
+def test_extra_tool_questions_reach_their_pages_once():
+    from app.tools.faqs import TOOL_FAQS
+    from app.tools.registry import PRIVACY_FAQ, TOOLS_BY_SLUG
+    for slug, extra in TOOL_FAQS.items():
+        faqs = TOOLS_BY_SLUG[slug].faqs
+        assert set(extra) <= set(faqs), slug
+        assert len({q for q, _ in faqs}) == len(faqs), slug
+        assert faqs[-1] == PRIVACY_FAQ, slug
+
+
 def test_links_in_guides_go_to_real_pages():
     import re
     from app.content import GUIDES
